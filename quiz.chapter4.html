@@ -157,7 +157,7 @@
 
 <script>
 const quizData = [
-  // SUBCHAPTER 1: PLATELET INHIBITORS (1-30)
+  // SUBCHAPTER 1: PLATELET INHIBITORS (30 Qs)
   {
     chTitle: "Subchapter 1: Platelet Inhibitors",
     questions: [
@@ -194,7 +194,7 @@ const quizData = [
     ]
   },
 
-  // SUBCHAPTER 2: ANTICOAGULANTS (31-60)
+  // SUBCHAPTER 2: ANTICOAGULANTS (30 Qs)
   {
     chTitle: "Subchapter 2: Anticoagulants",
     questions: [
@@ -231,7 +231,7 @@ const quizData = [
     ]
   },
 
-  // SUBCHAPTER 3: THROMBOLYTIC AGENTS (61-90)
+  // SUBCHAPTER 3: THROMBOLYTIC AGENTS (30 Qs)
   {
     chTitle: "Subchapter 3: Thrombolytic Agents",
     questions: [
@@ -268,7 +268,7 @@ const quizData = [
     ]
   },
 
-  // SUBCHAPTER 4: TREATMENT OF BLEEDINGS (91-120)
+  // SUBCHAPTER 4: TREATMENT OF BLEEDINGS (30 Qs)
   {
     chTitle: "Subchapter 4: Treatment of Bleedings & Reversal Protocols",
     questions: [
@@ -457,6 +457,30 @@ function handleAnswer(selectedIdx) {
     document.getElementById(`icon-${qData.a}`).innerText = '✓';
   }
 
+  document.getElementById('exp-box').classList.add('show');
+  document.getElementById('next-btn').disabled = false;
+  updateDashboard();
+}
+
+function updateDashboard() {
+  const totalAnswered = (currentChapter * 30) + currentQuestionIndex;
+  dashProgress.innerText = `${totalAnswered} / 120`;
+  dashScore.innerText = `${overallScore}`;
+  dashChNum.innerText = `${currentChapter + 1} / 4`;
+}
+
+function nextQuestion() {
+  // Push answer record for this specific question right before moving forward
+  const chData = quizData[currentChapter];
+  const qData = chData.questions[currentQuestionIndex];
+  const selectedBtn = document.querySelector('.opt-btn.correct, .opt-btn.incorrect');
+  let selectedIdx = -1;
+  if (selectedBtn) {
+    const idParts = selectedBtn.id.split('-');
+    selectedIdx = parseInt(idParts[1]);
+  }
+  const isCorrect = (selectedIdx === qData.a);
+
   userAnswers.push({
     ch: currentChapter,
     qIndex: currentQuestionIndex,
@@ -466,26 +490,14 @@ function handleAnswer(selectedIdx) {
     tag: qData.tag
   });
 
-  document.getElementById('exp-box').classList.add('show');
-  document.getElementById('next-btn').disabled = false;
-
-  updateDashboard();
-}
-
-function updateDashboard() {
-  const totalAnswered = userAnswers.length;
-  dashProgress.innerText = `${totalAnswered} / 120`;
-  dashScore.innerText = `${overallScore}`;
-  dashChNum.innerText = `${currentChapter + 1} / 4`;
-}
-
-function nextQuestion() {
   currentQuestionIndex++;
 
   if (currentQuestionIndex < 30) {
     renderQuestion();
+    updateDashboard();
   } else {
     clearInterval(timerInterval);
+    updateDashboard(); // Final update to show 30/120 or complete progress correctly
     showChapterReport();
   }
 }
@@ -540,6 +552,7 @@ function startNextChapter() {
   
   startChapterTimer();
   renderQuestion();
+  updateDashboard();
 }
 
 function showFinalReport() {
@@ -571,7 +584,7 @@ function showFinalReport() {
   } else {
     const globalTopicCounts = {};
     allIncorrect.forEach(a => {
-      globalTopicCounts[a.topic] = (globalTopicCounts[a.topic] || 0) + 1;
+      globalTopicCounts[a.topic] = (globalTopicCounts[a.token] || globalTopicCounts[a.topic] || 0) + 1;
     });
 
     const sortedTopics = Object.entries(globalTopicCounts).sort((a, b) => b[1] - a[1]);
