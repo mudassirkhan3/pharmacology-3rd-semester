@@ -2,27 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Antimycobacterial Guide — Tuberculosis &amp; Leprosy Treatments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antimycobacterial Drugs — Tuberculosis &amp; Leprosy Study Guide</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #0284c7;
       --primary-dark: #0369a1;
       --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      --accent: #38bdf8;
-      --bg-gradient: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
       --text-dark: #0f172a;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.98);
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(2, 132, 199, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --mnemonics-bg: #f0f9ff;
-      --mnemonics-border: #bae6fd;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --mnemonic-bg: #f0f9ff;
+      --mnemonic-border: #bae6fd;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
+      --exam-red: #ef4444;
     }
 
     * {
@@ -33,172 +30,235 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
+      background: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
-      padding: 16px 8px 60px;
-      min-height: 100vh;
+      padding: 16px 10px 48px;
       overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
       max-width: 1050px;
       margin: 0 auto;
       background: var(--card-bg);
-      padding: 32px 20px;
+      padding: 32px 24px 24px;
       border-radius: 20px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 0.8s ease-out;
     }
 
-    .badge-container {
+    header {
+      margin-bottom: 28px;
+    }
+
+    .header-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       background: #e0f2fe;
-      color: #0369a1;
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 0.8rem;
       border-radius: 50px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    /* EXAM HIGH-YIELD BADGE */
-    .exam-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
-      margin-left: 6px;
-      vertical-align: middle;
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       background: linear-gradient(135deg, #1e293b 0%, #0284c7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.25;
     }
 
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 30px;
     }
 
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1e293b;
-      margin: 36px 0 20px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
     h2::before {
       content: '';
-      display: inline-block;
       width: 5px;
-      height: 24px;
+      height: 22px;
       background: var(--primary);
       border-radius: 4px;
       flex-shrink: 0;
     }
 
     h4 {
-      font-size: 1.05rem;
-      color: #0369a1;
-      margin-bottom: 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     p {
-      margin-bottom: 15px;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
 
-    .drug-class-card {
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .target-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    /* 3. Classification Cards & Drug Grids */
+    .class-card {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
       border-radius: 16px;
       padding: 24px 20px;
-      margin-bottom: 35px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
-    .drug-class-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--primary-gradient);
-      border-radius: 16px 16px 0 0;
+    .class-tagline {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: -8px 0 16px;
     }
 
-    .sub-block {
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
-      margin: 18px 0;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    /* CONTINUOUS ADDITIVE FLOW ANIMATION WIDGET */
-    .moa-animation-widget {
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .drug-pill strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .drug-pill .drug-route {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 4. Flow Animation Widget */
+    .moa-widget {
       background: #0f172a;
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin: 22px 0 10px;
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      color: #ffffff;
     }
 
-    .moa-widget-header {
+    .moa-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .moa-widget-title {
+    .moa-title {
       font-size: 0.85rem;
       font-weight: 800;
       color: #38bdf8;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
     }
 
     .moa-controls {
@@ -209,193 +269,311 @@
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      color: white;
-      padding: 6px 12px;
+      color: #ffffff;
+      padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      transition: background 0.2s ease;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    .moa-flow-track {
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .moa-track {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      position: relative;
     }
 
-    .moa-step-card {
+    .moa-step {
       background: rgba(255, 255, 255, 0.08);
       border: 2px dashed rgba(255, 255, 255, 0.25);
       border-radius: 12px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       text-align: center;
-      transition: all 0.5s ease;
+      transition: all 0.4s ease;
     }
 
-    .moa-step-card .step-icon {
-      font-size: 28px;
+    .moa-step .step-icon {
+      font-size: 26px;
       margin-bottom: 6px;
     }
 
-    .moa-step-card strong {
+    .moa-step strong {
       display: block;
       color: #cbd5e1;
       font-size: 0.92rem;
       margin-bottom: 4px;
-      transition: color 0.3s ease;
     }
 
-    .moa-step-card span {
+    .moa-step span {
+      display: block;
       font-size: 0.8rem;
       color: #94a3b8;
       line-height: 1.4;
-      display: block;
-      transition: color 0.3s ease;
     }
 
-    /* SMOOTH ADDITIVE SEQUENTIAL HIGHLIGHTS */
-    .moa-step-card.activated-step-1 {
-      background: rgba(2, 132, 199, 0.35);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-    }
-    .moa-step-card.activated-step-1 strong { color: #7dd3fc; }
-    .moa-step-card.activated-step-1 span { color: #ffffff; }
+    .moa-step.active-1 { background: rgba(2, 132, 199, 0.35); border: 2px solid #38bdf8; }
+    .moa-step.active-1 strong { color: #7dd3fc; }
+    .moa-step.active-1 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-2 {
-      background: rgba(245, 158, 11, 0.35);
-      border: 2px solid #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
-    }
-    .moa-step-card.activated-step-2 strong { color: #fde047; }
-    .moa-step-card.activated-step-2 span { color: #ffffff; }
+    .moa-step.active-2 { background: rgba(245, 158, 11, 0.35); border: 2px solid #fbbf24; }
+    .moa-step.active-2 strong { color: #fde047; }
+    .moa-step.active-2 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-3 {
-      background: rgba(16, 185, 129, 0.35);
-      border: 2px solid #34d399;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
-    }
-    .moa-step-card.activated-step-3 strong { color: #6ee7b7; }
-    .moa-step-card.activated-step-3 span { color: #ffffff; }
+    .moa-step.active-3 { background: rgba(16, 185, 129, 0.35); border: 2px solid #34d399; }
+    .moa-step.active-3 strong { color: #6ee7b7; }
+    .moa-step.active-3 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-4 {
-      background: rgba(239, 68, 68, 0.35);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
-    }
-    .moa-step-card.activated-step-4 strong { color: #fca5a5; }
-    .moa-step-card.activated-step-4 span { color: #ffffff; }
+    .moa-step.active-4 { background: rgba(239, 68, 68, 0.35); border: 2px solid #f87171; }
+    .moa-step.active-4 strong { color: #fca5a5; }
+    .moa-step.active-4 span { color: #ffffff; }
 
-    /* ALIGNED USES & ADRs LIST LAYOUT */
+    /* 5. Two-Column Layout for Mnemonics & Alerts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
     .mnemonic-box {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px;
-      margin: 16px 0;
+      padding: 16px;
     }
 
-    .mnemonic-box h4 {
-      color: #0369a1;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .aligned-mnemonic-list {
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .aligned-item {
+    .mnemonic-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid #bae6fd;
-      font-size: 0.92rem;
-      color: #0369a1;
+      border: 1px solid var(--mnemonic-border);
+      font-size: 0.9rem;
+      color: var(--primary-dark);
     }
 
-    .letter-badge {
+    .letter {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 26px;
-      height: 26px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* Warning / Contraindication Styling */
     .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 15px 0;
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .warning-box h4 {
       color: #9f1239;
     }
 
-    .subdrug-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .subdrug-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 12px 14px;
+    .nurse-box h4 {
+      color: #166534;
     }
 
-    .subdrug-item strong {
-      display: block;
-      color: #0f172a;
-      font-size: 0.9rem;
-    }
-
-    .subdrug-item span {
-      font-size: 0.82rem;
+    .clean-list {
+      padding-left: 18px;
       color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .clean-list li {
+      margin-bottom: 6px;
     }
 
-    /* MOBILE SPECIFIC IMPROVEMENTS */
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6. Modals, Summary Table & Tree */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 12px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--mnemonic-border);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+      min-width: 720px;
+    }
+
+    .summary-table th {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+    }
+
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table tr:nth-child(even) {
+      background: #f0f9ff;
+    }
+
+    .tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tree-node {
+      background: #f0f9ff;
+      border: 1px solid var(--mnemonic-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tree-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .tree-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tree-tag {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      border: 1px solid #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
     @media (max-width: 640px) {
-      body { padding: 8px 4px 50px; }
-      .container { padding: 18px 12px; border-radius: 14px; }
-      h1 { font-size: 1.65rem; }
-      .subtitle { font-size: 0.9rem; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
-      .drug-class-card { padding: 16px 12px; }
-      .moa-flow-track { grid-template-columns: 1fr; }
-      .aligned-item { padding: 8px 10px; font-size: 0.88rem; }
+      .class-card { padding: 18px 14px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -403,286 +581,506 @@
 
   <div class="container">
     <header>
-      <div class="badge-container">
+      <div class="header-top">
         <span class="badge">Simplified Nursing Study Guide</span>
+        <div class="header-actions">
+          <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
+          <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
+        </div>
       </div>
       <h1>Antimycobacterial Drugs: Tuberculosis &amp; Leprosy</h1>
-      <p class="subtitle">Clear classifications, drug names, animated workflows, and exam mnemonics for treating mycobacterial infections.</p>
+      <p class="subtitle">Simplified nursing pharmacology guide: expanded drug lists, step-by-step mechanisms, memory mnemonics, and clinical safety alerts.</p>
     </header>
 
     <main>
 
-      <!-- ================= 1. FIRST-LINE ANTI-TB DRUGS (R.I.P.E.) ================= -->
-      <section class="drug-class-card">
-        <h2>First-Line Anti-Tuberculosis Drugs (R.I.P.E.)</h2>
-        <p><em>The standard 4-drug initial combination therapy used to treat active tuberculosis infections.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Isoniazid (INH)</strong><span>Core frontline bactericidal drug; stops mycolic acid cell wall building.</span></div>
-            <div class="subdrug-item"><strong>Rifampin (RIF)</strong><span>Stops bacterial RNA synthesis; turns body fluids a harmless red-orange.</span></div>
-            <div class="subdrug-item"><strong>Pyrazinamide (PZA)</strong><span>Works best in acidic environments inside macrophages to kill dormant TB bacilli.</span></div>
-            <div class="subdrug-item"><strong>Ethambutol (EMB)</strong><span>Blocks cell wall assembly; prevents bacterial resistance development.</span></div>
+      <!-- ================= 1. FIRST-LINE ANTI-TB DRUGS ================= -->
+      <section class="class-card">
+        <h2>1. First-Line Anti-Tuberculosis Drugs (R.I.P.E. &amp; Rifamycins) <span class="target-tag">Active &amp; Latent TB &bull; Multi-Target</span></h2>
+        <p class="class-tagline">The core 4-drug combination therapy (R.I.P.E.) plus specialized rifamycins for active and latent TB.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (6 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Isoniazid (INH)</strong>
+              <span class="drug-route">Oral / IM (Core RIPE)</span>
+              <span>Frontline bactericidal agent; blocks mycolic acid synthesis in mycobacterial cell walls.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Rifampin (RIF)</strong>
+              <span class="drug-route">Oral / IV (Core RIPE)</span>
+              <span>Inhibits bacterial DNA-dependent RNA polymerase; turns body fluids harmless red-orange.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Pyrazinamide (PZA)</strong>
+              <span class="drug-route">Oral (Core RIPE)</span>
+              <span>Activated in acidic macrophage environments to kill semi-dormant TB bacilli.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Ethambutol (EMB)</strong>
+              <span class="drug-route">Oral (Core RIPE)</span>
+              <span>Inhibits arabinosyl transferase cell wall assembly and prevents drug resistance.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Rifabutin</strong>
+              <span class="drug-route">Oral (HIV Co-Infection)</span>
+              <span>Rifampin analog with much weaker CYP450 induction; preferred in HIV patients on ART.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Rifapentine</strong>
+              <span class="drug-route">Oral (Weekly Latent TB)</span>
+              <span>Long-acting rifamycin paired with INH once weekly (3HP regimen) for latent TB infection.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Multi-Target Mycobacterial Attack)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(1, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(1)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack1">
-            <div class="moa-step-card" id="track1-step1">
+          <div class="moa-track" id="moaTrack1">
+            <div class="moa-step" id="track1-step1">
               <div class="step-icon">🦠</div>
-              <strong>Step 1: Ingestion</strong>
-              <span>Drugs penetrate waxy mycobacterial cell walls and enter infection sites.</span>
+              <strong>1. Cell Entry</strong>
+              <span>Drugs penetrate waxy mycolic-acid mycobacterial walls and lung tubercles.</span>
             </div>
-            <div class="moa-step-card" id="track1-step2">
+            <div class="moa-step" id="track1-step2">
               <div class="step-icon">🧱</div>
-              <strong>Step 2: Wall &amp; RNA Disruption</strong>
-              <span>INH &amp; EMB destroy cell wall components; RIF stops RNA transcription.</span>
+              <strong>2. Wall &amp; RNA Block</strong>
+              <span>INH &amp; EMB halt cell wall building; Rifampin blocks RNA transcription.</span>
             </div>
-            <div class="moa-step-card" id="track1-step3">
+            <div class="moa-step" id="track1-step3">
               <div class="step-icon">💤</div>
-              <strong>Step 3: Dormant Kill</strong>
-              <span>PZA targets semi-dormant bacteria hiding inside immune cells.</span>
+              <strong>3. Dormant Kill</strong>
+              <span>Pyrazinamide eliminates slow-growing bacilli inside acidic immune cells.</span>
             </div>
-            <div class="moa-step-card" id="track1-step4">
+            <div class="moa-step" id="track1-step4">
               <div class="step-icon">✨</div>
-              <strong>Step 4: Eradication</strong>
-              <span>Prevents resistance emergence through powerful four-drug synergy.</span>
+              <strong>4. Synergy Cure</strong>
+              <span>Four-drug combination prevents mutation resistance and sterilizes sputum.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED DRUG NAMES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Drug Names Mnemonic: "R.I.P.E." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ifampin</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>soniazid</span></div>
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>yrazinamide</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>thambutol</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Core Regimen Mnemonic: "R.I.P.E." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ifampin (plus Rifabutin / Rifapentine)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>soniazid (monotherapy or 3HP for latent TB)</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>yrazinamide (first 2 months intensive phase)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>thambutol (guards against resistance)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "N.O.R.P.H."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>europathy (INH — give Vitamin B6 / Pyridoxine) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ptic neuritis &amp; red-green color loss (Ethambutol) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ed-orange tears, sweat, &amp; urine (Rifampin) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>ainful gout / hyperuricemia (Pyrazinamide)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>epatotoxicity across INH, Rifampin, &amp; Pyrazinamide</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Side Effects Mnemonic: "N.O.R.P.H."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>europathy (INH - co-administer Vitamin B6 / Pyridoxine) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>ptic neuritis (Ethambutol - optic nerve damage &amp; red-green color blindness) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ed-orange body fluids discoloration (Rifampin) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>ainful joints / Hyperuricemia &amp; Gout (Pyrazinamide)</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>epatotoxicity (liver toxicity across INH, RIF, and PZA)</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts</h4>
+            <p style="margin-bottom: 0;">Active severe liver disease, pre-existing optic neuritis (Ethambutol), and strong CYP450 drug interactions with Rifampin (reduces oral contraceptive &amp; warfarin effectiveness).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Clinical Warnings</h4>
-          <p>Monitor liver function tests (LFTs) regularly. Ethambutol requires baseline and periodic visual acuity/color discrimination testing.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Administer Vitamin B6 (Pyridoxine) with INH to prevent peripheral numbness/tingling.</li>
+              <li>Advise wearing glasses instead of soft contact lenses (Rifampin stains them orange) and check baseline vision before Ethambutol.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 2. SECOND-LINE ANTI-TB DRUGS ================= -->
-      <section class="drug-class-card">
-        <h2>Second-Line Anti-Tuberculosis Drugs</h2>
-        <p><em>Used when patients develop multi-drug resistant TB (MDR-TB) or cannot tolerate first-line medications.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Fluoroquinolones</strong><span>(Levofloxacin / Moxifloxacin) Strong DNA-gyrase inhibitors used for drug-resistant strains.</span></div>
-            <div class="subdrug-item"><strong>Injectable Aminoglycosides</strong><span>(Amikacin / Streptomycin / Capreomycin) Protein synthesis blockers given via injection.</span></div>
-            <div class="subdrug-item"><strong>Bedaquiline</strong><span>Novel ATP synthase inhibitor used specifically for severe resistant TB.</span></div>
-            <div class="subdrug-item"><strong>Linezolid</strong><span>Oxazolidinone antibiotic effective against resistant intracellular mycobacteria.</span></div>
+      <section class="class-card">
+        <h2>2. Second-Line Anti-Tuberculosis Drugs (MDR / XDR-TB) <span class="target-tag">Resistant TB &bull; 18–24 Months</span></h2>
+        <p class="class-tagline">Reserve bactericidal and bacteriostatic agents used when bacteria resist Isoniazid and Rifampin.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (8 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Bedaquiline</strong>
+              <span class="drug-route">Oral (Group A)</span>
+              <span>Inhibits mycobacterial ATP synthase; cornerstone oral agent for MDR-TB.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Delamanid &amp; Pretomanid</strong>
+              <span class="drug-route">Oral (Nitroimidazoles)</span>
+              <span>Block mycolic acid synthesis and release toxic nitric oxide inside dormant TB bacilli.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Linezolid</strong>
+              <span class="drug-route">Oral / IV (Group A)</span>
+              <span>Oxazolidinone 50S ribosomal blocker used in BPaL regimens for resistant TB.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Levofloxacin &amp; Moxifloxacin</strong>
+              <span class="drug-route">Oral / IV (Group A)</span>
+              <span>Respiratory fluoroquinolones that block mycobacterial DNA gyrase.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Amikacin &amp; Capreomycin</strong>
+              <span class="drug-route">IV / IM (Injectables)</span>
+              <span>Second-line injectable protein synthesis blockers reserved when oral drugs fail.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Ethionamide &amp; Prothionamide</strong>
+              <span class="drug-route">Oral (Thioamides)</span>
+              <span>Structurally related to INH; inhibit mycolic acid synthesis in MDR-TB.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Cycloserine &amp; Terizidone</strong>
+              <span class="drug-route">Oral (Group B)</span>
+              <span>Block D-alanine incorporation into mycobacterial peptidoglycan cell walls.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Para-Aminosalicylic Acid (PAS)</strong>
+              <span class="drug-route">Oral Granules (Group C)</span>
+              <span>Competitive PABA analog that inhibits mycobacterial folic acid synthesis.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Alternative Resistant Pathogen Attack)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(2, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(2)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack2">
-            <div class="moa-step-card" id="track2-step1">
+          <div class="moa-track" id="moaTrack2">
+            <div class="moa-step" id="track2-step1">
               <div class="step-icon">🎯</div>
-              <strong>Step 1: New Targets</strong>
-              <span>Bypasses standard pathways by targeting bacterial ATP production or protein translation.</span>
+              <strong>1. Bypass Resistance</strong>
+              <span>Targets alternative enzymes like ATP synthase, DNA gyrase, and 50S ribosomes.</span>
             </div>
-            <div class="moa-step-card" id="track2-step2">
+            <div class="moa-step" id="track2-step2">
               <div class="step-icon">🛑</div>
-              <strong>Step 2: Replication Halt</strong>
-              <span>Stops resistant bacteria from multiplying inside lung cavities.</span>
+              <strong>2. Energy &amp; DNA Halt</strong>
+              <span>Bedaquiline starves cellular ATP while fluoroquinolones break bacterial DNA.</span>
             </div>
-            <div class="moa-step-card" id="track2-step3">
+            <div class="moa-step" id="track2-step3">
               <div class="step-icon">🛡️</div>
-              <strong>Step 3: Resistance Shield</strong>
-              <span>Added to combination protocols to protect against total treatment failure.</span>
+              <strong>3. Multi-Drug Shield</strong>
+              <span>Combined 4-to-5 drug regimens prevent further resistant mutations.</span>
             </div>
-            <div class="moa-step-card" id="track2-step4">
+            <div class="moa-step" id="track2-step4">
               <div class="step-icon">💡</div>
-              <strong>Step 4: Long-term Cure</strong>
-              <span>Extends treatment duration (up to 18–24 months) to secure complete clearance.</span>
+              <strong>4. Cavity Clearance</strong>
+              <span>Sustained therapy clears resistant bacilli from thick lung cavities.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses Mnemonic: "M.D.R.T.B."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>ulti-drug resistant strains</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>rug intolerance reactions</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ecurrent treatment failure</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>oxic side effect management</span></div>
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>acterial load reduction</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "M.D.R.T.B."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>ulti-drug resistant (MDR) &amp; extensively resistant (XDR) TB</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>rug intolerance or severe allergy to first-line RIPE</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>elapse or treatment failure after standard therapy</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>argeting intracellular &amp; cavitary resistant bacilli</span></div>
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>PaL regimen (Bedaquiline + Pretomanid + Linezolid)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects Mnemonic: "O.T.T.E.R."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>totoxicity &amp; vestibular damage (Amikacin, Capreomycin)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>endonitis &amp; QTc prolongation (Fluoroquinolones, Bedaquiline) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>oxicity to kidneys / nephrotoxicity &amp; low potassium</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ncephalopathy, psychosis, &amp; seizures (Cycloserine)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>educed platelets / optic neuropathy (Linezolid) &amp; GI upset (PAS)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects Mnemonic: "O.T.T.E.R."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>totoxicity / hearing loss (injectables)</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>endon issues (fluoroquinolones)</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>oxicity to kidneys / nephrotoxicity</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>lectrolyte imbalances</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>etinal / optic nerve damage</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts</h4>
+            <p style="margin-bottom: 0;">Baseline QTc prolongation (Bedaquiline, Delamanid, Moxifloxacin), severe renal failure (injectables), and active psychosis or epilepsy (Cycloserine).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Clinical Warnings</h4>
-          <p>Second-line regimens require prolonged supervision, frequent audiometric testing, and close kidney/liver monitoring.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Monitor monthly ECG (QTc interval), audiometry (hearing), electrolytes, and CBC.</li>
+              <li>Give Vitamin B6 (Pyridoxine) with Cycloserine and Ethionamide to reduce CNS neurotoxicity.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- ================= 3. ANTI-LEPROSY DRUGS (MDT) ================= -->
-      <section class="drug-class-card">
-        <h2>Anti-Leprosy Drugs (Multidrug Therapy - MDT)</h2>
-        <p><em>Combination medications used to cure Hansen's disease caused by Mycobacterium leprae.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Dapsone</strong><span>Sulfone antibiotic that blocks bacterial folic acid synthesis; core leprosy drug.</span></div>
-            <div class="subdrug-item"><strong>Rifampin</strong><span>Powerful bactericidal agent included in the monthly MDT blister pack.</span></div>
-            <div class="subdrug-item"><strong>Clofazimine</strong><span>Anti-inflammatory and anti-mycobacterial dye that binds bacterial DNA.</span></div>
+      <!-- ================= 3. ANTI-LEPROSY & MAC DRUGS ================= -->
+      <section class="class-card">
+        <h2>3. Anti-Leprosy Drugs (MDT) &amp; MAC Agents <span class="target-tag">Hansen's Disease &bull; Multidrug Therapy</span></h2>
+        <p class="class-tagline">Core WHO Multidrug Therapy (MDT) blister pack agents plus alternatives for <em>Mycobacterium leprae</em> and MAC.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (7 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Dapsone</strong>
+              <span class="drug-route">Oral (Core MDT Daily)</span>
+              <span>Sulfone folate synthesis inhibitor; daily backbone of paucibacillary &amp; multibacillary MDT.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Rifampin (Rifampicin)</strong>
+              <span class="drug-route">Oral (Core MDT Monthly)</span>
+              <span>Bactericidal RNA polymerase blocker given once monthly under supervision.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Clofazimine</strong>
+              <span class="drug-route">Oral (Core MDT)</span>
+              <span>Binds mycobacterial DNA and reduces inflammatory lepra reactions; tints skin reddish-brown.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Minocycline</strong>
+              <span class="drug-route">Oral (Second-Line MDT)</span>
+              <span>Lipophilic 30S tetracycline with strong bactericidal activity against <em>M. leprae</em>.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Ofloxacin &amp; Moxifloxacin</strong>
+              <span class="drug-route">Oral (Second-Line MDT)</span>
+              <span>Fluoroquinolones used in single-lesion leprosy or rifampin-resistant cases.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Clarithromycin</strong>
+              <span class="drug-route">Oral (Leprosy &amp; MAC)</span>
+              <span>50S macrolide used as an alternative leprosy agent and frontline <em>M. avium</em> (MAC) therapy.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Thalidomide</strong>
+              <span class="drug-route">Oral (ENL Reactions Only)</span>
+              <span>Immunomodulator reserved strictly for severe Type 2 Erythema Nodosum Leprosum reactions.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Leprosy Multidrug Clearance)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(3, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(3)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack3">
-            <div class="moa-step-card" id="track3-step1">
+          <div class="moa-track" id="moaTrack3">
+            <div class="moa-step" id="track3-step1">
               <div class="step-icon">💊</div>
-              <strong>Step 1: MDT Blister Pack</strong>
-              <span>Combining Dapsone, Rifampin, and Clofazimine prevents single-drug resistance.</span>
+              <strong>1. MDT Combination</strong>
+              <span>WHO blister packs pair Dapsone, Rifampin, and Clofazimine to prevent resistance.</span>
             </div>
-            <div class="moa-step-card" id="track3-step2">
+            <div class="moa-step" id="track3-step2">
               <div class="step-icon">🔬</div>
-              <strong>Step 2: Dual Inhibition</strong>
-              <span>Dapsone blocks folate; Rifampin blocks RNA; Clofazimine targets DNA &amp; inflammation.</span>
+              <strong>2. Triple Pathway Hit</strong>
+              <span>Dapsone blocks folate; Rifampin blocks RNA; Clofazimine binds DNA &amp; calms immunity.</span>
             </div>
-            <div class="moa-step-card" id="track3-step3">
+            <div class="moa-step" id="track3-step3">
               <div class="step-icon">🌿</div>
-              <strong>Step 3: Skin &amp; Nerve Rescue</strong>
-              <span>Clears bacilli from skin lesions and peripheral nerves to stop deformity progression.</span>
+              <strong>3. Nerve Protection</strong>
+              <span>Clears bacilli from skin lesions and Schwann cells to halt nerve damage.</span>
             </div>
-            <div class="moa-step-card" id="track3-step4">
+            <div class="moa-step" id="track3-step4">
               <div class="step-icon">✨</div>
-              <strong>Step 4: Clinical Cure</strong>
-              <span>Achieves permanent microbiological cure over 6 to 12+ months.</span>
+              <strong>4. Complete Cure</strong>
+              <span>6 months (paucibacillary) to 12 months (multibacillary) achieves lasting cure.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED REGIMEN MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Treatment Regimen Mnemonic: "D.R.C."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>apsone (daily baseline oral therapy)</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ifampin (monthly supervised dose)</span></div>
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>lofazimine (monthly supervised + daily anti-inflammatory support)</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Core Regimen Mnemonic: "D.R.C."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>apsone (daily oral folate blocker)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ifampin (monthly supervised bactericidal dose)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>lofazimine (monthly supervised + daily anti-inflammatory dose)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects Mnemonic: "S.K.I.N.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>evere hemolytic anemia in G6PD deficiency (Dapsone) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">K</span><span><strong>K</strong>idney / liver enzyme elevations &amp; methemoglobinemia</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ntestinal cramping &amp; crystal enteropathy (Clofazimine)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>atural reddish-brown skin &amp; eye staining (Clofazimine) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>erious birth defects / teratogenicity (Thalidomide)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects Mnemonic: "S.K.I.N.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>inister hemolysis in G6PD deficiency (Dapsone) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">K</span><span><strong>K</strong>idney / liver strain</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>ron deficiency anemia risk</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>atural reddish-brown skin discoloration (Clofazimine) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>evere hypersensitivity skin rashes</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Screen for G6PD deficiency before giving Dapsone. Thalidomide is strictly contraindicated in pregnancy (causes severe limb defects/phocomelia).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Clinical Warnings <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Screen patients for G6PD deficiency before starting Dapsone to avoid acute hemolytic anemia. Warn patients about temporary reddish-brown skin pigmentation changes caused by Clofazimine.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Reassure patients that Clofazimine's reddish-brown skin tint fades gradually after completing therapy.</li>
+              <li>Monitor CBC for hemolysis and teach patients to report tingling, weakness, or new skin nodules (lepra reactions) promptly.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; Antimycobacterial Drugs Study Guide</small>
+    </footer>
   </div>
 
-  <!-- MULTI-TRACK ADDITIVE SEQUENTIAL CASCADE ANIMATION SCRIPT -->
+  <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
+  <div class="modal-overlay" id="tableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📊 Master Summary Table: Antimycobacterial Drugs</h3>
+        <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Quick comparison of TB and leprosy drug classes, expanded agents, mechanisms, and key nursing alerts.</p>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Drug Class</th>
+                <th>Expanded Drugs</th>
+                <th>Mechanism of Action</th>
+                <th>Primary Uses</th>
+                <th>Key ADRs / Nursing Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>First-Line Anti-TB (RIPE &amp; Rifamycins)</strong></td>
+                <td>Isoniazid (INH), Rifampin, Pyrazinamide, Ethambutol, Rifabutin, Rifapentine</td>
+                <td>Blocks mycolic acid wall (INH), RNA polymerase (RIF), acidic bacilli (PZA), arabinosyl transferase (EMB)</td>
+                <td>Active pulmonary &amp; extrapulmonary TB; latent TB (INH or 3HP)</td>
+                <td>INH neuropathy (give Vit B6), Ethambutol optic neuritis, Rifampin red-orange fluids, hepatotoxicity</td>
+              </tr>
+              <tr>
+                <td><strong>Second-Line Anti-TB (MDR / XDR-TB)</strong></td>
+                <td>Bedaquiline, Delamanid, Pretomanid, Linezolid, Levofloxacin, Moxifloxacin, Amikacin, Capreomycin, Ethionamide, Cycloserine, PAS</td>
+                <td>Inhibits ATP synthase, DNA gyrase, 50S/30S ribosomes, or D-alanine cell wall synthesis</td>
+                <td>Multi-drug resistant (MDR-TB) &amp; extensively drug-resistant (XDR-TB)</td>
+                <td>QTc prolongation (Bedaquiline/Moxifloxacin), ototoxicity/nephrotoxicity (injectables), psychosis (Cycloserine)</td>
+              </tr>
+              <tr>
+                <td><strong>Anti-Leprosy (MDT) &amp; MAC Agents</strong></td>
+                <td>Dapsone, Rifampin, Clofazimine, Minocycline, Ofloxacin, Moxifloxacin, Clarithromycin, Thalidomide</td>
+                <td>Blocks folate (Dapsone), RNA polymerase (Rifampin), mycobacterial DNA (Clofazimine), or 30S/50S ribosomes</td>
+                <td>Paucibacillary &amp; multibacillary Hansen's disease (leprosy), ENL reactions, MAC</td>
+                <td>G6PD hemolytic anemia (Dapsone), reddish-brown skin staining (Clofazimine), severe teratogenicity (Thalidomide)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CLASSIFICATION TREE MODAL ================= -->
+  <div class="modal-overlay" id="treeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌳 Classification Tree: Antimycobacterial Agents</h3>
+        <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Visual overview of all 3 antimycobacterial classes and their representative medications.</p>
+        <div class="tree-list">
+          <div class="tree-node">
+            <div class="tree-title">🦠 1. First-Line Anti-Tuberculosis Drugs</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Core R.I.P.E.: Rifampin, Isoniazid, Pyrazinamide, Ethambutol</span>
+              <span class="tree-tag">Additional Rifamycins: Rifabutin (HIV), Rifapentine (Latent TB)</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🛡️ 2. Second-Line Anti-Tuberculosis Drugs (MDR / XDR-TB)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Group A Oral: Bedaquiline, Linezolid, Levofloxacin, Moxifloxacin</span>
+              <span class="tree-tag">Nitroimidazoles: Delamanid, Pretomanid</span>
+              <span class="tree-tag">Injectables &amp; Others: Amikacin, Capreomycin, Ethionamide, Cycloserine, PAS</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🌿 3. Anti-Leprosy (MDT) &amp; MAC Drugs</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Core WHO MDT (D.R.C.): Dapsone, Rifampin, Clofazimine</span>
+              <span class="tree-tag">Alternatives &amp; Reaction Control: Minocycline, Ofloxacin, Clarithromycin, Thalidomide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // State controller for all 3 animation tracks
     const animState = {
       1: { activeStep: 0, isRunning: true, interval: null },
       2: { activeStep: 0, isRunning: true, interval: null },
       3: { activeStep: 0, isRunning: true, interval: null }
     };
 
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    }
+
     function runTrackAnimation(trackNum) {
       const state = animState[trackNum];
       state.activeStep++;
 
-      // Reset sequence after Step 4
       if (state.activeStep > 4) {
         for (let i = 1; i <= 4; i++) {
-          const step = document.getElementById(`track${trackNum}-step${i}`);
-          if (step) {
-            step.className = 'moa-step-card'; // Clear highlight
-          }
+          const step = document.getElementById('track' + trackNum + '-step' + i);
+          if (step) step.className = 'moa-step';
         }
         state.activeStep = 1;
       }
 
-      // Addively light up current step while keeping previous ON
-      const currentStep = document.getElementById(`track${trackNum}-step${state.activeStep}`);
+      const currentStep = document.getElementById('track' + trackNum + '-step' + state.activeStep);
       if (currentStep) {
-        currentStep.classList.add('activated-step-' + state.activeStep);
+        currentStep.classList.add('active-' + state.activeStep);
       }
     }
 
     function startTrackAnimation(trackNum) {
       if (!animState[trackNum].interval) {
         runTrackAnimation(trackNum);
-        animState[trackNum].interval = setInterval(() => runTrackAnimation(trackNum), 1500);
+        animState[trackNum].interval = setInterval(function() {
+          runTrackAnimation(trackNum);
+        }, 1500);
       }
     }
 
@@ -707,22 +1105,19 @@
       state.activeStep = 0;
 
       for (let i = 1; i <= 4; i++) {
-        const step = document.getElementById(`track${trackNum}-step${i}`);
-        if (step) {
-          step.className = 'moa-step-card';
-        }
+        const step = document.getElementById('track' + trackNum + '-step' + i);
+        if (step) step.className = 'moa-step';
       }
 
       state.isRunning = true;
-      const widget = document.getElementById(`moaTrack${trackNum}`).parentElement;
+      const widget = document.getElementById('moaTrack' + trackNum).parentElement;
       const pauseBtn = widget.querySelector('.ctrl-btn');
       if (pauseBtn) pauseBtn.innerText = 'Pause';
 
       startTrackAnimation(trackNum);
     }
 
-    // Auto-start all tracks on DOM load
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', function() {
       for (let i = 1; i <= 3; i++) {
         startTrackAnimation(i);
       }
