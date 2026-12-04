@@ -2,27 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Antiviral Pharmacology Ultimate Master Guide | MK Study Hub</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #0d9488;
       --primary-dark: #0f766e;
       --primary-gradient: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      --accent: #2dd4bf;
-      --bg-gradient: radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.08) 0%, rgba(45, 212, 191, 0.05) 40%, #f8fafc 90%);
       --text-dark: #0f172a;
       --text-muted: #475569;
+      --bg-page: #f8fafc;
       --card-bg: #ffffff;
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-      --mnemonics-bg: #f0fdf4;
-      --mnemonics-border: #bbf7d0;
+      --border: #e2e8f0;
+      --mnemonic-bg: #f0fdfa;
+      --mnemonic-border: #99f6e4;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
-      --radius: 24px;
+      --exam-red: #ef4444;
+
+      /* Distinct Class vs. Drug Color Tags */
+      --class-color: #3730a3;
+      --class-bg: #e0e7ff;
+      --class-border: #c7d2fe;
+
+      --drug-color: #0f766e;
+      --drug-bg: #ccfbf1;
+      --drug-border: #5eead4;
     }
 
     * {
@@ -33,178 +39,270 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
+      background: var(--bg-page);
       color: var(--text-dark);
-      line-height: 1.7;
-      padding: 20px 12px 80px;
-      min-height: 100vh;
+      line-height: 1.6;
+      padding: 16px 10px 48px;
+      overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
-    }
-
-    /* HEADER STYLE */
-    header {
       background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 30px 24px;
-      margin-bottom: 25px;
-      border: 1px solid var(--card-border);
-      box-shadow: var(--shadow-sm);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 6px;
-      background: var(--primary-gradient);
-    }
-
-    .badge-creator {
-      display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 6px 16px;
-      border-radius: 50px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 2.3rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 750px;
-      margin: 0 auto;
-    }
-
-    /* SINGLE SMALL BUTTON CONTAINER */
-    .nav-button-bar {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 30px;
-    }
-
-    .btn-small-mnemonic {
-      background: var(--primary-gradient);
-      color: #ffffff;
-      border: none;
-      padding: 8px 18px;
+      padding: 32px 24px 24px;
       border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
     }
 
-    .btn-small-mnemonic:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 5px 12px rgba(13, 148, 136, 0.35);
+    header {
+      margin-bottom: 28px;
     }
 
-    /* CARDS STRUCTURE */
-    .master-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 35px;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .master-card:hover {
-      box-shadow: 0 20px 35px -10px rgba(13, 148, 136, 0.12);
-    }
-
-    .card-header {
-      background: #f8fafc;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--card-border);
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .card-header h2 {
-      font-size: 1.35rem;
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
       font-weight: 800;
-      color: #1e293b;
+      font-size: 0.8rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 50px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.35);
+    }
+
+    .legend-bar {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .card-body {
-      padding: 24px;
-    }
-
-    .section-intro {
-      font-size: 0.98rem;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
     }
 
-    /* ANIMATED / SIMPLIFIED FLOWCHART */
-    .flow-box {
-      background: #f0fdf4;
-      border: 2px dashed #86efac;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 24px;
-    }
-
-    .flow-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #166534;
+    h1 {
+      font-size: 2.15rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h2::before {
+      content: '';
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    h4 {
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .flow-steps {
+    p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .target-tag {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    /* Color-Coded Class & Drug Tags */
+    .drug-class-tag {
+      display: inline-block;
+      background: var(--class-bg);
+      color: var(--class-color);
+      border: 1px solid var(--class-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .drug-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .drug-name-tag {
+      display: inline-block;
+      background: var(--drug-bg);
+      color: var(--drug-color);
+      border: 1px solid var(--drug-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    /* 3. Classification Cards & Grids */
+    .class-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    .class-tagline {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: -6px 0 16px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .drug-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 4. Simplified Mechanism Flow Box */
+    .flow-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .flow-title {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
     .step {
       background: #ffffff;
-      border: 1px solid #bbf7d0;
-      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       padding: 12px 14px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     }
 
     .step.target {
@@ -212,181 +310,179 @@
       background: #ccfbf1;
     }
 
-    .step-num {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-align: center;
-      line-height: 20px;
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 4px;
     }
 
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
     .step-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
     }
 
     .step-desc {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      line-height: 1.4;
     }
 
-    /* SPECIFIC DRUG CARDS GRID */
-    .drugs-grid {
+    /* 5. Two-Column Layout for Mnemonics, Abbreviations & Alerts */
+    .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    .drug-item {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 20px;
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      position: relative;
+      gap: 8px;
     }
 
-    .class-badge {
-      display: inline-block;
-      background: #e0e7ff;
-      color: #3730a3;
+    .mnemonic-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--mnemonic-border);
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
+
+    .letter {
+      background: var(--primary);
+      color: #ffffff;
       font-weight: 800;
       font-size: 0.78rem;
-      padding: 3px 10px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
-      align-self: flex-start;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .drug-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0f172a;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .exam-pill {
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .drug-row {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .drug-row strong {
-      color: #1e293b;
-      font-weight: 700;
-    }
-
-    /* ABBREVIATIONS BOX */
     .abbr-box {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      border-left: 5px solid #3b82f6;
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-top: 20px;
+      border-left: 5px solid #2563eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .abbr-box h4 {
       color: #1e40af;
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .abbr-box p {
-      font-size: 0.88rem;
+    .abbr-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .abbr-pill {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
       color: #1e3a8a;
     }
 
-    /* MNEMONIC BOX */
-    .mnemonic-card {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
-      border-left: 5px solid var(--primary);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-top: 20px;
-    }
-
-    .mnemonic-card h4 {
-      color: #166534;
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mnemonic-card p {
-      font-size: 0.88rem;
-      color: #14532d;
-    }
-
-    /* WARNING BOX */
-    .warning-card {
+    .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-top: 20px;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .warning-card h4 {
+    .warning-box h4 {
       color: #9f1239;
-      font-size: 0.98rem;
-      font-weight: 800;
+    }
+
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .nurse-box h4 {
+      color: #166534;
+    }
+
+    .clean-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.89rem;
+    }
+
+    .clean-list li {
       margin-bottom: 6px;
     }
 
-    .warning-card p {
-      font-size: 0.88rem;
-      color: #881337;
+    .clean-list li:last-child {
+      margin-bottom: 0;
     }
 
-    /* MODAL POPUP STYLES */
+    .highlight-mark {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* 6. Modals, Summary Table & Tree */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(6px);
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 9999;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       padding: 12px;
     }
 
@@ -397,25 +493,18 @@
 
     .modal-card {
       background: #ffffff;
-      border-radius: 18px;
-      max-width: 650px;
+      border-radius: 16px;
+      max-width: 1000px;
       width: 100%;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      border: 1px solid #e2e8f0;
       overflow: hidden;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
-      padding: 14px 18px;
+      padding: 16px 20px;
       background: var(--primary-gradient);
       color: #ffffff;
       display: flex;
@@ -424,586 +513,654 @@
     }
 
     .modal-header h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
+      color: #ffffff;
+      margin: 0;
     }
 
     .close-btn {
       background: rgba(255, 255, 255, 0.2);
       border: none;
-      color: white;
-      width: 28px;
-      height: 28px;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
     }
 
     .close-btn:hover {
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .modal-body {
-      padding: 18px;
+      padding: 20px;
       overflow-y: auto;
-      flex: 1;
     }
 
-    .modal-section-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #0f766e;
-      margin-top: 12px;
-      margin-bottom: 4px;
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--mnemonic-border);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+      min-width: 760px;
+    }
+
+    .summary-table th {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+    }
+
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table tr:nth-child(even) {
+      background: #f0fdfa;
+    }
+
+    .tree-list {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .modal-body p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+    .tree-node {
+      background: #f0fdfa;
+      border: 1px solid var(--mnemonic-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tree-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
       margin-bottom: 8px;
     }
 
-    /* SUMMARY TABLE SECTION */
-    .table-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--card-border);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 40px;
+    .tree-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .table-responsive {
-      overflow-x: auto;
-      margin-top: 16px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      text-align: left;
-      min-width: 750px;
-    }
-
-    th {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 16px;
+    .tree-tag {
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
       font-weight: 700;
     }
 
-    td {
-      padding: 12px 16px;
-      border-bottom: 1px solid #e2e8f0;
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
       color: var(--text-muted);
-    }
-
-    tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    tr:hover {
-      background: #f1f5f9;
+      font-size: 0.78rem;
     }
 
     @media (max-width: 640px) {
-      body { padding: 10px 6px 60px; }
-      h1 { font-size: 1.7rem; }
-      .card-body { padding: 16px; }
-      .drugs-grid { grid-template-columns: 1fr; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.18rem; }
+      .class-card { padding: 18px 14px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-
-    <!-- HEADER -->
     <header>
-      <span class="badge-creator">Simplified Nursing Pharmacology — Mudassir Khan</span>
+      <div class="header-top">
+        <span class="badge">MK Study Hub &bull; Nursing Pharmacology</span>
+        <div class="header-actions">
+          <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
+          <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
+          <button class="btn-header" onclick="toggleModal('mnemonicsModal')">💡 All Mnemonics</button>
+        </div>
+      </div>
       <h1>Antiviral Pharmacology Ultimate Master Guide</h1>
-      <p class="subtitle">An exceptionally structured breakdown of antiviral drug classifications with clear abbreviations, fully separated HIV, Hepatitis B, and Hepatitis C sections, custom prodrug mnemonics, and high-yield exam points.</p>
+      <p class="subtitle">Clear classification separating Respiratory, HIV, Hepatitis B, Hepatitis C, and Herpes/CMV antivirals—with color-coded drug classes, step-by-step mechanisms, prodrug keys, and clinical alerts.</p>
+      <div class="legend-bar">
+        <strong>Color Key:</strong>
+        <span class="drug-class-tag" style="margin:0;">Drug Class</span>
+        <span class="drug-name-tag">Specific Drug Name</span>
+        <span class="highlight-mark">High-Yield Exam Rule</span>
+      </div>
     </header>
-
-    <!-- SINGLE SMALL BUTTON -->
-    <div class="nav-button-bar">
-      <button class="btn-small-mnemonic" onclick="openModal('allMnemonicsModal')">💡 All Classification Mnemonics</button>
-    </div>
 
     <main>
 
-      <!-- ================= SECTION 1: RESPIRATORY VIRUSES ================= -->
-      <section class="master-card" id="respiratory">
-        <div class="card-header">
-          <h2>🫁 1. Respiratory Virus Antivirals (Influenza, RSV, COVID-19)</h2>
-          <span style="font-size: 0.8rem; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 12px; border-radius: 20px;">Respiratory System</span>
-        </div>
-        <div class="card-body">
-          <p class="section-intro">Target viral entry, uncoating, replication, or cellular release in upper and lower respiratory tract infections.</p>
+      <!-- ================= 1. RESPIRATORY VIRUS ANTIVIRALS ================= -->
+      <section class="class-card" id="respiratory">
+        <h2>1. Respiratory Virus Antivirals (Influenza, RSV, COVID-19) <span class="target-tag">Respiratory Tract</span></h2>
+        <p class="class-tagline">Block viral entry, RNA synthesis, or cellular release in Influenza A/B, RSV, and SARS-CoV-2 infections.</p>
 
-          <!-- FLOWCHART -->
-          <div class="flow-box">
-            <div class="flow-title">⚡ Simplified MOA Flowchart: Neuraminidase Inhibitors</div>
-            <div class="flow-steps">
-              <div class="step">
-                <span class="step-num">1</span>
-                <div class="step-title">Viral Replication</div>
-                <div class="step-desc">Influenza multiplies inside respiratory cells.</div>
+        <div class="info-box">
+          <h4>📂 Drug Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. Neuraminidase Inhibitors</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Oseltamivir</span>
+                <span class="drug-name-tag">Zanamivir</span>
+                <span class="drug-name-tag">Peramivir</span>
               </div>
-              <div class="step target">
-                <span class="step-num">2</span>
-                <div class="step-title">Enzyme Blockade (Target)</div>
-                <div class="step-desc">Drug blocks neuraminidase enzyme from snipping anchors.</div>
-              </div>
-              <div class="step">
-                <span class="step-num">3</span>
-                <div class="step-title">Virions Trapped</div>
-                <div class="step-desc">New viruses stay glued to cells and cannot spread.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SPECIFIC DRUG CARDS -->
-          <div class="drugs-grid">
-            <div class="drug-item">
-              <span class="class-badge">Neuraminidase Inhibitor</span>
-              <div class="drug-name">Oseltamivir <span class="exam-pill">High Yield</span></div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Competitively inhibits viral neuraminidase, preventing viral release.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Influenza A &amp; B treatment (<mark style="background:#fef08a; padding:1px 4px; border-radius:3px;">must start within 48h</mark>).</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Nausea, vomiting, delirium.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Administer with food to minimize GI upset.</div>
+              <span>Treat &amp; prevent Influenza A &amp; B; <span class="highlight-mark">must start within 48 hours</span> of symptom onset.</span>
             </div>
 
-            <div class="drug-item">
-              <span class="class-badge">Endonuclease Inhibitor</span>
-              <div class="drug-name">Baloxavir Marboxil</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Inhibits cap-dependent endonuclease in the viral polymerase complex.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Single-dose oral treatment for acute uncomplicated influenza.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Diarrhea, bronchitis, headache.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> It is a prodrug converted in vivo to active baloxavir.</div>
+            <div class="drug-pill">
+              <div class="drug-class-tag">2. Endonuclease Inhibitor</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Baloxavir Marboxil</span>
+              </div>
+              <span>Single-dose oral prodrug that blocks viral cap-dependent endonuclease in Influenza A &amp; B.</span>
             </div>
-          </div>
 
-          <div class="abbr-box">
-            <h4>📖 Clear Drug Abbreviations</h4>
-            <p>&bull; <strong>RSV:</strong> Respiratory Syncytial Virus | <strong>RdRp:</strong> RNA-Dependent RNA Polymerase | <strong>COVID-19:</strong> Coronavirus Disease 2019</p>
-          </div>
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. RNA Polymerase (RdRp) Blockers</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Remdesivir</span>
+                <span class="drug-name-tag">Molnupiravir</span>
+                <span class="drug-name-tag">Ribavirin</span>
+              </div>
+              <span>Remdesivir (IV) &amp; Molnupiravir treat COVID-19; inhaled Ribavirin treats severe infant RSV.</span>
+            </div>
 
-          <div class="mnemonic-card">
-            <h4>💡 Easy Mnemonic for Respiratory Class: "Flu Gets Out Fast"</h4>
-            <p><strong>F</strong>lu (Influenza) | <strong>G</strong>ets (Baloxavir) | <strong>O</strong>ut (Oseltamivir) | <strong>F</strong>ast (Remdesivir for COVID)</p>
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. RSV Fusion Antibodies</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Palivizumab</span>
+                <span class="drug-name-tag">Nirsevimab</span>
+              </div>
+              <span>Monoclonal antibodies blocking RSV F-protein entry in premature and high-risk infants.</span>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- ================= SECTION 2: HUMAN IMMUNODEFICIENCY VIRUS (HIV) ================= -->
-      <section class="master-card" id="hiv">
-        <div class="card-header">
-          <h2>🎗️ 2. Human Immunodeficiency Virus (HIV) Antivirals</h2>
-          <span style="font-size: 0.8rem; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 12px; border-radius: 20px;">HIV Therapeutics</span>
+        <div class="flow-box">
+          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (Influenza &amp; COVID-19)</div>
+          <div class="flow-steps">
+            <div class="step">
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">RNA Replication Block</span></div>
+              <div class="step-desc">Baloxavir blocks endonuclease initiation; Remdesivir terminates viral RdRp RNA chains.</div>
+            </div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Neuraminidase Block (Target)</span></div>
+              <div class="step-desc">Oseltamivir &amp; Zanamivir inhibit viral neuraminidase from cleaving host sialic acid anchors.</div>
+            </div>
+            <div class="step">
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Virions Trapped</span></div>
+              <div class="step-desc">Newly formed viruses remain clumped on infected respiratory cells and cannot spread.</div>
+            </div>
+          </div>
         </div>
-        <div class="card-body">
-          <p class="section-intro">Comprehensive combination antiretroviral therapy (cART) targeting reverse transcription, viral integration, and protein cleavage.</p>
 
-          <!-- FLOWCHART -->
-          <div class="flow-box">
-            <div class="flow-title">⚡ Simplified MOA Flowchart: NRTI &amp; INSTI Blockade</div>
-            <div class="flow-steps">
-              <div class="step">
-                <span class="step-num">1</span>
-                <div class="step-title">Intracellular Activation</div>
-                <div class="step-desc">NRTIs/NtRTIs are phosphorylated inside host cells.</div>
-              </div>
-              <div class="step target">
-                <span class="step-num">2</span>
-                <div class="step-title">Fake Block / Chelation (Target)</div>
-                <div class="step-desc">Inserts fake bases into DNA or chelates Mg²⁺ at integrase core.</div>
-              </div>
-              <div class="step">
-                <span class="step-num">3</span>
-                <div class="step-title">Replication Halted</div>
-                <div class="step-desc">Stops viral DNA chain extension and nuclear integration.</div>
-              </div>
+        <div class="abbr-box">
+          <h4>📖 Section Abbreviations &amp; Prodrug Key</h4>
+          <div class="abbr-grid">
+            <span class="abbr-pill"><strong>RSV:</strong> Respiratory Syncytial Virus</span>
+            <span class="abbr-pill"><strong>RdRp:</strong> RNA-Dependent RNA Polymerase</span>
+            <span class="abbr-pill"><strong>Prodrug Alert:</strong> Baloxavir marboxil converts in vivo to active baloxavir</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Class Mnemonic: "Flu Gets Out Fast"</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lu (Influenza A &amp; B respiratory targeting)</span></div>
+              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>ets blocked early (<span class="drug-name-tag">Baloxavir</span> single dose)</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ut-of-cell exit stopped (<span class="drug-name-tag">Oseltamivir</span> / <span class="drug-name-tag">Zanamivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ast IV RNA halt for COVID-19 (<span class="drug-name-tag">Remdesivir</span>)</span></div>
             </div>
           </div>
 
-          <!-- SPECIFIC DRUG CARDS -->
-          <div class="drugs-grid">
-            <div class="drug-item">
-              <span class="class-badge">Nucleoside RTI (NRTI)</span>
-              <div class="drug-name">Abacavir (ABC) <span class="exam-pill">Critical Test Alert</span></div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Tri-phosphorylated fake nucleoside causing DNA chain termination.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Backbone agent in combination antiretroviral therapy (cART).</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Severe hypersensitivity reaction, lactic acidosis.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> <mark style="background:#fef08a; padding:1px 4px; border-radius:3px;">Mandatory HLA-B*5701 genetic testing</mark> prior to prescribing!</div>
-            </div>
-
-            <div class="drug-item">
-              <span class="class-badge">Nucleotide RTI (NtRTI)</span>
-              <div class="drug-name">Tenofovir Alafenamide (TAF) / TDF</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Pre-phosphorylated nucleotide analog causing viral DNA chain termination.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Frontline HIV cART, PrEP, and chronic Hepatitis B.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Fanconi syndrome and bone mineral loss (higher with TDF than TAF).</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> TAF is a targeted prodrug achieving higher intracellular levels with less systemic kidney load.</div>
-            </div>
-
-            <div class="drug-item">
-              <span class="class-badge">Integrase Inhibitor (INSTI)</span>
-              <div class="drug-name">Dolutegravir (DTG)</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Chelates magnesium ions at the catalytic core of HIV integrase.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Preferred frontline anchor agent in modern cART regimens.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Insomnia, headache, mild weight gain.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> High genetic barrier to viral drug resistance.</div>
-            </div>
-
-            <div class="drug-item">
-              <span class="class-badge">Protease Inhibitor (PI)</span>
-              <div class="drug-name">Darunavir (DRV)</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Inhibits viral protease from cleaving Gag-Pol polyproteins into mature units.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Treatment-experienced HIV infection and salvage regimens.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Hyperglycemia, lipodystrophy ("buffalo hump"), dyslipidemia.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Always co-administered with a pharmacokinetic booster (Ritonavir or Cobicistat).</div>
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "B.R.E.A.T.H."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>ronchospasm with inhaled <span class="drug-name-tag">Zanamivir</span> (avoid in asthma/COPD) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal &amp; liver enzyme elevations (<span class="drug-name-tag">Remdesivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>mesis, nausea, &amp; diarrhea (<span class="drug-name-tag">Oseltamivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cute delirium / neuropsychiatric events (rare pediatric Influenza)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>eratogenicity &amp; hemolytic anemia (inhaled <span class="drug-name-tag">Ribavirin</span>)</span></div>
             </div>
           </div>
+        </div>
 
-          <div class="abbr-box">
-            <h4>📖 Clear Drug Abbreviations</h4>
-            <p>&bull; <strong>HIV:</strong> Human Immunodeficiency Virus | <strong>cART:</strong> Combination Antiretroviral Therapy | <strong>PrEP:</strong> Pre-Exposure Prophylaxis | <strong>NRTI:</strong> Nucleoside Reverse Transcriptase Inhibitor | <strong>NtRTI:</strong> Nucleotide Reverse Transcriptase Inhibitor | <strong>INSTI:</strong> Integrase Strand Transfer Inhibitor | <strong>PI:</strong> Protease Inhibitor | <strong>AZT:</strong> Zidovudine | <strong>FTC:</strong> Emtricitabine | <strong>3TC:</strong> Lamivudine</p>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts</h4>
+            <p style="margin-bottom: 0;">Inhaled <span class="drug-name-tag">Zanamivir</span> is contraindicated in asthma or COPD due to fatal bronchospasm risk. Inhaled <span class="drug-name-tag">Ribavirin</span> is strictly contraindicated in pregnancy (pregnant staff must avoid room exposure).</p>
           </div>
 
-          <div class="mnemonic-card">
-            <h4>💡 Easy Mnemonic for HIV Class: "Always Try Doing Daily Care"</h4>
-            <p><strong>A</strong>bacavir | <strong>T</strong>enofovir | <strong>D</strong>olutegravir | <strong>D</strong>arunavir (Core active drugs in HIV treatment schemas)</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Administer <span class="drug-name-tag">Oseltamivir</span> with food to prevent nausea; begin within <strong>48 hours</strong> of symptom onset.</li>
+              <li>Avoid dairy products, calcium-fortified drinks, antacids, or iron with <span class="drug-name-tag">Baloxavir</span> (chelates drug and lowers absorption).</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- ================= SECTION 3: HEPATITIS B VIRUS (HBV) ================= -->
-      <section class="master-card" id="hepb">
-        <div class="card-header">
-          <h2>🩺 3. Hepatitis B Virus (HBV) Antivirals</h2>
-          <span style="font-size: 0.8rem; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 12px; border-radius: 20px;">Hepatitis B</span>
-        </div>
-        <div class="card-body">
-          <p class="section-intro">Target chronic HBV polymerase replication and modulate host immune response to suppress viral load and prevent cirrhosis.</p>
+      <!-- ================= 2. HIV ANTIVIRALS (cART) ================= -->
+      <section class="class-card" id="hiv">
+        <h2>2. Human Immunodeficiency Virus (HIV) Antivirals <span class="target-tag">cART &amp; PrEP</span></h2>
+        <p class="class-tagline">Multi-target combination antiretroviral therapy (cART) blocking viral entry, reverse transcription, integration, and maturation.</p>
 
-          <!-- FLOWCHART -->
-          <div class="flow-box">
-            <div class="flow-title">⚡ Simplified MOA Flowchart: HBV Polymerase Inhibition</div>
-            <div class="flow-steps">
-              <div class="step">
-                <span class="step-num">1</span>
-                <div class="step-title">Viral Entry &amp; CccDNA</div>
-                <div class="step-desc">HBV infects hepatocytes and forms stable cccDNA templates.</div>
+        <div class="info-box">
+          <h4>📂 5 Major Antiretroviral Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. NRTIs (Nucleoside Analogs)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Abacavir (ABC)</span>
+                <span class="drug-name-tag">Emtricitabine (FTC)</span>
+                <span class="drug-name-tag">Lamivudine (3TC)</span>
+                <span class="drug-name-tag">Zidovudine (AZT)</span>
               </div>
-              <div class="step target">
-                <span class="step-num">2</span>
-                <div class="step-title">Polymerase Blockade (Target)</div>
-                <div class="step-desc">Oral nucleosides/nucleotides inhibit HBV reverse transcriptase.</div>
-              </div>
-              <div class="step">
-                <span class="step-num">3</span>
-                <div class="step-title">Suppression Achieved</div>
-                <div class="step-desc">Halts DNA synthesis and reduces hepatic inflammation.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SPECIFIC DRUG CARDS -->
-          <div class="drugs-grid">
-            <div class="drug-item">
-              <span class="class-badge">Polymerase Inhibitor</span>
-              <div class="drug-name">Entecavir (ETV)</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Selectively inhibits HBV polymerase base priming and DNA elongation.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> First-line oral maintenance therapy for chronic Hepatitis B.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Headache, fatigue, elevated liver transaminases.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Take on an empty stomach for maximum drug absorption.</div>
+              <span>Tri-phosphorylated inside host cells to cause viral DNA chain termination.</span>
             </div>
 
-            <div class="drug-item">
-              <span class="class-badge">Immunomodulator</span>
-              <div class="drug-name">Peginterferon Alfa-2a (PEG-IFN)</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Activates host JAK-STAT pathway to boost T-cell immunity against infected hepatocytes.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Finite-duration treatment course for HBeAg-positive/negative chronic HBV.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Flu-like symptoms, severe depression/suicidal ideation, neutropenia.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Screen patients for psychiatric history before initiating therapy.</div>
+            <div class="drug-pill">
+              <div class="drug-class-tag">2. NtRTIs (Nucleotide Analogs)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Tenofovir (TAF / TDF)</span>
+              </div>
+              <span>Pre-phosphorylated core agent for HIV cART, PrEP, and Hepatitis B; TAF spares kidneys/bones.</span>
             </div>
-          </div>
 
-          <div class="abbr-box">
-            <h4>📖 Clear Drug Abbreviations</h4>
-            <p>&bull; <strong>HBV:</strong> Hepatitis B Virus | <strong>cccDNA:</strong> Covalently Closed Circular DNA | <strong>ETV:</strong> Entecavir | <strong>PEG-IFN:</strong> Peginterferon Alfa-2a | <strong>HBeAg:</strong> Hepatitis B e-Antigen</p>
-          </div>
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. NNRTIs (Non-Nucleoside)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Efavirenz</span>
+                <span class="drug-name-tag">Rilpivirine</span>
+                <span class="drug-name-tag">Doravirine</span>
+              </div>
+              <span>Bind allosteric pocket on HIV-1 reverse transcriptase directly (no phosphorylation needed).</span>
+            </div>
 
-          <div class="mnemonic-card">
-            <h4>💡 Easy Mnemonic for HBV Class: "Every Patient Heals"</h4>
-            <p><strong>E</strong>ntecavir | <strong>P</strong>eginterferon | <strong>H</strong>ep B controlled!</p>
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. Integrase Inhibitors (INSTIs)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Dolutegravir (DTG)</span>
+                <span class="drug-name-tag">Bictegravir</span>
+                <span class="drug-name-tag">Cabotegravir</span>
+              </div>
+              <span>Frontline anchor drugs; chelate Mg2+ ions to block HIV DNA insertion into host chromosomes.</span>
+            </div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">5. Protease Inhibitors &amp; Entry Blockers</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Darunavir (DRV)</span>
+                <span class="drug-name-tag">Ritonavir</span>
+                <span class="drug-name-tag">Maraviroc</span>
+              </div>
+              <span>Darunavir (boosted by Ritonavir) blocks viral maturation; Maraviroc blocks CCR5 entry.</span>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- ================= SECTION 4: HEPATITIS C VIRUS (HCV) ================= -->
-      <section class="master-card" id="hepc">
-        <div class="card-header">
-          <h2>🧬 4. Hepatitis C Virus (HCV) Direct-Acting Antivirals (DAAs)</h2>
-          <span style="font-size: 0.8rem; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 12px; border-radius: 20px;">Hepatitis C</span>
-        </div>
-        <div class="card-body">
-          <p class="section-intro">Target non-structural (NS) viral proteins to achieve permanent virologic cure (SVR &gt; 95%) without interferon.</p>
-
-          <!-- FLOWCHART -->
-          <div class="flow-box">
-            <div class="flow-title">⚡ Simplified MOA Flowchart: HCV DAA Targets</div>
-            <div class="flow-steps">
-              <div class="step target">
-                <span class="step-num">1</span>
-                <div class="step-title">NS3/4A Protease (-previr)</div>
-                <div class="step-desc">Blocks viral polyprotein cleavage.</div>
-              </div>
-              <div class="step target">
-                <span class="step-num">2</span>
-                <div class="step-title">NS5A Complex (-asvir)</div>
-                <div class="step-desc">Stops RNA replication assembly.</div>
-              </div>
-              <div class="step target">
-                <span class="step-num">3</span>
-                <div class="step-title">NS5B Polymerase (-buvir)</div>
-                <div class="step-desc">Stops RNA chain extension.</div>
-              </div>
+        <div class="flow-box">
+          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (HIV Replication Cascade)</div>
+          <div class="flow-steps">
+            <div class="step">
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Reverse Transcription Block</span></div>
+              <div class="step-desc">NRTIs/NtRTIs act as fake DNA chain terminators; NNRTIs distort reverse transcriptase.</div>
             </div>
-          </div>
-
-          <!-- SPECIFIC DRUG CARDS -->
-          <div class="drugs-grid">
-            <div class="drug-item">
-              <span class="class-badge">NS5B Polymerase Inhibitor</span>
-              <div class="drug-name">Sofosbuvir (SOF) <span class="exam-pill">Black Box Warning</span></div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Nucleotide analog inhibiting HCV NS5B RNA-dependent RNA polymerase.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Pan-genotypic backbone for curative Hepatitis C regimens.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Fatigue, headache, severe symptomatic bradycardia.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> <mark style="background:#fef08a; padding:1px 4px; border-radius:3px;">NEVER combine with Amiodarone</mark> (causes fatal heart block!).</div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Integrase Chelation (Target)</span></div>
+              <div class="step-desc">INSTIs (<span class="drug-name-tag">Dolutegravir</span>) bind Mg2+ at the integrase catalytic core, preventing DNA splicing.</div>
             </div>
-
-            <div class="drug-item">
-              <span class="class-badge">Guanosine Analog Adjunct</span>
-              <div class="drug-name">Ribavirin (RBV)</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Depletes GTP pools, inducing lethal mutations in viral RNA.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Combination therapy for refractory HCV cases.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Dose-dependent hemolytic anemia, severe teratogenicity.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Pregnancy Category X; requires strict double contraception.</div>
+            <div class="step">
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Protease Maturation Halt</span></div>
+              <div class="step-desc">Protease inhibitors (<span class="drug-name-tag">Darunavir</span>) prevent Gag-Pol cleavage, leaving immature non-infectious virions.</div>
             </div>
-          </div>
-
-          <div class="abbr-box">
-            <h4>📖 Clear Drug Abbreviations</h4>
-            <p>&bull; <strong>HCV:</strong> Hepatitis C Virus | <strong>DAA:</strong> Direct-Acting Antiviral | <strong>SVR:</strong> Sustained Virologic Response | <strong>SOF:</strong> Sofosbuvir | <strong>RBV:</strong> Ribavirin | <strong>NS:</strong> Non-Structural Protein</p>
-          </div>
-
-          <div class="mnemonic-card">
-            <h4>💡 Easy Mnemonic for HCV Class: "Super Cure for Hep C"</h4>
-            <p><strong>S</strong>ofosbuvir | <strong>C</strong>uring | <strong>H</strong>ep C effectively!</p>
           </div>
         </div>
-      </section>
 
-      <!-- ================= SECTION 5: HERPESVIRUS & CMV ================= -->
-      <section class="master-card" id="herpes">
-        <div class="card-header">
-          <h2>🔬 5. Herpesvirus (HSV/VZV) &amp; Cytomegalovirus (CMV) Agents</h2>
-          <span style="font-size: 0.8rem; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 12px; border-radius: 20px;">Herpes / CMV</span>
+        <div class="abbr-box">
+          <h4>📖 Clear HIV Abbreviations &amp; Prodrug Key</h4>
+          <div class="abbr-grid">
+            <span class="abbr-pill"><strong>cART:</strong> Combination Antiretroviral Therapy</span>
+            <span class="abbr-pill"><strong>PrEP:</strong> Pre-Exposure Prophylaxis</span>
+            <span class="abbr-pill"><strong>NRTI / NtRTI:</strong> Nucleoside / Nucleotide Reverse Transcriptase Inhibitor</span>
+            <span class="abbr-pill"><strong>INSTI:</strong> Integrase Strand Transfer Inhibitor</span>
+            <span class="abbr-pill"><strong>PI:</strong> Protease Inhibitor</span>
+            <span class="abbr-pill"><strong>Prodrug Alert:</strong> TAF (Tenofovir Alafenamide) targets lymphoid cells with lower kidney/bone toxicity than TDF</span>
+          </div>
         </div>
-        <div class="card-body">
-          <p class="section-intro">Nucleoside analogues requiring viral or cellular kinase activation to inhibit viral DNA polymerase in HSV, VZV, and CMV.</p>
 
-          <!-- FLOWCHART -->
-          <div class="flow-box">
-            <div class="flow-title">⚡ Simplified MOA Flowchart: Acyclovir Kinase Activation</div>
-            <div class="flow-steps">
-              <div class="step">
-                <span class="step-num">1</span>
-                <div class="step-title">Viral Kinase Entry</div>
-                <div class="step-desc">Activated by viral Thymidine Kinase inside infected cells.</div>
-              </div>
-              <div class="step target">
-                <span class="step-num">2</span>
-                <div class="step-title">Triphosphate Conversion (Target)</div>
-                <div class="step-desc">Host enzymes convert drug into active triphosphate form.</div>
-              </div>
-              <div class="step">
-                <span class="step-num">3</span>
-                <div class="step-title">DNA Polymerase Blocked</div>
-                <div class="step-desc">Stops viral DNA chain extension and replication.</div>
-              </div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Core HIV Drug Mnemonic: "Always Try Doing Daily Care"</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>bacavir (NRTI — test HLA-B*5701 first!)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>enofovir TAF/TDF (NtRTI backbone &amp; PrEP)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>olutegravir / Bictegravir (INSTI frontline anchor)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>arunavir (Protease Inhibitor for salvage therapy)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombination boosters (<span class="drug-name-tag">Ritonavir</span> / <span class="drug-name-tag">Cobicistat</span>)</span></div>
             </div>
           </div>
 
-          <!-- SPECIFIC DRUG CARDS -->
-          <div class="drugs-grid">
-            <div class="drug-item">
-              <span class="class-badge">Thymidine Kinase-Dependent</span>
-              <div class="drug-name">Valacyclovir / Acyclovir <span class="exam-pill">Renal Hazard</span></div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Viral thymidine kinase activation followed by selective viral DNA polymerase inhibition.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Genital herpes outbreaks, chickenpox, shingles (VZV), HSV encephalitis.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Crystalline nephropathy (IV administration), neurotoxicity.</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> <mark style="background:#fef08a; padding:1px 4px; border-radius:3px;">Run IV normal saline hydration</mark> alongside infusion to prevent kidney crystal damage!</div>
-            </div>
-
-            <div class="drug-item">
-              <span class="class-badge">UL97 Kinase-Dependent</span>
-              <div class="drug-name">Valganciclovir / Ganciclovir</div>
-              <div class="drug-row"><strong>Mechanism of Action:</strong> Activated by viral UL97 kinase in CMV to inhibit viral DNA polymerase.</div>
-              <div class="drug-row"><strong>Primary Uses:</strong> Treatment and prophylaxis of severe CMV retinitis in immunocompromised hosts.</div>
-              <div class="drug-row"><strong>Side Effects (ADRs):</strong> Severe bone marrow suppression (neutropenia, thrombocytopenia).</div>
-              <div class="drug-row"><strong>Nursing Pearl:</strong> Valganciclovir is the oral prodrug of ganciclovir with 10x greater bioavailability.</div>
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "H.I.V.M.E.D."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ypersensitivity fatal reaction (<span class="drug-name-tag">Abacavir</span> — check HLA-B*5701) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ncreased blood sugar, lipids, &amp; lipodystrophy (Protease Inhibitors)</span></div>
+              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>ivid dreams, dizziness, &amp; CNS mood effects (<span class="drug-name-tag">Efavirenz</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>arrow suppression / severe anemia (<span class="drug-name-tag">Zidovudine</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated lactic acid &amp; hepatic steatosis (NRTI class warning)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ecreased bone density &amp; renal Fanconi syndrome (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
             </div>
           </div>
+        </div>
 
-          <div class="abbr-box">
-            <h4>📖 Clear Drug Abbreviations</h4>
-            <p>&bull; <strong>HSV:</strong> Herpes Simplex Virus | <strong>VZV:</strong> Varicella-Zoster Virus | <strong>CMV:</strong> Cytomegalovirus | <strong>TK:</strong> Thymidine Kinase</p>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;"><span class="highlight-mark">Mandatory HLA-B*5701 genetic screening</span> before starting <span class="drug-name-tag">Abacavir</span> (never re-challenge if hypersensitivity occurs). Avoid <span class="drug-name-tag">Efavirenz</span> in severe psychiatric illness.</p>
           </div>
 
-          <div class="mnemonic-card">
-            <h4>💡 Easy Mnemonic for Herpes Class: "Always Guard Cold Sores"</h4>
-            <p><strong>A</strong>cyclovir | <strong>G</strong>anciclovir | Combat cold sores, shingles, and cytomegalovirus!</p>
-          </div>
-
-          <div class="warning-card">
-            <h4>🚫 Critical Nursing Exam Safety Warnings</h4>
-            <p>
-              &bull; <strong>Hepatitis B Reactivation:</strong> Test for HBV before starting or stopping Tenofovir/Lamivudine regimens.<br>
-              &bull; <strong>Acyclovir Hydration:</strong> Prevent acute tubular kidney injury with high-volume IV normal saline.<br>
-              &bull; <strong>Sofosbuvir + Amiodarone:</strong> Absolute contraindication due to lethal cardiac arrest/bradycardia risk.
-            </p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Separate INSTIs (<span class="drug-name-tag">Dolutegravir</span>, <span class="drug-name-tag">Bictegravir</span>) from calcium, iron, or antacids by 2–6 hours.</li>
+              <li>Emphasize strict daily adherence (greater than 95%) to prevent viral resistance; give <span class="drug-name-tag">Zidovudine</span> IV during labor to prevent perinatal HIV transmission.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- ================= SECTION 6: MASTER SUMMARY TABLE ================= -->
-      <section class="table-card">
-        <h2 style="font-size: 1.45rem; font-weight: 800; color: #1e293b; margin-bottom: 8px;">📊 Master Antiviral Summary &amp; Exam Recap Table</h2>
-        <p class="section-intro">High-yield quick review matching every drug class, representative agents, mechanisms, uses, and primary nursing alerts.</p>
+      <!-- ================= 3. HEPATITIS B VIRUS (HBV) ================= -->
+      <section class="class-card" id="hepb">
+        <h2>3. Hepatitis B Virus (HBV) Antivirals <span class="target-tag">Chronic Liver Suppression</span></h2>
+        <p class="class-tagline">Suppress HBV DNA polymerase replication and boost host immunity to prevent cirrhosis and liver cancer.</p>
 
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Drug Class</th>
-                <th>Representative Drugs &amp; Abbreviations</th>
-                <th>Primary Mechanism of Action</th>
-                <th>Primary Clinical Uses</th>
-                <th>Key ADRs &amp; Nursing Alerts</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Respiratory</strong></td>
-                <td>Neuraminidase Inhibitors</td>
-                <td>Oseltamivir, Zanamivir</td>
-                <td>Prevents viral release from sialic acid receptors</td>
-                <td>Influenza A &amp; B (within 48 hours)</td>
-                <td>Nausea, delirium; start early</td>
-              </tr>
-              <tr>
-                <td><strong>HIV</strong></td>
-                <td>NRTIs / NtRTIs</td>
-                <td>Abacavir (ABC), Tenofovir (TDF/TAF), Zidovudine (AZT)</td>
-                <td>Fake nucleoside/tide causes DNA chain termination</td>
-                <td>cART Backbone &amp; PrEP</td>
-                <td>Lactic acidosis, HLA-B*5701 test for Abacavir</td>
-              </tr>
-              <tr>
-                <td><strong>Hepatitis B</strong></td>
-                <td>HBV Polymerase Blockers</td>
-                <td>Entecavir (ETV), Peginterferon (PEG-IFN)</td>
-                <td>Inhibits viral reverse transcriptase &amp; boosts immunity</td>
-                <td>Chronic Hepatitis B maintenance</td>
-                <td>Elevated CK, psychiatric screening for IFN</td>
-              </tr>
-              <tr>
-                <td><strong>Hepatitis C</strong></td>
-                <td>HCV DAAs</td>
-                <td>Sofosbuvir (SOF), Ribavirin (RBV)</td>
-                <td>Inhibits NS5B polymerase, NS5A, and protease</td>
-                <td>Curative treatment for chronic HCV</td>
-                <td>Fatigue; <mark style="background:#fef08a;">NO Amiodarone with Sofosbuvir</mark></td>
-              </tr>
-              <tr>
-                <td><strong>Herpes / CMV</strong></td>
-                <td>Kinase-Dependent Analogs</td>
-                <td>Acyclovir (ACV), Ganciclovir (GCV)</td>
-                <td>Inhibits viral DNA polymerase after kinase activation</td>
-                <td>Genital HSV, Shingles, CMV Retinitis</td>
-                <td>Crystalline nephropathy (hydrate IV), bone marrow suppression</td>
-              </tr>
-              <tr>
-                <td><strong>Advanced HIV</strong></td>
-                <td>INSTIs &amp; PIs</td>
-                <td>Dolutegravir (DTG), Darunavir (DRV)</td>
-                <td>Chelates Mg²⁺ (INSTI) or blocks protein cleavage (PI)</td>
-                <td>Frontline &amp; Salvage HIV cART</td>
-                <td>Insomnia, hyperglycemia, lipodystrophy</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="info-box">
+          <h4>📂 Drug Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. HBV Polymerase Inhibitors</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Entecavir (ETV)</span>
+                <span class="drug-name-tag">Tenofovir (TAF / TDF)</span>
+                <span class="drug-name-tag">Lamivudine (3TC)</span>
+                <span class="drug-name-tag">Adefovir</span>
+              </div>
+              <span>Oral nucleoside/nucleotide analogs; Entecavir &amp; Tenofovir are first-line with high resistance barriers.</span>
+            </div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">2. Host Immunomodulator</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Peginterferon Alfa-2a (PEG-IFN)</span>
+              </div>
+              <span>Subcutaneous weekly cytokine that activates host JAK-STAT immunity for finite-course HBV clearance.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-box">
+          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (HBV Suppression)</div>
+          <div class="flow-steps">
+            <div class="step">
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Hepatocyte Infection</span></div>
+              <div class="step-desc">HBV enters liver cells and uses viral reverse transcriptase to copy pregenomic RNA into DNA.</div>
+            </div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Polymerase Blockade (Target)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Entecavir</span> &amp; <span class="drug-name-tag">Tenofovir</span> terminate HBV DNA chains; <span class="drug-name-tag">PEG-IFN</span> boosts cytotoxic T-cells.</div>
+            </div>
+            <div class="step">
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Cirrhosis Prevention</span></div>
+              <div class="step-desc">Undetectable HBV viral load halts hepatic fibrosis, cirrhosis, and hepatocellular carcinoma.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="abbr-box">
+          <h4>📖 Section Abbreviations</h4>
+          <div class="abbr-grid">
+            <span class="abbr-pill"><strong>HBV:</strong> Hepatitis B Virus</span>
+            <span class="abbr-pill"><strong>cccDNA:</strong> Covalently Closed Circular DNA</span>
+            <span class="abbr-pill"><strong>ETV:</strong> Entecavir</span>
+            <span class="abbr-pill"><strong>PEG-IFN:</strong> Peginterferon Alfa-2a</span>
+            <span class="abbr-pill"><strong>HBeAg:</strong> Hepatitis B e-Antigen</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Class Mnemonic: "Every Patient Heals"</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ntecavir (take on empty stomach)</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>eginterferon Alfa-2a (weekly injection)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ep B controlled alongside <span class="drug-name-tag">Tenofovir</span>!</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "F.L.A.R.E."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lare of severe acute Hepatitis B if stopped abruptly <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>actic acidosis &amp; fatty liver (nucleoside analogs)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>ffective depression &amp; suicidal ideation (<span class="drug-name-tag">Peginterferon</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal &amp; bone monitoring needed (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>xtreme flu-like fever, chills, &amp; neutropenia (<span class="drug-name-tag">Peginterferon</span>)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;"><strong>Black Box Warning:</strong> Discontinuing HBV therapy abruptly can trigger life-threatening acute Hepatitis B flares. <span class="drug-name-tag">Peginterferon</span> is contraindicated in decompensated cirrhosis and severe depression.</p>
+          </div>
+
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Administer <span class="drug-name-tag">Entecavir</span> on an <strong>empty stomach</strong> (at least 2 hours before or after a meal).</li>
+              <li>Screen for HIV co-infection before starting HBV monotherapy (prevents incomplete HIV resistance).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-    </main>
+      <!-- ================= 4. HEPATITIS C VIRUS (HCV) ================= -->
+      <section class="class-card" id="hepc">
+        <h2>4. Hepatitis C Virus (HCV) Direct-Acting Antivirals <span class="target-tag">Curative Therapy (SVR &gt; 95%)</span></h2>
+        <p class="class-tagline">Target non-structural (NS) HCV proteins directly to achieve permanent virologic cure in 8–12 weeks.</p>
 
-  </div>
+        <div class="info-box">
+          <h4>📂 Drug Classes &amp; Specific Agents (Suffix-Coded!)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. NS5B Polymerase ("-buvir")</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Sofosbuvir (SOF)</span>
+                <span class="drug-name-tag">Dasabuvir</span>
+              </div>
+              <span>Pan-genotypic nucleotide backbone that terminates HCV RNA chain synthesis.</span>
+            </div>
 
-  <!-- ================= SINGLE MODAL CONTAINING ALL MNEMONICS ================= -->
-  <div class="modal-overlay" id="allMnemonicsModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>💡 All Antiviral Classification Mnemonics</h3>
-        <button class="close-btn" onclick="closeModal('allMnemonicsModal')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Review all easy-to-remember class mnemonics in one clean place:</p>
-        
-        <div class="modal-section-title">🫁 1. Respiratory Viruses</div>
-        <p><strong>"Flu Gets Out Fast"</strong> &rarr; <strong>F</strong>lu (Influenza) | <strong>G</strong>ets (Baloxavir) | <strong>O</strong>ut (Oseltamivir) | <strong>F</strong>ast (Remdesivir for COVID)</p>
+            <div class="drug-pill">
+              <div class="drug-class-tag">2. NS5A Inhibitors ("-asvir")</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Velpatasvir</span>
+                <span class="drug-name-tag">Ledipasvir</span>
+                <span class="drug-name-tag">Pibrentasvir</span>
+              </div>
+              <span>Inhibit viral NS5A replication complex assembly and virion release (always paired in combo pills).</span>
+            </div>
 
-        <div class="modal-section-title">🎗️ 2. HIV Antivirals</div>
-        <p><strong>"Always Try Doing Daily Care"</strong> &rarr; <strong>A</strong>bacavir | <strong>T</strong>enofovir | <strong>D</strong>olutegravir | <strong>D</strong>arunavir (Core active drugs in HIV treatment schemas)</p>
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. NS3/4A Protease ("-previr")</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Glecaprevir</span>
+                <span class="drug-name-tag">Voxilaprevir</span>
+                <span class="drug-name-tag">Grazoprevir</span>
+              </div>
+              <span>Block HCV serine protease from cleaving viral polyproteins into active enzymes.</span>
+            </div>
 
-        <div class="modal-section-title">🩺 3. Hepatitis B (HBV)</div>
-        <p><strong>"Every Patient Heals"</strong> &rarr; <strong>E</strong>ntecavir | <strong>P</strong>eginterferon | <strong>H</strong>ep B controlled!</p>
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. Guanosine Analog Adjunct</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Ribavirin (RBV)</span>
+              </div>
+              <span>Added in decompensated cirrhosis or refractory genotypes to induce lethal RNA mutations.</span>
+            </div>
+          </div>
+        </div>
 
-        <div class="modal-section-title">🧬 4. Hepatitis C (HCV)</div>
-        <p><strong>"Super Cure for Hep C"</strong> &rarr; <strong>S</strong>ofosbuvir | <strong>C</strong>uring | <strong>H</strong>ep C effectively!</p>
+        <div class="flow-box">
+          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (3-Point HCV DAA Blockade)</div>
+          <div class="flow-steps">
+            <div class="step target">
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">NS3/4A Protease (-previr)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Glecaprevir</span> stops viral polyprotein cleavage into functional HCV proteins.</div>
+            </div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">NS5A Complex (-asvir)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Velpatasvir</span> / <span class="drug-name-tag">Ledipasvir</span> disrupts viral RNA replication factories inside liver cells.</div>
+            </div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">NS5B Polymerase (-buvir)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Sofosbuvir</span> halts RNA chain elongation, curing HCV in greater than 95% of patients.</div>
+            </div>
+          </div>
+        </div>
 
-        <div class="modal-section-title">🔬 5. Herpes &amp; CMV</div>
-        <p><strong>"Always Guard Cold Sores"</strong> &rarr; <strong>A</strong>cyclovir | <strong>G</strong>anciclovir | Combat cold sores, shingles, and cytomegalovirus!</p>
+        <div class="abbr-box">
+          <h4>📖 Section Abbreviations &amp; Naming Suffix Key</h4>
+          <div class="abbr-grid">
+            <span class="abbr-pill"><strong>DAA:</strong> Direct-Acting Antiviral</span>
+            <span class="abbr-pill"><strong>SVR:</strong> Sustained Virologic Response (Cure)</span>
+            <span class="abbr-pill"><strong>-previr:</strong> Protease Inhibitor</span>
+            <span class="abbr-pill"><strong>-asvir:</strong> NS5A Inhibitor</span>
+            <span class="abbr-pill"><strong>-buvir:</strong> NS5B Polymerase Inhibitor</span>
+          </div>
+        </div>
 
-        <div class="modal-section-title">💊 Prodrugs Quick Key</div>
-        <p><strong>Baloxavir marboxil</strong>, <strong>Tenofovir alafenamide (TAF)</strong>, and <strong>Valacyclovir / Valganciclovir</strong> are chemically modified ester "pro" forms built for optimal oral bioavailability or cell-targeted release!</p>
-      </div>
-    </div>
-  </div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Class Mnemonic: "Super Cure for Hep C"</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ofosbuvir (<span class="drug-name-tag">-buvir</span> NS5B backbone)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombinations with <span class="drug-name-tag">-asvir</span> &amp; <span class="drug-name-tag">-previr</span></span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ep C permanently cured (SVR &gt; 95%)!</span></div>
+            </div>
+          </div>
 
-  <script>
-    function openModal(modalId) {
-      document.getElementById(modalId).classList.add('active');
-    }
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "B.R.A.D.Y."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>radycardia / heart block if combined with <span class="drug-name-tag">Amiodarone</span> <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ibavirin dose-dependent hemolytic anemia</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>void in pregnancy — Category X teratogen (<span class="drug-name-tag">Ribavirin</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>rug interactions with acid reducers (PPIs reduce Ledipasvir/Velpatasvir)</span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>ellow jaundice / HBV reactivation risk during HCV clearance</span></div>
+            </div>
+          </div>
+        </div>
 
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove('active');
-    }
-  </script>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;"><span class="highlight-mark">NEVER combine Sofosbuvir with Amiodarone</span> (causes fatal symptomatic bradycardia). <span class="drug-name-tag">Ribavirin</span> is Pregnancy Category X (requires 2 forms of contraception during and for 6 months after therapy).</p>
+          </div>
 
-</body>
-</html>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Screen all patients for Hepatitis B (HBsAg and anti-HBc) before starting HCV DAAs to prevent fatal HBV reactivation.</li>
+              <li>Avoid proton pump inhibitors (PPIs) or separate antacids when giving <span class="drug-name-tag">Ledipasvir</span> or <span class="drug-name-tag">Velpatasvir</span> (need stomach acid to dissolve).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. HERPESVIRUS & CMV ================= -->
+      <section class="class-card" id="herpes">
+        <h2>5. Herpesvirus (HSV/VZV) &amp; Cytomegalovirus (CMV) Agents <span class="target-tag">Viral DNA Polymerase</span></h2>
+        <p class="class-tagline">Inhibit viral DNA polymerase in HSV-1/2, Varicella-Zoster (Shingles), and Cytomegalovirus (CMV).</p>
+
+        <div class="info-box">
+          <h4>📂 Drug Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. Thymidine Kinase-Dependent (HSV/VZV)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Acyclovir (ACV)</span>
+                <span class="drug-name-tag">Valacyclovir</span>
+                <span class="drug-name-tag">Famciclovir</span>
+              </div>
+              <span>Activated selectively by viral thymidine kinase; treat genital herpes, chickenpox, shingles, &amp; HSV encephalitis.</span>
+            </div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">2. UL97 Kinase-Dependent (CMV)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Ganciclovir (GCV)</span>
+                <span class="drug-name-tag">Valganciclovir</span>
+              </div>
+              <span>Activated by CMV viral UL97 kinase; first-line for CMV retinitis and transplant CMV prophylaxis.</span>
+            </div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. Kinase-Independent Polymerase Blockers</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Foscarnet</span>
+                <span class="drug-name-tag">Cidofovir</span>
+              </div>
+              <span>Do NOT require viral kinase activation; reserved for Acyclovir- or Ganciclovir-resistant HSV/CMV.</span>
+            </div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. CMV DNA Terminase Inhibitor</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Letermovir</span>
+              </div>
+              <span>Blocks CMV viral terminase complex; prevents CMV infection in stem cell transplant recipients without marrow toxicity.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-box">
+          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (Selective Viral Kinase Activation)</div>
+          <div class="flow-steps">
+            <div class="step">
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Viral Kinase Trigger</span></div>
+              <div class="step-desc">Viral Thymidine Kinase (HSV/VZV) or UL97 Kinase (CMV) adds the first phosphate inside infected cells.</div>
+            </div>
+            <div class="step target">
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Triphosphate Conversion (Target)</span></div>
+              <div class="step-desc">Host cellular kinases add two more phosphates to form active drug-triphosphate.</div>
+            </div>
+            <div class="step">
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">DNA Chain Termination</span></div>
+              <div class="step-desc">Inhibits viral DNA polymerase and terminates viral DNA chain growth (Foscarnet/Cidofovir act directly).</div>
+            </div>
