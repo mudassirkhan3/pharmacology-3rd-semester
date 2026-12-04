@@ -267,14 +267,25 @@
       padding: 14px;
     }
 
-    .drug-pill span {
+    .drug-pill span.desc-text {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       line-height: 1.45;
     }
 
-    /* 4. Simplified Mechanism Flow Box */
+    .simple-idea {
+      display: block;
+      background: #f0fdfa;
+      border-left: 3px solid var(--primary);
+      padding: 5px 8px;
+      margin-top: 6px;
+      border-radius: 4px;
+      font-size: 0.81rem;
+      color: #0f766e;
+    }
+
+    /* 4. Super-Simple Mechanism Flow Box */
     .flow-box {
       background: #f0fdfa;
       border: 1px solid #99f6e4;
@@ -284,11 +295,21 @@
     }
 
     .flow-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--primary-dark);
       font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .flow-big-picture {
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      color: #0f172a;
       margin-bottom: 12px;
     }
 
@@ -314,7 +335,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .step-num {
@@ -332,15 +353,15 @@
     }
 
     .step-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text-dark);
     }
 
     .step-desc {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* 5. Two-Column Layout for Mnemonics, Abbreviations & Alerts */
@@ -631,7 +652,7 @@
   <div class="container">
     <header>
       <div class="header-top">
-        <span class="badge">MK Study Hub &bull; Nursing Pharmacology</span>
+        <span class="badge">MK Study Hub &bull; Easy Nursing Pharmacology</span>
         <div class="header-actions">
           <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
           <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
@@ -639,7 +660,7 @@
         </div>
       </div>
       <h1>Antiviral Pharmacology Ultimate Master Guide</h1>
-      <p class="subtitle">Clear classification separating Respiratory, HIV, Hepatitis B, Hepatitis C, and Herpes/CMV antivirals—with color-coded drug classes, step-by-step mechanisms, prodrug keys, and clinical alerts.</p>
+      <p class="subtitle">Written in simple, everyday words so anyone can easily understand how antiviral drugs stop viruses—with color-coded drug classes, easy analogies, mnemonics, and exam rules.</p>
       <div class="legend-bar">
         <strong>Color Key:</strong>
         <span class="drug-class-tag" style="margin:0;">Drug Class</span>
@@ -652,8 +673,8 @@
 
       <!-- ================= 1. RESPIRATORY VIRUS ANTIVIRALS ================= -->
       <section class="class-card" id="respiratory">
-        <h2>1. Respiratory Virus Antivirals (Influenza, RSV, COVID-19) <span class="target-tag">Respiratory Tract</span></h2>
-        <p class="class-tagline">Block viral entry, RNA synthesis, or cellular release in Influenza A/B, RSV, and SARS-CoV-2 infections.</p>
+        <h2>1. Respiratory Virus Antivirals (Influenza, RSV, COVID-19) <span class="target-tag">Breathing &amp; Lung Viruses</span></h2>
+        <p class="class-tagline">Stop breathing-tract viruses from entering lung cells, copying themselves, or escaping to infect new cells.</p>
 
         <div class="info-box">
           <h4>📂 Drug Classes &amp; Specific Agents</h4>
@@ -665,7 +686,8 @@
                 <span class="drug-name-tag">Zanamivir</span>
                 <span class="drug-name-tag">Peramivir</span>
               </div>
-              <span>Treat &amp; prevent Influenza A &amp; B; <span class="highlight-mark">must start within 48 hours</span> of symptom onset.</span>
+              <span class="desc-text">Treat &amp; prevent Flu A &amp; B (<span class="highlight-mark">start within 48 hours</span>).</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Blocks the virus's "scissors" so new flu viruses stay glued to infected cells and cannot escape.</span>
             </div>
 
             <div class="drug-pill">
@@ -673,54 +695,58 @@
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Baloxavir Marboxil</span>
               </div>
-              <span>Single-dose oral prodrug that blocks viral cap-dependent endonuclease in Influenza A &amp; B.</span>
+              <span class="desc-text">Single-dose oral tablet for sudden, uncomplicated flu.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Jams the flu virus's copy machine right at the start so it cannot make new copies.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">3. RNA Polymerase (RdRp) Blockers</div>
+              <div class="drug-class-tag">3. RNA Copy-Machine Blockers</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Remdesivir</span>
                 <span class="drug-name-tag">Molnupiravir</span>
                 <span class="drug-name-tag">Ribavirin</span>
               </div>
-              <span>Remdesivir (IV) &amp; Molnupiravir treat COVID-19; inhaled Ribavirin treats severe infant RSV.</span>
+              <span class="desc-text">Remdesivir &amp; Molnupiravir treat COVID-19; inhaled Ribavirin treats severe infant RSV.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Feeds faulty building blocks into the virus's RNA copy machine (RdRp) so it breaks down.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">4. RSV Fusion Antibodies</div>
+              <div class="drug-class-tag">4. RSV Protective Antibodies</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Palivizumab</span>
                 <span class="drug-name-tag">Nirsevimab</span>
               </div>
-              <span>Monoclonal antibodies blocking RSV F-protein entry in premature and high-risk infants.</span>
+              <span class="desc-text">Protective shots given to premature and high-risk babies to prevent RSV.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Acts like a shield that stops the RSV virus from sticking to and entering baby lung cells.</span>
             </div>
           </div>
         </div>
 
         <div class="flow-box">
-          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (Influenza &amp; COVID-19)</div>
+          <div class="flow-title">⚡ Easy Mechanism of Action: How These Drugs Trap &amp; Stop Lung Viruses</div>
+          <div class="flow-big-picture">💡 <strong>Big Picture:</strong> Either jam the virus's <strong>copy machine</strong> inside the cell, or lock the <strong>exit door</strong> so new viruses stay stuck and cannot spread.</div>
           <div class="flow-steps">
             <div class="step">
-              <div class="step-header"><span class="step-num">1</span><span class="step-title">RNA Replication Block</span></div>
-              <div class="step-desc">Baloxavir blocks endonuclease initiation; Remdesivir terminates viral RdRp RNA chains.</div>
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Jam the Copy Machine</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Baloxavir</span> (endonuclease) and <span class="drug-name-tag">Remdesivir</span> (RdRp) stop the virus from copying its genetic code inside your lung cells.</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">2</span><span class="step-title">Neuraminidase Block (Target)</span></div>
-              <div class="step-desc">Oseltamivir &amp; Zanamivir inhibit viral neuraminidase from cleaving host sialic acid anchors.</div>
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Block the "Scissors" (Target)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Oseltamivir</span> &amp; <span class="drug-name-tag">Zanamivir</span> block the viral enzyme (neuraminidase) that cuts new viruses loose from the cell surface.</div>
             </div>
             <div class="step">
-              <div class="step-header"><span class="step-num">3</span><span class="step-title">Virions Trapped</span></div>
-              <div class="step-desc">Newly formed viruses remain clumped on infected respiratory cells and cannot spread.</div>
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Viruses Get Trapped</span></div>
+              <div class="step-desc">Because they cannot cut themselves free, new viruses clump together on the cell and cannot infect healthy lungs.</div>
             </div>
           </div>
         </div>
 
         <div class="abbr-box">
-          <h4>📖 Section Abbreviations &amp; Prodrug Key</h4>
+          <h4>📖 Simple Abbreviations &amp; Prodrug Key</h4>
           <div class="abbr-grid">
-            <span class="abbr-pill"><strong>RSV:</strong> Respiratory Syncytial Virus</span>
-            <span class="abbr-pill"><strong>RdRp:</strong> RNA-Dependent RNA Polymerase</span>
-            <span class="abbr-pill"><strong>Prodrug Alert:</strong> Baloxavir marboxil converts in vivo to active baloxavir</span>
+            <span class="abbr-pill"><strong>RSV:</strong> Respiratory Syncytial Virus (baby chest virus)</span>
+            <span class="abbr-pill"><strong>RdRp:</strong> Viral RNA Copy Enzyme</span>
+            <span class="abbr-pill"><strong>Prodrug Alert:</strong> Baloxavir marboxil wakes up inside your body into active baloxavir</span>
           </div>
         </div>
 
@@ -728,21 +754,21 @@
           <div class="mnemonic-box">
             <h4>💡 Class Mnemonic: "Flu Gets Out Fast"</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lu (Influenza A &amp; B respiratory targeting)</span></div>
-              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>ets blocked early (<span class="drug-name-tag">Baloxavir</span> single dose)</span></div>
-              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ut-of-cell exit stopped (<span class="drug-name-tag">Oseltamivir</span> / <span class="drug-name-tag">Zanamivir</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ast IV RNA halt for COVID-19 (<span class="drug-name-tag">Remdesivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lu (Influenza A &amp; B)</span></div>
+              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>ets jammed early (<span class="drug-name-tag">Baloxavir</span> 1-time pill)</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ut-of-cell escape blocked (<span class="drug-name-tag">Oseltamivir</span> / <span class="drug-name-tag">Zanamivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ast IV COVID-19 blocker (<span class="drug-name-tag">Remdesivir</span>)</span></div>
             </div>
           </div>
 
           <div class="mnemonic-box">
             <h4>💡 Side Effects Mnemonic: "B.R.E.A.T.H."</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>ronchospasm with inhaled <span class="drug-name-tag">Zanamivir</span> (avoid in asthma/COPD) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal &amp; liver enzyme elevations (<span class="drug-name-tag">Remdesivir</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>mesis, nausea, &amp; diarrhea (<span class="drug-name-tag">Oseltamivir</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cute delirium / neuropsychiatric events (rare pediatric Influenza)</span></div>
-              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>eratogenicity &amp; hemolytic anemia (inhaled <span class="drug-name-tag">Ribavirin</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>reathing spasm with inhaled <span class="drug-name-tag">Zanamivir</span> (avoid in asthma/COPD) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>aised liver &amp; kidney lab numbers (<span class="drug-name-tag">Remdesivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>mesis (vomiting), nausea, &amp; diarrhea (<span class="drug-name-tag">Oseltamivir</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cute confusion / behavior changes (rare in kids with flu)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>oxic to unborn babies &amp; lowers red blood cells (inhaled <span class="drug-name-tag">Ribavirin</span>)</span></div>
             </div>
           </div>
         </div>
@@ -750,14 +776,14 @@
         <div class="two-col">
           <div class="warning-box">
             <h4>🚫 Contraindications &amp; Alerts</h4>
-            <p style="margin-bottom: 0;">Inhaled <span class="drug-name-tag">Zanamivir</span> is contraindicated in asthma or COPD due to fatal bronchospasm risk. Inhaled <span class="drug-name-tag">Ribavirin</span> is strictly contraindicated in pregnancy (pregnant staff must avoid room exposure).</p>
+            <p style="margin-bottom: 0;">Do not give inhaled <span class="drug-name-tag">Zanamivir</span> to patients with asthma or COPD (can close airways). Inhaled <span class="drug-name-tag">Ribavirin</span> harms unborn babies (pregnant nurses must not enter the room).</p>
           </div>
 
           <div class="nurse-box">
             <h4>⭐ Important Nursing Points</h4>
             <ul class="clean-list">
-              <li>Administer <span class="drug-name-tag">Oseltamivir</span> with food to prevent nausea; begin within <strong>48 hours</strong> of symptom onset.</li>
-              <li>Avoid dairy products, calcium-fortified drinks, antacids, or iron with <span class="drug-name-tag">Baloxavir</span> (chelates drug and lowers absorption).</li>
+              <li>Give <span class="drug-name-tag">Oseltamivir</span> with food to stop stomach upset; start within <strong>48 hours</strong> of first symptoms.</li>
+              <li>Do not give <span class="drug-name-tag">Baloxavir</span> with milk, calcium drinks, antacids, or iron (they block the drug from absorbing).</li>
             </ul>
           </div>
         </div>
@@ -766,7 +792,7 @@
       <!-- ================= 2. HIV ANTIVIRALS (cART) ================= -->
       <section class="class-card" id="hiv">
         <h2>2. Human Immunodeficiency Virus (HIV) Antivirals <span class="target-tag">cART &amp; PrEP</span></h2>
-        <p class="class-tagline">Multi-target combination antiretroviral therapy (cART) blocking viral entry, reverse transcription, integration, and maturation.</p>
+        <p class="class-tagline">Daily combination therapy (cART) that attacks HIV at multiple steps so it cannot multiply or destroy immune cells.</p>
 
         <div class="info-box">
           <h4>📂 5 Major Antiretroviral Classes &amp; Specific Agents</h4>
@@ -779,7 +805,8 @@
                 <span class="drug-name-tag">Lamivudine (3TC)</span>
                 <span class="drug-name-tag">Zidovudine (AZT)</span>
               </div>
-              <span>Tri-phosphorylated inside host cells to cause viral DNA chain termination.</span>
+              <span class="desc-text">Core backbone pills used in daily HIV combinations.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Acts like a broken DNA Lego brick—once HIV puts it in, the DNA chain stops growing.</span>
             </div>
 
             <div class="drug-pill">
@@ -787,7 +814,8 @@
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Tenofovir (TAF / TDF)</span>
               </div>
-              <span>Pre-phosphorylated core agent for HIV cART, PrEP, and Hepatitis B; TAF spares kidneys/bones.</span>
+              <span class="desc-text">Mainstay drug for HIV treatment, HIV prevention (PrEP), and Hepatitis B.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> A ready-to-use broken DNA brick that shuts down HIV DNA copying (TAF is gentler on kidneys &amp; bones).</span>
             </div>
 
             <div class="drug-pill">
@@ -797,7 +825,8 @@
                 <span class="drug-name-tag">Rilpivirine</span>
                 <span class="drug-name-tag">Doravirine</span>
               </div>
-              <span>Bind allosteric pocket on HIV-1 reverse transcriptase directly (no phosphorylation needed).</span>
+              <span class="desc-text">Direct blockers of HIV-1 reverse transcriptase enzyme.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Sticks onto the side of HIV's copying enzyme and bends it out of shape so it cannot work.</span>
             </div>
 
             <div class="drug-pill">
@@ -807,48 +836,51 @@
                 <span class="drug-name-tag">Bictegravir</span>
                 <span class="drug-name-tag">Cabotegravir</span>
               </div>
-              <span>Frontline anchor drugs; chelate Mg2+ ions to block HIV DNA insertion into host chromosomes.</span>
+              <span class="desc-text">Preferred first-choice anchor drugs in modern HIV therapy.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Steals the "glue" (magnesium) so HIV cannot paste its DNA into our human cell's DNA.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">5. Protease Inhibitors &amp; Entry Blockers</div>
+              <div class="drug-class-tag">5. Protease &amp; Entry Blockers</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Darunavir (DRV)</span>
                 <span class="drug-name-tag">Ritonavir</span>
                 <span class="drug-name-tag">Maraviroc</span>
               </div>
-              <span>Darunavir (boosted by Ritonavir) blocks viral maturation; Maraviroc blocks CCR5 entry.</span>
+              <span class="desc-text">Darunavir (boosted by Ritonavir) stops virus maturation; Maraviroc blocks cell entry.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Darunavir blocks the "scissors" (protease) that trim virus parts; Maraviroc locks the front door (CCR5).</span>
             </div>
           </div>
         </div>
 
         <div class="flow-box">
-          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (HIV Replication Cascade)</div>
+          <div class="flow-title">⚡ Easy Mechanism of Action: Stopping HIV Step-by-Step</div>
+          <div class="flow-big-picture">💡 <strong>Big Picture:</strong> HIV needs to (1) copy its code into DNA, (2) paste that DNA into our cell, and (3) cut its proteins into working pieces. HIV drugs block all 3 steps!</div>
           <div class="flow-steps">
             <div class="step">
-              <div class="step-header"><span class="step-num">1</span><span class="step-title">Reverse Transcription Block</span></div>
-              <div class="step-desc">NRTIs/NtRTIs act as fake DNA chain terminators; NNRTIs distort reverse transcriptase.</div>
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Stop DNA Building (RTIs)</span></div>
+              <div class="step-desc">NRTIs/NtRTIs act as fake DNA bricks that stop chain growth; NNRTIs bend the copying tool (reverse transcriptase).</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">2</span><span class="step-title">Integrase Chelation (Target)</span></div>
-              <div class="step-desc">INSTIs (<span class="drug-name-tag">Dolutegravir</span>) bind Mg2+ at the integrase catalytic core, preventing DNA splicing.</div>
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Stop DNA Pasting (Target)</span></div>
+              <div class="step-desc">INSTIs (<span class="drug-name-tag">Dolutegravir</span>) grab magnesium ions inside the integrase enzyme so HIV cannot paste its DNA into human DNA.</div>
             </div>
             <div class="step">
-              <div class="step-header"><span class="step-num">3</span><span class="step-title">Protease Maturation Halt</span></div>
-              <div class="step-desc">Protease inhibitors (<span class="drug-name-tag">Darunavir</span>) prevent Gag-Pol cleavage, leaving immature non-infectious virions.</div>
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Stop Final Cutting (PIs)</span></div>
+              <div class="step-desc">Protease inhibitors (<span class="drug-name-tag">Darunavir</span>) stop the virus from cutting long proteins into working parts—leaving weak, harmless viruses.</div>
             </div>
           </div>
         </div>
 
         <div class="abbr-box">
-          <h4>📖 Clear HIV Abbreviations &amp; Prodrug Key</h4>
+          <h4>📖 Simple HIV Abbreviations &amp; Prodrug Key</h4>
           <div class="abbr-grid">
-            <span class="abbr-pill"><strong>cART:</strong> Combination Antiretroviral Therapy</span>
-            <span class="abbr-pill"><strong>PrEP:</strong> Pre-Exposure Prophylaxis</span>
-            <span class="abbr-pill"><strong>NRTI / NtRTI:</strong> Nucleoside / Nucleotide Reverse Transcriptase Inhibitor</span>
-            <span class="abbr-pill"><strong>INSTI:</strong> Integrase Strand Transfer Inhibitor</span>
-            <span class="abbr-pill"><strong>PI:</strong> Protease Inhibitor</span>
-            <span class="abbr-pill"><strong>Prodrug Alert:</strong> TAF (Tenofovir Alafenamide) targets lymphoid cells with lower kidney/bone toxicity than TDF</span>
+            <span class="abbr-pill"><strong>cART:</strong> Combination HIV Therapy (3 drugs together)</span>
+            <span class="abbr-pill"><strong>PrEP:</strong> Daily pill to prevent HIV before exposure</span>
+            <span class="abbr-pill"><strong>NRTI / NtRTI:</strong> Fake DNA Bricks</span>
+            <span class="abbr-pill"><strong>INSTI:</strong> DNA-Pasting Blocker</span>
+            <span class="abbr-pill"><strong>PI:</strong> Protein-Cutting Blocker</span>
+            <span class="abbr-pill"><strong>Prodrug Alert:</strong> TAF delivers Tenofovir directly into immune cells with less kidney/bone harm than TDF</span>
           </div>
         </div>
 
@@ -856,10 +888,10 @@
           <div class="mnemonic-box">
             <h4>💡 Core HIV Drug Mnemonic: "Always Try Doing Daily Care"</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>bacavir (NRTI — test HLA-B*5701 first!)</span></div>
-              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>enofovir TAF/TDF (NtRTI backbone &amp; PrEP)</span></div>
-              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>olutegravir / Bictegravir (INSTI frontline anchor)</span></div>
-              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>arunavir (Protease Inhibitor for salvage therapy)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>bacavir (check HLA-B*5701 blood test first!)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>enofovir TAF/TDF (backbone &amp; PrEP)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>olutegravir / Bictegravir (first-choice INSTI)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>arunavir (protease blocker)</span></div>
               <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombination boosters (<span class="drug-name-tag">Ritonavir</span> / <span class="drug-name-tag">Cobicistat</span>)</span></div>
             </div>
           </div>
@@ -867,12 +899,12 @@
           <div class="mnemonic-box">
             <h4>💡 Side Effects Mnemonic: "H.I.V.M.E.D."</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ypersensitivity fatal reaction (<span class="drug-name-tag">Abacavir</span> — check HLA-B*5701) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ncreased blood sugar, lipids, &amp; lipodystrophy (Protease Inhibitors)</span></div>
-              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>ivid dreams, dizziness, &amp; CNS mood effects (<span class="drug-name-tag">Efavirenz</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>arrow suppression / severe anemia (<span class="drug-name-tag">Zidovudine</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated lactic acid &amp; hepatic steatosis (NRTI class warning)</span></div>
-              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ecreased bone density &amp; renal Fanconi syndrome (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ypersensitivity severe allergy (<span class="drug-name-tag">Abacavir</span> — test HLA-B*5701) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ncreased blood sugar, cholesterol, &amp; body fat shifts (Protease Inhibitors)</span></div>
+              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>ivid dreams, dizziness, &amp; mood swings (<span class="drug-name-tag">Efavirenz</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>arrow suppression / low red blood cells (<span class="drug-name-tag">Zidovudine</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated lactic acid &amp; fatty liver (NRTI class alert)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ecreased bone strength &amp; kidney leak (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
             </div>
           </div>
         </div>
@@ -880,14 +912,14 @@
         <div class="two-col">
           <div class="warning-box">
             <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
-            <p style="margin-bottom: 0;"><span class="highlight-mark">Mandatory HLA-B*5701 genetic screening</span> before starting <span class="drug-name-tag">Abacavir</span> (never re-challenge if hypersensitivity occurs). Avoid <span class="drug-name-tag">Efavirenz</span> in severe psychiatric illness.</p>
+            <p style="margin-bottom: 0;"><span class="highlight-mark">Mandatory HLA-B*5701 genetic blood test</span> before giving <span class="drug-name-tag">Abacavir</span> (never give again if allergy occurs). Avoid <span class="drug-name-tag">Efavirenz</span> in severe depression or psychosis.</p>
           </div>
 
           <div class="nurse-box">
             <h4>⭐ Important Nursing Points</h4>
             <ul class="clean-list">
-              <li>Separate INSTIs (<span class="drug-name-tag">Dolutegravir</span>, <span class="drug-name-tag">Bictegravir</span>) from calcium, iron, or antacids by 2–6 hours.</li>
-              <li>Emphasize strict daily adherence (greater than 95%) to prevent viral resistance; give <span class="drug-name-tag">Zidovudine</span> IV during labor to prevent perinatal HIV transmission.</li>
+              <li>Keep <span class="drug-name-tag">Dolutegravir</span> &amp; <span class="drug-name-tag">Bictegravir</span> 2–6 hours apart from antacids, calcium, or iron supplements.</li>
+              <li>Teach patients never to skip doses (prevents HIV resistance); give IV <span class="drug-name-tag">Zidovudine</span> during childbirth to protect the baby.</li>
             </ul>
           </div>
         </div>
@@ -895,59 +927,60 @@
 
       <!-- ================= 3. HEPATITIS B VIRUS (HBV) ================= -->
       <section class="class-card" id="hepb">
-        <h2>3. Hepatitis B Virus (HBV) Antivirals <span class="target-tag">Chronic Liver Suppression</span></h2>
-        <p class="class-tagline">Suppress HBV DNA polymerase replication and boost host immunity to prevent cirrhosis and liver cancer.</p>
+        <h2>3. Hepatitis B Virus (HBV) Antivirals <span class="target-tag">Liver Protection</span></h2>
+        <p class="class-tagline">Stop Hepatitis B from multiplying inside liver cells and help your immune system control the virus.</p>
 
         <div class="info-box">
           <h4>📂 Drug Classes &amp; Specific Agents</h4>
           <div class="drug-grid">
             <div class="drug-pill">
-              <div class="drug-class-tag">1. HBV Polymerase Inhibitors</div>
+              <div class="drug-class-tag">1. HBV Copy-Machine Blockers</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Entecavir (ETV)</span>
                 <span class="drug-name-tag">Tenofovir (TAF / TDF)</span>
                 <span class="drug-name-tag">Lamivudine (3TC)</span>
-                <span class="drug-name-tag">Adefovir</span>
               </div>
-              <span>Oral nucleoside/nucleotide analogs; Entecavir &amp; Tenofovir are first-line with high resistance barriers.</span>
+              <span class="desc-text">Daily oral tablets; Entecavir &amp; Tenofovir are first-choice treatments.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Uses fake DNA bricks to jam the Hepatitis B copying enzyme (polymerase) so the virus cannot multiply.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">2. Host Immunomodulator</div>
+              <div class="drug-class-tag">2. Immune-System Booster</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Peginterferon Alfa-2a (PEG-IFN)</span>
               </div>
-              <span>Subcutaneous weekly cytokine that activates host JAK-STAT immunity for finite-course HBV clearance.</span>
+              <span class="desc-text">Weekly injection given for a fixed time period (usually 48 weeks).</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Acts like an alarm bell that wakes up your body's fighter cells (T-cells) to destroy virus-infected liver cells.</span>
             </div>
           </div>
         </div>
 
         <div class="flow-box">
-          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (HBV Suppression)</div>
+          <div class="flow-title">⚡ Easy Mechanism of Action: Protecting Liver Cells from Hepatitis B</div>
+          <div class="flow-big-picture">💡 <strong>Big Picture:</strong> Either jam the virus's <strong>DNA copy machine</strong> with daily pills, or <strong>wake up your immune cells</strong> to clear infected liver cells.</div>
           <div class="flow-steps">
             <div class="step">
-              <div class="step-header"><span class="step-num">1</span><span class="step-title">Hepatocyte Infection</span></div>
-              <div class="step-desc">HBV enters liver cells and uses viral reverse transcriptase to copy pregenomic RNA into DNA.</div>
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Virus Enters Liver</span></div>
+              <div class="step-desc">Hepatitis B enters liver cells and uses a copying enzyme (HBV polymerase) to build new viral DNA.</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">2</span><span class="step-title">Polymerase Blockade (Target)</span></div>
-              <div class="step-desc"><span class="drug-name-tag">Entecavir</span> &amp; <span class="drug-name-tag">Tenofovir</span> terminate HBV DNA chains; <span class="drug-name-tag">PEG-IFN</span> boosts cytotoxic T-cells.</div>
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Stop Copying / Boost Defense</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Entecavir</span> &amp; <span class="drug-name-tag">Tenofovir</span> jam the DNA copy machine; <span class="drug-name-tag">Peginterferon</span> boosts immune T-cells.</div>
             </div>
             <div class="step">
-              <div class="step-header"><span class="step-num">3</span><span class="step-title">Cirrhosis Prevention</span></div>
-              <div class="step-desc">Undetectable HBV viral load halts hepatic fibrosis, cirrhosis, and hepatocellular carcinoma.</div>
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Liver Scarring Prevented</span></div>
+              <div class="step-desc">Keeping virus levels near zero stops liver inflammation, cirrhosis (scarring), and liver cancer.</div>
             </div>
           </div>
         </div>
 
         <div class="abbr-box">
-          <h4>📖 Section Abbreviations</h4>
+          <h4>📖 Simple Abbreviations</h4>
           <div class="abbr-grid">
             <span class="abbr-pill"><strong>HBV:</strong> Hepatitis B Virus</span>
-            <span class="abbr-pill"><strong>cccDNA:</strong> Covalently Closed Circular DNA</span>
             <span class="abbr-pill"><strong>ETV:</strong> Entecavir</span>
             <span class="abbr-pill"><strong>PEG-IFN:</strong> Peginterferon Alfa-2a</span>
-            <span class="abbr-pill"><strong>HBeAg:</strong> Hepatitis B e-Antigen</span>
+            <span class="abbr-pill"><strong>cccDNA:</strong> Hidden viral DNA reservoir inside liver cells</span>
           </div>
         </div>
 
@@ -955,8 +988,8 @@
           <div class="mnemonic-box">
             <h4>💡 Class Mnemonic: "Every Patient Heals"</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ntecavir (take on empty stomach)</span></div>
-              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>eginterferon Alfa-2a (weekly injection)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ntecavir (take on an empty stomach)</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>eginterferon Alfa-2a (weekly shot)</span></div>
               <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ep B controlled alongside <span class="drug-name-tag">Tenofovir</span>!</span></div>
             </div>
           </div>
@@ -964,11 +997,11 @@
           <div class="mnemonic-box">
             <h4>💡 Side Effects Mnemonic: "F.L.A.R.E."</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lare of severe acute Hepatitis B if stopped abruptly <span class="exam-badge">IMP FOR EXAM</span></span></div>
-              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>actic acidosis &amp; fatty liver (nucleoside analogs)</span></div>
-              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>ffective depression &amp; suicidal ideation (<span class="drug-name-tag">Peginterferon</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal &amp; bone monitoring needed (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>xtreme flu-like fever, chills, &amp; neutropenia (<span class="drug-name-tag">Peginterferon</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>lare-up of severe liver inflammation if stopped suddenly <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>actic acid buildup &amp; fatty liver</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>nxiety, severe depression, &amp; suicidal thoughts (<span class="drug-name-tag">Peginterferon</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal &amp; bone checks needed (<span class="drug-name-tag">Tenofovir TDF</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>xtreme flu-like fever, chills, &amp; low white blood cells (<span class="drug-name-tag">Peginterferon</span>)</span></div>
             </div>
           </div>
         </div>
@@ -976,14 +1009,14 @@
         <div class="two-col">
           <div class="warning-box">
             <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
-            <p style="margin-bottom: 0;"><strong>Black Box Warning:</strong> Discontinuing HBV therapy abruptly can trigger life-threatening acute Hepatitis B flares. <span class="drug-name-tag">Peginterferon</span> is contraindicated in decompensated cirrhosis and severe depression.</p>
+            <p style="margin-bottom: 0;"><strong>Black Box Warning:</strong> Never stop HBV pills suddenly—doing so can trigger a dangerous Hepatitis B liver flare. Do not give <span class="drug-name-tag">Peginterferon</span> in severe depression or failing liver.</p>
           </div>
 
           <div class="nurse-box">
             <h4>⭐ Important Nursing Points</h4>
             <ul class="clean-list">
-              <li>Administer <span class="drug-name-tag">Entecavir</span> on an <strong>empty stomach</strong> (at least 2 hours before or after a meal).</li>
-              <li>Screen for HIV co-infection before starting HBV monotherapy (prevents incomplete HIV resistance).</li>
+              <li>Give <span class="drug-name-tag">Entecavir</span> on an <strong>empty stomach</strong> (2 hours before or 2 hours after eating).</li>
+              <li>Test for HIV before starting Hepatitis B pills alone so HIV does not become drug-resistant.</li>
             </ul>
           </div>
         </div>
@@ -991,11 +1024,11 @@
 
       <!-- ================= 4. HEPATITIS C VIRUS (HCV) ================= -->
       <section class="class-card" id="hepc">
-        <h2>4. Hepatitis C Virus (HCV) Direct-Acting Antivirals <span class="target-tag">Curative Therapy (SVR &gt; 95%)</span></h2>
-        <p class="class-tagline">Target non-structural (NS) HCV proteins directly to achieve permanent virologic cure in 8–12 weeks.</p>
+        <h2>4. Hepatitis C Virus (HCV) Direct-Acting Antivirals <span class="target-tag">Cures Over 95% in 8–12 Weeks</span></h2>
+        <p class="class-tagline">Attack specific Hepatitis C virus proteins directly to wipe out the virus permanently without interferon shots.</p>
 
         <div class="info-box">
-          <h4>📂 Drug Classes &amp; Specific Agents (Suffix-Coded!)</h4>
+          <h4>📂 Drug Classes &amp; Specific Agents (Look at the Word Endings!)</h4>
           <div class="drug-grid">
             <div class="drug-pill">
               <div class="drug-class-tag">1. NS5B Polymerase ("-buvir")</div>
@@ -1003,7 +1036,8 @@
                 <span class="drug-name-tag">Sofosbuvir (SOF)</span>
                 <span class="drug-name-tag">Dasabuvir</span>
               </div>
-              <span>Pan-genotypic nucleotide backbone that terminates HCV RNA chain synthesis.</span>
+              <span class="desc-text">Main backbone pill used across all Hepatitis C types.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Slides into the virus's RNA copy machine and stops the genetic chain from growing.</span>
             </div>
 
             <div class="drug-pill">
@@ -1013,7 +1047,8 @@
                 <span class="drug-name-tag">Ledipasvir</span>
                 <span class="drug-name-tag">Pibrentasvir</span>
               </div>
-              <span>Inhibit viral NS5A replication complex assembly and virion release (always paired in combo pills).</span>
+              <span class="desc-text">Always combined with a "-buvir" or "-previr" drug in one tablet.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Wrecks the virus's internal "assembly factory" inside liver cells so new viruses cannot be built.</span>
             </div>
 
             <div class="drug-pill">
@@ -1023,45 +1058,48 @@
                 <span class="drug-name-tag">Voxilaprevir</span>
                 <span class="drug-name-tag">Grazoprevir</span>
               </div>
-              <span>Block HCV serine protease from cleaving viral polyproteins into active enzymes.</span>
+              <span class="desc-text">Blocks the virus's protein-cutting enzyme.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Blocks the virus's "scissors" (protease) so raw virus strips cannot be cut into working pieces.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">4. Guanosine Analog Adjunct</div>
+              <div class="drug-class-tag">4. Helper RNA Scrambler</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Ribavirin (RBV)</span>
               </div>
-              <span>Added in decompensated cirrhosis or refractory genotypes to induce lethal RNA mutations.</span>
+              <span class="desc-text">Added only in hard-to-treat or severe liver cirrhosis cases.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Scrambles the virus's genetic letters so it makes fatal copying mistakes and dies out.</span>
             </div>
           </div>
         </div>
 
         <div class="flow-box">
-          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (3-Point HCV DAA Blockade)</div>
+          <div class="flow-title">⚡ Easy Mechanism of Action: 3-Way Attack That Cures Hepatitis C</div>
+          <div class="flow-big-picture">💡 <strong>Big Picture:</strong> Combine 2 or 3 word endings (<strong>-previr</strong> + <strong>-asvir</strong> + <strong>-buvir</strong>) to stop cutting, stop assembly, and stop copying at the same time!</div>
           <div class="flow-steps">
             <div class="step target">
-              <div class="step-header"><span class="step-num">1</span><span class="step-title">NS3/4A Protease (-previr)</span></div>
-              <div class="step-desc"><span class="drug-name-tag">Glecaprevir</span> stops viral polyprotein cleavage into functional HCV proteins.</div>
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Block "Scissors" (-previr)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Glecaprevir</span> stops the protease enzyme from cutting long protein chains into active virus parts.</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">2</span><span class="step-title">NS5A Complex (-asvir)</span></div>
-              <div class="step-desc"><span class="drug-name-tag">Velpatasvir</span> / <span class="drug-name-tag">Ledipasvir</span> disrupts viral RNA replication factories inside liver cells.</div>
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Shut the Factory (-asvir)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Velpatasvir</span> / <span class="drug-name-tag">Ledipasvir</span> breaks the NS5A assembly room inside liver cells.</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">3</span><span class="step-title">NS5B Polymerase (-buvir)</span></div>
-              <div class="step-desc"><span class="drug-name-tag">Sofosbuvir</span> halts RNA chain elongation, curing HCV in greater than 95% of patients.</div>
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">Jam Copy Machine (-buvir)</span></div>
+              <div class="step-desc"><span class="drug-name-tag">Sofosbuvir</span> stops the NS5B RNA copy machine, curing over 95% of patients.</div>
             </div>
           </div>
         </div>
 
         <div class="abbr-box">
-          <h4>📖 Section Abbreviations &amp; Naming Suffix Key</h4>
+          <h4>📖 Simple Abbreviations &amp; Drug Ending Key</h4>
           <div class="abbr-grid">
             <span class="abbr-pill"><strong>DAA:</strong> Direct-Acting Antiviral</span>
-            <span class="abbr-pill"><strong>SVR:</strong> Sustained Virologic Response (Cure)</span>
-            <span class="abbr-pill"><strong>-previr:</strong> Protease Inhibitor</span>
-            <span class="abbr-pill"><strong>-asvir:</strong> NS5A Inhibitor</span>
-            <span class="abbr-pill"><strong>-buvir:</strong> NS5B Polymerase Inhibitor</span>
+            <span class="abbr-pill"><strong>SVR:</strong> Sustained Virologic Response (Permanent Cure)</span>
+            <span class="abbr-pill"><strong>-previr:</strong> Blocks "Scissors" (Protease)</span>
+            <span class="abbr-pill"><strong>-asvir:</strong> Blocks "Assembly Factory" (NS5A)</span>
+            <span class="abbr-pill"><strong>-buvir:</strong> Blocks "Copy Machine" (NS5B)</span>
           </div>
         </div>
 
@@ -1069,20 +1107,20 @@
           <div class="mnemonic-box">
             <h4>💡 Class Mnemonic: "Super Cure for Hep C"</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ofosbuvir (<span class="drug-name-tag">-buvir</span> NS5B backbone)</span></div>
-              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombinations with <span class="drug-name-tag">-asvir</span> &amp; <span class="drug-name-tag">-previr</span></span></div>
-              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ep C permanently cured (SVR &gt; 95%)!</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ofosbuvir (<span class="drug-name-tag">-buvir</span> backbone)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombined with <span class="drug-name-tag">-asvir</span> &amp; <span class="drug-name-tag">-previr</span></span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ep C completely cured (SVR &gt; 95%)!</span></div>
             </div>
           </div>
 
           <div class="mnemonic-box">
             <h4>💡 Side Effects Mnemonic: "B.R.A.D.Y."</h4>
             <div class="mnemonic-list">
-              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>radycardia / heart block if combined with <span class="drug-name-tag">Amiodarone</span> <span class="exam-badge">IMP FOR EXAM</span></span></div>
-              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ibavirin dose-dependent hemolytic anemia</span></div>
-              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>void in pregnancy — Category X teratogen (<span class="drug-name-tag">Ribavirin</span>)</span></div>
-              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>rug interactions with acid reducers (PPIs reduce Ledipasvir/Velpatasvir)</span></div>
-              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>ellow jaundice / HBV reactivation risk during HCV clearance</span></div>
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>radycardia (dangerously slow heartbeat) if taken with <span class="drug-name-tag">Amiodarone</span> <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ibavirin breaks down red blood cells (hemolytic anemia)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>void in pregnancy — severe birth defects (<span class="drug-name-tag">Ribavirin</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ecreased absorption with stomach-acid pills (PPIs block Ledipasvir/Velpatasvir)</span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>ellow jaundice / hidden Hepatitis B waking up during cure</span></div>
             </div>
           </div>
         </div>
@@ -1090,14 +1128,14 @@
         <div class="two-col">
           <div class="warning-box">
             <h4>🚫 Contraindications &amp; Black Box Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
-            <p style="margin-bottom: 0;"><span class="highlight-mark">NEVER combine Sofosbuvir with Amiodarone</span> (causes fatal symptomatic bradycardia). <span class="drug-name-tag">Ribavirin</span> is Pregnancy Category X (requires 2 forms of contraception during and for 6 months after therapy).</p>
+            <p style="margin-bottom: 0;"><span class="highlight-mark">NEVER give Sofosbuvir with Amiodarone</span> (heart rhythm drug)—causes life-threatening slow heart rate. <span class="drug-name-tag">Ribavirin</span> causes severe birth defects (use 2 forms of birth control during and 6 months after treatment).</p>
           </div>
 
           <div class="nurse-box">
             <h4>⭐ Important Nursing Points</h4>
             <ul class="clean-list">
-              <li>Screen all patients for Hepatitis B (HBsAg and anti-HBc) before starting HCV DAAs to prevent fatal HBV reactivation.</li>
-              <li>Avoid proton pump inhibitors (PPIs) or separate antacids when giving <span class="drug-name-tag">Ledipasvir</span> or <span class="drug-name-tag">Velpatasvir</span> (need stomach acid to dissolve).</li>
+              <li>Always check a Hepatitis B blood test before starting Hepatitis C pills so hidden Hepatitis B does not flare up.</li>
+              <li>Avoid strong acid-reducers (omeprazole/PPIs) with <span class="drug-name-tag">Ledipasvir</span> or <span class="drug-name-tag">Velpatasvir</span> (they need stomach acid to dissolve).</li>
             </ul>
           </div>
         </div>
@@ -1105,62 +1143,284 @@
 
       <!-- ================= 5. HERPESVIRUS & CMV ================= -->
       <section class="class-card" id="herpes">
-        <h2>5. Herpesvirus (HSV/VZV) &amp; Cytomegalovirus (CMV) Agents <span class="target-tag">Viral DNA Polymerase</span></h2>
-        <p class="class-tagline">Inhibit viral DNA polymerase in HSV-1/2, Varicella-Zoster (Shingles), and Cytomegalovirus (CMV).</p>
+        <h2>5. Herpesvirus (HSV/VZV) &amp; Cytomegalovirus (CMV) Agents <span class="target-tag">Viral DNA Blockers</span></h2>
+        <p class="class-tagline">Treat cold sores, genital herpes, chickenpox, shingles (VZV), and CMV eye/organ infections.</p>
 
         <div class="info-box">
           <h4>📂 Drug Classes &amp; Specific Agents</h4>
           <div class="drug-grid">
             <div class="drug-pill">
-              <div class="drug-class-tag">1. Thymidine Kinase-Dependent (HSV/VZV)</div>
+              <div class="drug-class-tag">1. Herpes &amp; Shingles Drugs (HSV/VZV)</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Acyclovir (ACV)</span>
                 <span class="drug-name-tag">Valacyclovir</span>
                 <span class="drug-name-tag">Famciclovir</span>
               </div>
-              <span>Activated selectively by viral thymidine kinase; treat genital herpes, chickenpox, shingles, &amp; HSV encephalitis.</span>
+              <span class="desc-text">Treat cold sores, genital herpes, chickenpox, shingles, &amp; brain herpes.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Enters cells "asleep"—only herpes-infected cells have the key (Thymidine Kinase) to wake it up and jam DNA copying.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">2. UL97 Kinase-Dependent (CMV)</div>
+              <div class="drug-class-tag">2. CMV Drugs (UL97-Activated)</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Ganciclovir (GCV)</span>
                 <span class="drug-name-tag">Valganciclovir</span>
               </div>
-              <span>Activated by CMV viral UL97 kinase; first-line for CMV retinitis and transplant CMV prophylaxis.</span>
+              <span class="desc-text">First-choice drugs for CMV eye infection (retinitis) and transplant patients.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Woken up by the CMV virus's own enzyme (UL97), then acts like a fake DNA brick to stop CMV growth.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">3. Kinase-Independent Polymerase Blockers</div>
+              <div class="drug-class-tag">3. Direct DNA-Builder Blockers</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Foscarnet</span>
                 <span class="drug-name-tag">Cidofovir</span>
               </div>
-              <span>Do NOT require viral kinase activation; reserved for Acyclovir- or Ganciclovir-resistant HSV/CMV.</span>
+              <span class="desc-text">Backup IV drugs for stubborn viruses resistant to Acyclovir or Ganciclovir.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Already awake—blocks the virus's DNA builder directly without needing the virus to unlock it first.</span>
             </div>
 
             <div class="drug-pill">
-              <div class="drug-class-tag">4. CMV DNA Terminase Inhibitor</div>
+              <div class="drug-class-tag">4. CMV Packing Blocker</div>
               <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Letermovir</span>
               </div>
-              <span>Blocks CMV viral terminase complex; prevents CMV infection in stem cell transplant recipients without marrow toxicity.</span>
+              <span class="desc-text">Prevents CMV in bone-marrow transplant patients without harming blood counts.</span>
+              <span class="simple-idea"><strong>Simple Idea:</strong> Blocks the virus's "packing machine" (terminase) so new CMV DNA cannot be stuffed into virus shells.</span>
             </div>
           </div>
         </div>
 
         <div class="flow-box">
-          <div class="flow-title">⚡ Step-by-Step Mechanism of Action (Selective Viral Kinase Activation)</div>
+          <div class="flow-title">⚡ Easy Mechanism of Action: "Smart Bomb" That Only Wakes Up in Infected Cells</div>
+          <div class="flow-big-picture">💡 <strong>Big Picture:</strong> Acyclovir &amp; Ganciclovir stay <strong>asleep in healthy cells</strong>. Only infected cells have the viral "key" to switch them on and stop viral DNA copying!</div>
           <div class="flow-steps">
             <div class="step">
-              <div class="step-header"><span class="step-num">1</span><span class="step-title">Viral Kinase Trigger</span></div>
-              <div class="step-desc">Viral Thymidine Kinase (HSV/VZV) or UL97 Kinase (CMV) adds the first phosphate inside infected cells.</div>
+              <div class="step-header"><span class="step-num">1</span><span class="step-title">Virus Turns the Key</span></div>
+              <div class="step-desc">Inside infected cells, a viral enzyme (Thymidine Kinase for HSV/VZV, or UL97 for CMV) adds the 1st phosphate tag to wake the drug up.</div>
             </div>
             <div class="step target">
-              <div class="step-header"><span class="step-num">2</span><span class="step-title">Triphosphate Conversion (Target)</span></div>
-              <div class="step-desc">Host cellular kinases add two more phosphates to form active drug-triphosphate.</div>
+              <div class="step-header"><span class="step-num">2</span><span class="step-title">Fully Charged Weapon (Target)</span></div>
+              <div class="step-desc">Your own cell adds 2 more phosphate tags, turning the drug into an active DNA-chain stopper (healthy cells stay safe!).</div>
             </div>
             <div class="step">
-              <div class="step-header"><span class="step-num">3</span><span class="step-title">DNA Chain Termination</span></div>
-              <div class="step-desc">Inhibits viral DNA polymerase and terminates viral DNA chain growth (Foscarnet/Cidofovir act directly).</div>
+              <div class="step-header"><span class="step-num">3</span><span class="step-title">DNA Copying Stops</span></div>
+              <div class="step-desc">The active drug blocks viral DNA polymerase and breaks the growing DNA chain (<span class="drug-name-tag">Foscarnet</span> skips step 1 and blocks directly).</div>
             </div>
+          </div>
+        </div>
+
+        <div class="abbr-box">
+          <h4>📖 Simple Abbreviations &amp; Prodrug Key</h4>
+          <div class="abbr-grid">
+            <span class="abbr-pill"><strong>HSV:</strong> Herpes Simplex Virus (cold sores / genital)</span>
+            <span class="abbr-pill"><strong>VZV:</strong> Varicella-Zoster Virus (chickenpox / shingles)</span>
+            <span class="abbr-pill"><strong>CMV:</strong> Cytomegalovirus</span>
+            <span class="abbr-pill"><strong>Prodrug Alert:</strong> Valacyclovir &rarr; Acyclovir; Valganciclovir &rarr; Ganciclovir (absorbed much better by mouth)</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Class Mnemonic: "Always Guard Cold Sores"</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cyclovir &amp; <span class="drug-name-tag">Valacyclovir</span> (HSV &amp; Shingles)</span></div>
+              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>anciclovir &amp; <span class="drug-name-tag">Valganciclovir</span> (CMV)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ombat cold sores, genital HSV, shingles, &amp; CMV!</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Side Effects Mnemonic: "C.R.Y.S.T.A.L."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>rystals blocking kidneys with IV <span class="drug-name-tag">Acyclovir</span> (give IV fluids!) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>educed white blood cells / severe neutropenia (<span class="drug-name-tag">Ganciclovir</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>ielding low calcium, magnesium, &amp; potassium (<span class="drug-name-tag">Foscarnet</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>eizures, shaking, &amp; confusion (high-dose IV Acyclovir / Foscarnet)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>hrombocytopenia (low platelets) &amp; anemia (<span class="drug-name-tag">Ganciclovir</span>)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Avoid <span class="drug-name-tag">Ganciclovir</span> if white blood cells or platelets are already dangerously low. <span class="drug-name-tag">Foscarnet</span> &amp; <span class="drug-name-tag">Cidofovir</span> are hard on kidneys (give Cidofovir with probenecid + IV saline).</p>
+          </div>
+
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li><span class="highlight-mark">Give plenty of IV Normal Saline</span> and infuse IV <span class="drug-name-tag">Acyclovir</span> slowly over 1 hour so drug crystals do not clog the kidneys.</li>
+              <li>Check weekly CBC blood counts on <span class="drug-name-tag">Ganciclovir</span>, and check calcium/magnesium levels on <span class="drug-name-tag">Foscarnet</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; MK Study Hub Antiviral Pharmacology Guide</small>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL 1: MASTER SUMMARY TABLE ================= -->
+  <div class="modal-overlay" id="tableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📊 Master Antiviral Summary &amp; Exam Recap Table</h3>
+        <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Quick comparison of all 5 viral categories, simple mechanisms, primary uses, and key nursing alerts.</p>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Viral Category</th>
+                <th>Key Agents</th>
+                <th>Simple Mechanism of Action</th>
+                <th>Primary Uses</th>
+                <th>Key ADRs &amp; Nursing Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Respiratory Viruses</strong></td>
+                <td>Oseltamivir, Zanamivir, Baloxavir, Remdesivir, Palivizumab</td>
+                <td>Blocks virus "scissors" (neuraminidase) so flu stays trapped, or jams RNA copy machine (endonuclease / RdRp)</td>
+                <td>Influenza A &amp; B (within 48h), COVID-19, infant RSV prevention</td>
+                <td>Zanamivir airway spasm in asthma; avoid milk/antacids with Baloxavir</td>
+              </tr>
+              <tr>
+                <td><strong>2. HIV (cART)</strong></td>
+                <td>Abacavir, Tenofovir (TAF/TDF), Efavirenz, Dolutegravir, Darunavir</td>
+                <td>Fake DNA bricks stop copying (NRTI/NtRTI), steals Mg2+ to stop DNA pasting (INSTI), or blocks protein cutting (PI)</td>
+                <td>Daily HIV therapy (cART), HIV prevention (PrEP), birth prevention</td>
+                <td>Mandatory HLA-B*5701 blood test before Abacavir; space INSTIs from antacids</td>
+              </tr>
+              <tr>
+                <td><strong>3. Hepatitis B (HBV)</strong></td>
+                <td>Entecavir, Tenofovir (TAF/TDF), Peginterferon Alfa-2a</td>
+                <td>Uses fake DNA bricks to jam HBV copy enzyme (polymerase) or wakes up immune T-cells</td>
+                <td>Chronic Hepatitis B virus control</td>
+                <td>Severe liver flare if stopped suddenly; give Entecavir on empty stomach</td>
+              </tr>
+              <tr>
+                <td><strong>4. Hepatitis C (HCV)</strong></td>
+                <td>Sofosbuvir (-buvir), Velpatasvir/Ledipasvir (-asvir), Glecaprevir (-previr), Ribavirin</td>
+                <td>Blocks protein scissors (-previr), shuts assembly factory (-asvir), &amp; jams RNA copy machine (-buvir)</td>
+                <td>Cures Hepatitis C (SVR &gt; 95%)</td>
+                <td>NEVER give Sofosbuvir with Amiodarone; Ribavirin causes birth defects</td>
+              </tr>
+              <tr>
+                <td><strong>5. Herpes &amp; CMV</strong></td>
+                <td>Acyclovir, Valacyclovir, Ganciclovir, Valganciclovir, Foscarnet, Letermovir</td>
+                <td>Wakes up only in infected cells (via TK or UL97) to jam viral DNA copying (Foscarnet blocks directly)</td>
+                <td>Cold sores, genital HSV, Shingles (VZV), CMV eye/organ infections</td>
+                <td>IV Acyclovir kidney crystals (hydrate IV); Ganciclovir lowers WBCs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CLASSIFICATION TREE ================= -->
+  <div class="modal-overlay" id="treeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌳 Classification Tree: Antiviral Drug Groups</h3>
+        <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Visual overview of all 5 viral groups and their representative medications.</p>
+        <div class="tree-list">
+          <div class="tree-node">
+            <div class="tree-title">🫁 1. Respiratory Virus Antivirals</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Neuraminidase Inhibitors: Oseltamivir, Zanamivir, Peramivir</span>
+              <span class="tree-tag">Endonuclease &amp; RdRp: Baloxavir, Remdesivir, Molnupiravir, Ribavirin</span>
+              <span class="tree-tag">RSV Antibodies: Palivizumab, Nirsevimab</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🎗️ 2. HIV Antiretrovirals (cART)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">NRTIs / NtRTIs: Abacavir, Tenofovir (TAF/TDF), Emtricitabine, Lamivudine, Zidovudine</span>
+              <span class="tree-tag">NNRTIs &amp; INSTIs: Efavirenz, Rilpivirine, Dolutegravir, Bictegravir, Cabotegravir</span>
+              <span class="tree-tag">PIs &amp; Entry: Darunavir + Ritonavir, Maraviroc</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🩺 3. Hepatitis B (HBV) &amp; 🧬 4. Hepatitis C (HCV)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">HBV Agents: Entecavir, Tenofovir (TAF/TDF), Peginterferon Alfa-2a</span>
+              <span class="tree-tag">HCV DAAs: Sofosbuvir (-buvir), Velpatasvir/Ledipasvir (-asvir), Glecaprevir (-previr), Ribavirin</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🔬 5. Herpesvirus (HSV/VZV) &amp; Cytomegalovirus (CMV)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">HSV / VZV (TK-Dependent): Acyclovir, Valacyclovir, Famciclovir</span>
+              <span class="tree-tag">CMV (UL97-Dependent): Ganciclovir, Valganciclovir</span>
+              <span class="tree-tag">Direct &amp; Packing Blockers: Foscarnet, Cidofovir, Letermovir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: ALL MNEMONICS & PRODRUG KEY ================= -->
+  <div class="modal-overlay" id="mnemonicsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💡 All Antiviral Mnemonics &amp; Prodrug Quick Key</h3>
+        <button class="close-btn" onclick="toggleModal('mnemonicsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tree-list">
+          <div class="tree-node">
+            <div class="tree-title">🫁 1. Respiratory Viruses: "Flu Gets Out Fast"</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>F</strong>lu (Influenza) | <strong>G</strong>ets jammed early (Baloxavir) | <strong>O</strong>ut-of-cell escape blocked (Oseltamivir) | <strong>F</strong>ast IV COVID-19 blocker (Remdesivir)</p>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🎗️ 2. HIV Antivirals: "Always Try Doing Daily Care"</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>A</strong>bacavir | <strong>T</strong>enofovir | <strong>D</strong>olutegravir | <strong>D</strong>arunavir | <strong>C</strong>ombination boosters (Ritonavir/Cobicistat)</p>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🩺 3. Hepatitis B (HBV): "Every Patient Heals"</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>E</strong>ntecavir | <strong>P</strong>eginterferon | <strong>H</strong>ep B controlled alongside Tenofovir!</p>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🧬 4. Hepatitis C (HCV): "Super Cure for Hep C"</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>S</strong>ofosbuvir (<strong>-buvir</strong> copy blocker) + <strong>-asvir</strong> (assembly blocker) + <strong>-previr</strong> (scissors blocker) = <strong>C</strong>uring <strong>H</strong>ep C (SVR &gt; 95%)</p>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🔬 5. Herpes &amp; CMV: "Always Guard Cold Sores"</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>A</strong>cyclovir / Valacyclovir (HSV &amp; Shingles) | <strong>G</strong>anciclovir / Valganciclovir (CMV) | <strong>C</strong>ombat cold sores, genital HSV, shingles, &amp; CMV!</p>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">💊 High-Yield Ester Prodrugs Quick Key</div>
+            <p style="margin:0; font-size:0.86rem;"><strong>Baloxavir marboxil</strong> (&rarr; baloxavir), <strong>Tenofovir alafenamide / TAF</strong> (&rarr; tenofovir diphosphate inside immune cells), <strong>Valacyclovir</strong> (&rarr; acyclovir), and <strong>Valganciclovir</strong> (&rarr; ganciclovir) are modified prodrugs designed for much better absorption by mouth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    }
+  </script>
+</body>
+</html>
