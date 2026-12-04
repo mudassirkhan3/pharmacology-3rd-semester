@@ -2,27 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Simplified Pharmacology Guide — Quinolones, Folic Acid &amp; Urinary Antiseptics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quinolones, Folic Acid &amp; Urinary Antiseptics — Ultimate Student Guide</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #0284c7;
       --primary-dark: #0369a1;
       --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      --accent: #38bdf8;
-      --bg-gradient: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
       --text-dark: #0f172a;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.98);
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(2, 132, 199, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --mnemonics-bg: #f0f9ff;
-      --mnemonics-border: #bae6fd;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --mnemonic-bg: #f0f9ff;
+      --mnemonic-border: #bae6fd;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
+      --exam-red: #ef4444;
     }
 
     * {
@@ -33,172 +30,235 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
+      background: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
-      padding: 16px 8px 60px;
-      min-height: 100vh;
+      padding: 16px 10px 48px;
       overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
       max-width: 1050px;
       margin: 0 auto;
       background: var(--card-bg);
-      padding: 32px 20px;
+      padding: 32px 24px 24px;
       border-radius: 20px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 0.8s ease-out;
     }
 
-    .badge-container {
+    header {
+      margin-bottom: 28px;
+    }
+
+    .header-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       background: #e0f2fe;
-      color: #0369a1;
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 0.8rem;
       border-radius: 50px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    /* EXAM HIGH-YIELD BADGE */
-    .exam-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
-      margin-left: 6px;
-      vertical-align: middle;
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       background: linear-gradient(135deg, #1e293b 0%, #0284c7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.25;
     }
 
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 30px;
     }
 
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1e293b;
-      margin: 36px 0 20px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
     h2::before {
       content: '';
-      display: inline-block;
       width: 5px;
-      height: 24px;
+      height: 22px;
       background: var(--primary);
       border-radius: 4px;
       flex-shrink: 0;
     }
 
     h4 {
-      font-size: 1.05rem;
-      color: #0369a1;
-      margin-bottom: 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     p {
-      margin-bottom: 15px;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
 
-    .drug-class-card {
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .target-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    /* 3. Classification Cards & Drug Grids */
+    .class-card {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
       border-radius: 16px;
       padding: 24px 20px;
-      margin-bottom: 35px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
-    .drug-class-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--primary-gradient);
-      border-radius: 16px 16px 0 0;
+    .class-tagline {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: -8px 0 16px;
     }
 
-    .sub-block {
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
-      margin: 18px 0;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    /* CONTINUOUS ADDITIVE FLOW ANIMATION WIDGET */
-    .moa-animation-widget {
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .drug-pill strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .drug-pill .drug-route {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 4. Flow Animation Widget */
+    .moa-widget {
       background: #0f172a;
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin: 22px 0 10px;
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      color: #ffffff;
     }
 
-    .moa-widget-header {
+    .moa-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .moa-widget-title {
+    .moa-title {
       font-size: 0.85rem;
       font-weight: 800;
       color: #38bdf8;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
     }
 
     .moa-controls {
@@ -209,193 +269,311 @@
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      color: white;
-      padding: 6px 12px;
+      color: #ffffff;
+      padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      transition: background 0.2s ease;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    .moa-flow-track {
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .moa-track {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      position: relative;
     }
 
-    .moa-step-card {
+    .moa-step {
       background: rgba(255, 255, 255, 0.08);
       border: 2px dashed rgba(255, 255, 255, 0.25);
       border-radius: 12px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       text-align: center;
-      transition: all 0.5s ease;
+      transition: all 0.4s ease;
     }
 
-    .moa-step-card .step-icon {
-      font-size: 28px;
+    .moa-step .step-icon {
+      font-size: 26px;
       margin-bottom: 6px;
     }
 
-    .moa-step-card strong {
+    .moa-step strong {
       display: block;
       color: #cbd5e1;
       font-size: 0.92rem;
       margin-bottom: 4px;
-      transition: color 0.3s ease;
     }
 
-    .moa-step-card span {
+    .moa-step span {
+      display: block;
       font-size: 0.8rem;
       color: #94a3b8;
       line-height: 1.4;
-      display: block;
-      transition: color 0.3s ease;
     }
 
-    /* SMOOTH ADDITIVE SEQUENTIAL HIGHLIGHTS */
-    .moa-step-card.activated-step-1 {
-      background: rgba(2, 132, 199, 0.35);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-    }
-    .moa-step-card.activated-step-1 strong { color: #7dd3fc; }
-    .moa-step-card.activated-step-1 span { color: #ffffff; }
+    .moa-step.active-1 { background: rgba(2, 132, 199, 0.35); border: 2px solid #38bdf8; }
+    .moa-step.active-1 strong { color: #7dd3fc; }
+    .moa-step.active-1 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-2 {
-      background: rgba(245, 158, 11, 0.35);
-      border: 2px solid #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
-    }
-    .moa-step-card.activated-step-2 strong { color: #fde047; }
-    .moa-step-card.activated-step-2 span { color: #ffffff; }
+    .moa-step.active-2 { background: rgba(245, 158, 11, 0.35); border: 2px solid #fbbf24; }
+    .moa-step.active-2 strong { color: #fde047; }
+    .moa-step.active-2 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-3 {
-      background: rgba(16, 185, 129, 0.35);
-      border: 2px solid #34d399;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
-    }
-    .moa-step-card.activated-step-3 strong { color: #6ee7b7; }
-    .moa-step-card.activated-step-3 span { color: #ffffff; }
+    .moa-step.active-3 { background: rgba(16, 185, 129, 0.35); border: 2px solid #34d399; }
+    .moa-step.active-3 strong { color: #6ee7b7; }
+    .moa-step.active-3 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-4 {
-      background: rgba(239, 68, 68, 0.35);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
-    }
-    .moa-step-card.activated-step-4 strong { color: #fca5a5; }
-    .moa-step-card.activated-step-4 span { color: #ffffff; }
+    .moa-step.active-4 { background: rgba(239, 68, 68, 0.35); border: 2px solid #f87171; }
+    .moa-step.active-4 strong { color: #fca5a5; }
+    .moa-step.active-4 span { color: #ffffff; }
 
-    /* ALIGNED USES & ADRs LIST LAYOUT */
+    /* 5. Two-Column Layout for Mnemonics & Alerts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
     .mnemonic-box {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px;
-      margin: 16px 0;
+      padding: 16px;
     }
 
-    .mnemonic-box h4 {
-      color: #0369a1;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .aligned-mnemonic-list {
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .aligned-item {
+    .mnemonic-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid #bae6fd;
-      font-size: 0.92rem;
-      color: #0369a1;
+      border: 1px solid var(--mnemonic-border);
+      font-size: 0.9rem;
+      color: var(--primary-dark);
     }
 
-    .letter-badge {
+    .letter {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 26px;
-      height: 26px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* Warning / Contraindication Styling */
     .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 15px 0;
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .warning-box h4 {
       color: #9f1239;
     }
 
-    .subdrug-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .subdrug-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 12px 14px;
+    .nurse-box h4 {
+      color: #166534;
     }
 
-    .subdrug-item strong {
-      display: block;
-      color: #0f172a;
-      font-size: 0.9rem;
-    }
-
-    .subdrug-item span {
-      font-size: 0.82rem;
+    .clean-list {
+      padding-left: 18px;
       color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .clean-list li {
+      margin-bottom: 6px;
     }
 
-    /* MOBILE SPECIFIC IMPROVEMENTS */
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6. Modals, Summary Table & Tree */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 12px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--mnemonic-border);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+      min-width: 720px;
+    }
+
+    .summary-table th {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+    }
+
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table tr:nth-child(even) {
+      background: #f0f9ff;
+    }
+
+    .tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tree-node {
+      background: #f0f9ff;
+      border: 1px solid var(--mnemonic-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tree-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .tree-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tree-tag {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      border: 1px solid #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
     @media (max-width: 640px) {
-      body { padding: 8px 4px 50px; }
-      .container { padding: 18px 12px; border-radius: 14px; }
-      h1 { font-size: 1.65rem; }
-      .subtitle { font-size: 0.9rem; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
-      .drug-class-card { padding: 16px 12px; }
-      .moa-flow-track { grid-template-columns: 1fr; }
-      .aligned-item { padding: 8px 10px; font-size: 0.88rem; }
+      .class-card { padding: 18px 14px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -403,118 +581,199 @@
 
   <div class="container">
     <header>
-      <div class="badge-container">
+      <div class="header-top">
         <span class="badge">Simplified Nursing Study Guide</span>
+        <div class="header-actions">
+          <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
+          <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
+        </div>
       </div>
-      <h1>Pharmacology Study Guide</h1>
-      <p class="subtitle">Clear classifications, simplified drug names, animated workflows, and exam mnemonics.</p>
+      <h1>Quinolones, Folic Acid &amp; Urinary Antiseptics</h1>
+      <p class="subtitle">Simplified nursing pharmacology guide: expanded drug lists, step-by-step mechanisms, memory mnemonics, and clinical safety alerts.</p>
     </header>
 
     <main>
 
       <!-- ================= 1. QUINOLONES & FLUOROQUINOLONES ================= -->
-      <section class="drug-class-card">
-        <h2>Quinolones &amp; Fluoroquinolones</h2>
-        <p><em>Antibiotics ending in "-floxacin" that stop bacteria from copying their DNA.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Ciprofloxacin</strong><span>Commonly used for severe UTIs and stomach infections.</span></div>
-            <div class="subdrug-item"><strong>Levofloxacin</strong><span>Respiratory infection drug ("respiratory fluoroquinolone").</span></div>
-            <div class="subdrug-item"><strong>Moxifloxacin</strong><span>Advanced respiratory drug used for lung infections.</span></div>
-            <div class="subdrug-item"><strong>Norfloxacin</strong><span>Mainly used for urinary and gut infections.</span></div>
-            <div class="subdrug-item"><strong>Ofloxacin</strong><span>Standard older fluoroquinolone antibiotic.</span></div>
+      <section class="class-card">
+        <h2>1. Quinolones &amp; Fluoroquinolones ("-floxacin") <span class="target-tag">DNA Gyrase &amp; Topo IV &bull; Bactericidal</span></h2>
+        <p class="class-tagline">Broad-spectrum DNA-replication blockers for urinary, respiratory, bone, and GI infections.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (8 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Ciprofloxacin</strong>
+              <span class="drug-route">Oral / IV / Ophthalmic</span>
+              <span>Workhorse for complicated UTIs, pyelonephritis, GI infections, and anthrax.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Levofloxacin</strong>
+              <span class="drug-route">Oral / IV / Ophthalmic</span>
+              <span>"Respiratory fluoroquinolone" with strong activity against <em>Strep pneumoniae</em>.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Moxifloxacin</strong>
+              <span class="drug-route">Oral / IV / Ophthalmic</span>
+              <span>Respiratory and anaerobic coverage; excreted via liver (not useful for UTIs).</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Gemifloxacin</strong>
+              <span class="drug-route">Oral</span>
+              <span>Respiratory fluoroquinolone used for acute bronchitis and community pneumonia.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Delafloxacin</strong>
+              <span class="drug-route">Oral / IV</span>
+              <span>Newer broad-spectrum agent active against MRSA skin infections.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Ofloxacin &amp; Norfloxacin</strong>
+              <span class="drug-route">Oral / Otic / Ophthalmic</span>
+              <span>Classic 2nd-generation agents for UTIs, prostatitis, and ear/eye drops.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Besifloxacin</strong>
+              <span class="drug-route">Ophthalmic Drops</span>
+              <span>Topical eye formulation designed specifically for bacterial conjunctivitis.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Nalidixic Acid</strong>
+              <span class="drug-route">Oral</span>
+              <span>Original 1st-generation non-fluorinated quinolone prototype for Gram-negative UTIs.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (DNA Replication Arrest)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(1, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(1)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack1">
-            <div class="moa-step-card" id="track1-step1">
+          <div class="moa-track" id="moaTrack1">
+            <div class="moa-step" id="track1-step1">
               <div class="step-icon">🧬</div>
-              <strong>Step 1: Unwinding</strong>
-              <span>Bacterial DNA begins active replication and supercoiling.</span>
+              <strong>1. DNA Unwinding</strong>
+              <span>Bacterial DNA begins unwinding and supercoiling for replication.</span>
             </div>
-            <div class="moa-step-card" id="track1-step2">
+            <div class="moa-step" id="track1-step2">
               <div class="step-icon">🎯</div>
-              <strong>Step 2: Enzyme Binding</strong>
-              <span>Drug targets &amp; binds DNA Gyrase (Topo II) &amp; Topo IV.</span>
+              <strong>2. Enzyme Binding</strong>
+              <span>Binds bacterial DNA Gyrase (Topo II) and Topoisomerase IV.</span>
             </div>
-            <div class="moa-step-card" id="track1-step3">
+            <div class="moa-step" id="track1-step3">
               <div class="step-icon">✂️</div>
-              <strong>Step 3: Strand Break</strong>
-              <span>Prevents DNA religation, causing lethal double-stranded breaks.</span>
+              <strong>3. Strand Breaks</strong>
+              <span>Blocks DNA resealing, creating lethal double-stranded breaks.</span>
             </div>
-            <div class="moa-step-card" id="track1-step4">
+            <div class="moa-step" id="track1-step4">
               <div class="step-icon">💥</div>
-              <strong>Step 4: Cell Death</strong>
-              <span>Bacterial cell undergoes rapid, bactericidal death.</span>
+              <strong>4. Cell Death</strong>
+              <span>DNA replication collapses, causing rapid bactericidal death.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "F.L.U.O.R.O."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">F</span><span><strong>F</strong>luid infections / UTIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>ung pneumonia infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>rogenital STIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>steomyelitis bone infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>esistant anthrax</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>cular severe conjunctivitis</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "F.L.U.O.R.O."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>luid / complicated urinary tract infections</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>ung community &amp; hospital pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>rogenital prostatitis &amp; GI traveler's diarrhea</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>steomyelitis &amp; joint infections</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>esistant anthrax post-exposure prophylaxis</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>cular &amp; otic bacterial infections</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "T.E.N.D.O.N."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>endonitis &amp; Achilles tendon rupture <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>CG QTc interval prolongation</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>europathy &amp; CNS dizziness/seizures</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ysglycemia (severe blood sugar swings)</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>totoxicity &amp; photosensitivity sunburn</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea, diarrhea, &amp; <em>C. diff</em> colitis</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "T.E.N.D.O.N."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>endonitis &amp; Achilles tendon rupture <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>CG QT prolongation</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>eurological seizures</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>ysglycemia</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>totoxicity</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ausea &amp; C. diff colitis</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Avoid in children under 18, pregnancy, and breastfeeding due to cartilage/joint damage. Black box warning for tendon rupture and myasthenia gravis worsening.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Avoid in children under 18 and pregnant women due to cartilage and joint damage risks. Black box warning for tendon rupture.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Stop immediately and notify provider if patient reports heel, calf, or shoulder pain.</li>
+              <li>Separate by 2 hours from antacids, calcium, iron, or zinc (blocks oral absorption).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 2. FOLIC ACID SYNTHESIS INHIBITORS ================= -->
-      <section class="drug-class-card">
-        <h2>Folic Acid Synthesis Inhibitors</h2>
-        <p><em>Drugs starting with "Sulf-" that block bacteria from making their own folic acid (vitamin B9).</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Sulfamethoxazole</strong><span>Usually combined with trimethoprim for broad coverage.</span></div>
-            <div class="subdrug-item"><strong>Sulfisoxazole</strong><span>Quick-acting oral drug for basic UTIs.</span></div>
-            <div class="subdrug-item"><strong>Sulfadiazine</strong><span>Often used for parasite infections like toxoplasmosis.</span></div>
-            <div class="subdrug-item"><strong>Silver Sulfadiazine</strong><span>Topical cream applied to severe burn wounds to prevent infection.</span></div>
-            <div class="subdrug-item"><strong>Sulfasalazine</strong><span>Used for inflammatory bowel conditions like ulcerative colitis.</span></div>
-            <div class="subdrug-item"><strong>Sulfacetamide</strong><span>Eye drops used for pink eye / bacterial conjunctivitis.</span></div>
+      <section class="class-card">
+        <h2>2. Folic Acid Synthesis Inhibitors ("Sulf-") <span class="target-tag">Dihydropteroate Synthase &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">PABA-mimicking sulfonamides that stop bacteria from synthesizing their own vitamin B9 (folate).</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (8 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Sulfamethoxazole</strong>
+              <span class="drug-route">Oral / IV</span>
+              <span>Intermediate-acting sulfonamide paired with trimethoprim for broad coverage.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfisoxazole</strong>
+              <span class="drug-route">Oral</span>
+              <span>Short-acting, highly water-soluble agent used for uncomplicated UTIs.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfadiazine</strong>
+              <span class="drug-route">Oral</span>
+              <span>Crosses blood-brain barrier well; used for toxoplasmosis and nocardiosis.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Silver Sulfadiazine</strong>
+              <span class="drug-route">Topical Cream</span>
+              <span>Applied to 2nd- and 3rd-degree burn wounds to prevent bacterial sepsis.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Mafenide Acetate</strong>
+              <span class="drug-route">Topical Burn Cream</span>
+              <span>Penetrates deep burn eschar; may cause metabolic acidosis via carbonic anhydrase block.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfasalazine</strong>
+              <span class="drug-route">Oral</span>
+              <span>Releases anti-inflammatory 5-ASA in the colon for ulcerative colitis and Crohn's.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfacetamide</strong>
+              <span class="drug-route">Ophthalmic / Topical</span>
+              <span>Eye drops for bacterial conjunctivitis and lotion for acne/seborrhea.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfadoxine</strong>
+              <span class="drug-route">Oral</span>
+              <span>Ultra-long-acting sulfonamide paired with pyrimethamine for malaria treatment.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Competitive PABA Blockade)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(2, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(2)">↻ Replay</button>
@@ -522,298 +781,512 @@
           </div>
 
           <div class="moa-flow-track" id="moaTrack2">
-            <div class="moa-step-card" id="track2-step1">
+            <div class="moa-step" id="track2-step1">
               <div class="step-icon">🧪</div>
-              <strong>Step 1: PABA Mimicry</strong>
-              <span>Sulfonamide enters bacterial cell as a structural PABA analog.</span>
+              <strong>1. PABA Mimicry</strong>
+              <span>Sulfonamide enters the bacterium acting as a structural mimic of PABA.</span>
             </div>
-            <div class="moa-step-card" id="track2-step2">
+            <div class="moa-step" id="track2-step2">
               <div class="step-icon">🛑</div>
-              <strong>Step 2: Enzyme Competition</strong>
-              <span>Competitively blocks Dihydropteroate Synthase active site.</span>
+              <strong>2. Enzyme Blockade</strong>
+              <span>Competitively inhibits Dihydropteroate Synthase active sites.</span>
             </div>
-            <div class="moa-step-card" id="track2-step3">
+            <div class="moa-step" id="track2-step3">
               <div class="step-icon">🚫</div>
-              <strong>Step 3: Synthesis Halt</strong>
-              <span>Halts bacterial folic acid building blocks.</span>
+              <strong>3. Folate Depletion</strong>
+              <span>Stops production of dihydrofolic acid (bacterial vitamin B9).</span>
             </div>
-            <div class="moa-step-card" id="track2-step4">
+            <div class="moa-step" id="track2-step4">
               <div class="step-icon">🦠</div>
-              <strong>Step 4: Growth Stasis</strong>
-              <span>Inhibits nucleic acid replication (bacteriostatic stop).</span>
+              <strong>4. Growth Arrest</strong>
+              <span>DNA and RNA synthesis stall (bacteriostatic suppression).</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "S.U.L.F.A."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>imple UTIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>lcerative colitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>ung PJP pneumonia prophylaxis</span></div>
-            <div class="aligned-item"><span class="letter-badge">F</span><span><strong>F</strong>acial/body burn wounds</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>cute toxoplasmosis</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "S.U.L.F.A."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>imple acute urinary tract infections</span></div>
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>lcerative colitis &amp; rheumatoid arthritis (Sulfasalazine)</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>ung <em>Pneumocystis</em> (PJP) pneumonia prophylaxis</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ull-thickness burn wound protection (Silver sulfadiazine)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cute toxoplasmosis &amp; bacterial conjunctivitis</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "S.K.I.N.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>tevens-Johnson Syndrome (SJS) &amp; toxic skin rash <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">K</span><span><strong>K</strong>idney crystalluria (crystals blocking renal tubules)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>cterus / kernicterus brain toxicity in newborns <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea, vomiting, &amp; hemolytic anemia in G6PD</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>unlight photosensitivity reactions</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "S.K.I.N.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>evere SJS/TEN hypersensitivity rashes <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">K</span><span><strong>K</strong>idney crystal nephropathy</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>cterus / kernicterus in neonates <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ausea</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>unlight photosensitivity</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Sulfa drug allergy, near-term pregnancy, breastfeeding mothers, and infants under 2 months (displaces bilirubin causing kernicterus).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Contraindicated in near-term pregnancy, nursing mothers, and neonates under 2 months due to kernicterus risks.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Drink 2–3 liters of water daily to prevent kidney stone crystalluria.</li>
+              <li>Stop drug immediately if any skin rash, blisters, or sore throat appears.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 3. FOLIC ACID ANTAGONISTS ================= -->
-      <section class="drug-class-card">
-        <h2>Folic Acid Antagonists</h2>
-        <p><em>Drugs that block the enzyme (DHFR) that activates folic acid inside the bacterial cell.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Trimethoprim</strong><span>Oral agent concentrating heavily in urine and prostate fluid.</span></div>
-            <div class="subdrug-item"><strong>Pyrimethamine</strong><span>Mainly used to treat protozoan and parasite infections.</span></div>
+      <section class="class-card">
+        <h2>3. Folic Acid Antagonists (DHFR Inhibitors) <span class="target-tag">DHFR Enzyme &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Selective blockers of dihydrofolate reductase (DHFR) that prevent activation of folic acid.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (4 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Trimethoprim</strong>
+              <span class="drug-route">Oral</span>
+              <span>Concentrates in urine and prostate tissue; used alone or with sulfamethoxazole.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Pyrimethamine</strong>
+              <span class="drug-route">Oral</span>
+              <span>Antiprotozoal DHFR blocker used for toxoplasmosis and chloroquine-resistant malaria.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Proguanil</strong>
+              <span class="drug-route">Oral</span>
+              <span>Antimalarial DHFR inhibitor paired with atovaquone (Malarone) for malaria prevention.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Iclaprim</strong>
+              <span class="drug-route">IV</span>
+              <span>Newer diaminopyrimidine DHFR inhibitor active against MRSA skin infections.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (DHFR Inhibition)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(3, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(3)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack3">
-            <div class="moa-step-card" id="track3-step1">
+          <div class="moa-track" id="moaTrack3">
+            <div class="moa-step" id="track3-step1">
               <div class="step-icon">🔄</div>
-              <strong>Step 1: Intermediate Build</strong>
-              <span>Dihydrofolate accumulates inside the bacterial cytoplasm.</span>
+              <strong>1. Substrate Buildup</strong>
+              <span>Inactive dihydrofolate accumulates inside the microbial cell.</span>
             </div>
-            <div class="moa-step-card" id="track3-step2">
+            <div class="moa-step" id="track3-step2">
               <div class="step-icon">🎯</div>
-              <strong>Step 2: Enzyme Target</strong>
-              <span>Trimethoprim selectively binds Dihydrofolate Reductase (DHFR).</span>
+              <strong>2. DHFR Binding</strong>
+              <span>Drug binds microbial Dihydrofolate Reductase (DHFR) with high affinity.</span>
             </div>
-            <div class="moa-step-card" id="track3-step3">
+            <div class="moa-step" id="track3-step3">
               <div class="step-icon">🔒</div>
-              <strong>Step 3: Reduction Block</strong>
-              <span>Prevents conversion into active Tetrahydrofolate cofactor.</span>
+              <strong>3. Activation Stop</strong>
+              <span>Prevents reduction of dihydrofolate into active tetrahydrofolate.</span>
             </div>
-            <div class="moa-step-card" id="track3-step4">
+            <div class="moa-step" id="track3-step4">
               <div class="step-icon">🛑</div>
-              <strong>Step 4: Translation Freeze</strong>
-              <span>Shuts down thymidine and purine synthesis (bacteriostatic).</span>
+              <strong>4. DNA Synthesis Halt</strong>
+              <span>Purine and thymidine production stop (bacteriostatic action).</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "U.R.I.N.E."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>ncomplicated acute lower UTIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ecurrent cystitis prophylaxis</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>nflammatory prostatitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>on-sulfur UTI alternative</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>ffective uropathogen clearance</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "U.R.I.N.E."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>ncomplicated acute lower UTIs (Trimethoprim)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ecurrent bladder infection prophylaxis</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>nfectious bacterial prostatitis (high prostate penetration)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>on-sulfa option for sulfa-allergic UTI patients</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>radication of malaria &amp; toxoplasmosis (Pyrimethamine / Proguanil)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "B.L.O.O.D."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>one marrow suppression (megaloblastic anemia &amp; leukopenia)</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>iver enzyme elevation</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ral pruritus and maculopapular rash</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ccasional nausea and epigastric discomfort</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ecreased tubular potassium excretion (hyperkalemia)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "B.L.O.O.D."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>one marrow suppression (megaloblastic anemia)</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>iver enzyme bumps</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>ral rash</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>ccasional GI upset</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>ecreased renal clearance</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Documented folate deficiency, baseline megaloblastic anemia, and first trimester of pregnancy (neural tube defect risk).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Avoid in patients with documented folate deficiency, baseline megaloblastic anemia, or during the first trimester of pregnancy.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Administer leucovorin (folinic acid) alongside Pyrimethamine to protect human bone marrow.</li>
+              <li>Monitor CBC and serum potassium in elderly patients or those on ACE inhibitors.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- ================= 4. COMBINATION OF SYNTHESIS INHIBITOR & ANTAGONIST ================= -->
-      <section class="drug-class-card">
-        <h2>Combination of Synthesis Inhibitor &amp; Antagonist</h2>
-        <p><em>Combining a sulfonamide and trimethoprim creates a powerful double-action bactericidal punch.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Co-Trimoxazole / TMP-SMX</strong><span>Known by brand names like <strong>Bactrim</strong> or <strong>Septra</strong>; widely used for UTIs, MRSA, and pneumonia.</span></div>
+      <!-- ================= 4. SYNERGISTIC COMBINATIONS ================= -->
+      <section class="class-card">
+        <h2>4. Combination of Synthesis Inhibitor &amp; Antagonist <span class="target-tag">Dual Folate Blockade &bull; Bactericidal</span></h2>
+        <p class="class-tagline">Sequential blockade of two consecutive steps in the folate pathway turns bacteriostatic drugs bactericidal.</p>
+
+        <div class="info-box">
+          <h4>📂 Combination Regimens in This Class (4 Combinations)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Co-Trimoxazole (TMP-SMX)</strong>
+              <span class="drug-route">Bactrim / Septra (Oral / IV)</span>
+              <span>Sulfamethoxazole + Trimethoprim (5:1 ratio) for UTIs, MRSA, and PJP pneumonia.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfadoxine + Pyrimethamine</strong>
+              <span class="drug-route">Fansidar (Oral)</span>
+              <span>Long-acting synergistic combination for malaria and ocular toxoplasmosis.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Sulfadiazine + Pyrimethamine</strong>
+              <span class="drug-route">Oral Regimen</span>
+              <span>Gold-standard dual therapy for cerebral toxoplasmosis in immunocompromised patients.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Dapsone + Trimethoprim</strong>
+              <span class="drug-route">Oral Regimen</span>
+              <span>Alternative dual folate-pathway regimen for mild-to-moderate PJP pneumonia.</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Sequential Dual-Blockade)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(4, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(4)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack4">
-            <div class="moa-step-card" id="track4-step1">
+          <div class="moa-track" id="moaTrack4">
+            <div class="moa-step" id="track4-step1">
               <div class="step-icon">1️⃣</div>
-              <strong>Step 1: First Block</strong>
-              <span>Sulfonamide blocks initial Dihydropteroate synthesis.</span>
+              <strong>1. Step One Block</strong>
+              <span>Sulfonamide blocks Dihydropteroate Synthase early in the pathway.</span>
             </div>
-            <div class="moa-step-card" id="track4-step2">
+            <div class="moa-step" id="track4-step2">
               <div class="step-icon">2️⃣</div>
-              <strong>Step 2: Second Block</strong>
-              <span>Trimethoprim blocks downstream Dihydrofolate Reductase.</span>
+              <strong>2. Step Two Block</strong>
+              <span>Trimethoprim or Pyrimethamine blocks DHFR downstream.</span>
             </div>
-            <div class="moa-step-card" id="track4-step3">
+            <div class="moa-step" id="track4-step3">
               <div class="step-icon">🔗</div>
-              <strong>Step 3: Sequential Synergy</strong>
-              <span>Simultaneous two-step knockout of the bacterial folate pipeline.</span>
+              <strong>3. Sequential Synergy</strong>
+              <span>Complete two-point shutdown prevents bacterial resistance bypass.</span>
             </div>
-            <div class="moa-step-card" id="track4-step4">
+            <div class="moa-step" id="track4-step4">
               <div class="step-icon">💥</div>
-              <strong>Step 4: Bactericidal Kill</strong>
-              <span>Synergistic shift converts static drugs into a rapid bactericidal kill.</span>
+              <strong>4. Bactericidal Kill</strong>
+              <span>Synergy converts two static agents into a potent bactericidal kill.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "P.N.E.U.M.O." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>JP pneumonia treatment/prophylaxis in HIV</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ocardiosis</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>. coli UTIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>pper/lower respiratory infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>RSA skin infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>steomyelitis</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "P.N.E.U.M.O." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>JP pneumonia treatment &amp; prophylaxis in HIV</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ocardiosis &amp; cerebral toxoplasmosis</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>. coli complicated &amp; uncomplicated UTIs</span></div>
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>pper/lower respiratory &amp; acute otitis media</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>RSA community skin &amp; soft tissue abscesses</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>steomyelitis &amp; Shigella/traveler's GI infections</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "R.A.S.H.E.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ash / Stevens-Johnson Syndrome (SJS)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>nemia (hemolytic in G6PD &amp; megaloblastic)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>erum hyperkalemia (high potassium retention)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>epatic cholestasis &amp; jaundice</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated serum creatinine &amp; crystalluria</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>tomach upset, nausea, &amp; photosensitivity</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "R.A.S.H.E.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ash / SJS reactions</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>nemia in G6PD deficiency</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>erum hyperkalemia (potassium retention)</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>epatic necrosis</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>levated creatinine</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>tomach upset</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Sulfa allergy, infants under 2 months, near-term pregnancy, nursing mothers, and severe G6PD deficiency.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Contraindicated in infants under 2 months, term pregnancy, nursing mothers, and G6PD deficiency.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Maintain high oral/IV hydration to prevent renal crystal formation.</li>
+              <li>Monitor potassium levels closely when paired with ACE inhibitors or spironolactone.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 5. URINARY TRACT ANTISEPTICS ================= -->
-      <section class="drug-class-card">
-        <h2>Urinary Tract Antiseptics</h2>
-        <p><em>Drugs concentrated by the kidneys to specifically target and clean out bladder and urinary tract infections.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Clear Drug Names &amp; Uses</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item"><strong>Nitrofurantoin</strong><span>Available as <strong>Macrodantin</strong> or extended-release <strong>Macrobid</strong>; frontline choice for uncomplicated bladder infections.</span></div>
-            <div class="subdrug-item"><strong>Methenamine</strong><span>Turns into formaldehyde in acidic urine to kill bacteria.</span></div>
-            <div class="subdrug-item"><strong>Fosfomycin</strong><span>Taken as a convenient single-dose powder sachet mixed in water.</span></div>
+      <section class="class-card">
+        <h2>5. Urinary Tract Antiseptics <span class="target-tag">Urinary Concentration &bull; Local Action</span></h2>
+        <p class="class-tagline">Agents concentrated rapidly by the kidneys to sterilize urine and soothe lower bladder infections.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (5 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>Nitrofurantoin</strong>
+              <span class="drug-route">Macrobid / Macrodantin (Oral)</span>
+              <span>First-line bladder antiseptic for uncomplicated cystitis; safe in early pregnancy.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Fosfomycin</strong>
+              <span class="drug-route">Monurol Powder Sachet (Oral)</span>
+              <span>Single-dose 3g powder dissolved in water; blocks bacterial cell wall MurA enzyme.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Methenamine</strong>
+              <span class="drug-route">Hiprex / Mandelamine (Oral)</span>
+              <span>Converts into bactericidal formaldehyde in acidic urine for recurrent UTI prevention.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Phenazopyridine</strong>
+              <span class="drug-route">Pyridium (Oral Analgesic)</span>
+              <span>Urinary tract mucosal analgesic that relieves burning/dysuria (turns urine bright orange).</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Methylene Blue</strong>
+              <span class="drug-route">Oral Combination Antiseptic</span>
+              <span>Weak urinary antiseptic included in bladder comfort formulas (turns urine blue-green).</span>
+            </div>
           </div>
         </div>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Urinary Concentration &amp; Activation)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" onclick="toggleFlowAnimation(5, this)">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation(5)">↻ Replay</button>
             </div>
           </div>
 
-          <div class="moa-flow-track" id="moaTrack5">
-            <div class="moa-step-card" id="track5-step1">
+          <div class="moa-track" id="moaTrack5">
+            <div class="moa-step" id="track5-step1">
               <div class="step-icon">💧</div>
-              <strong>Step 1: Filtration</strong>
-              <span>Drug filters rapidly through kidneys, concentrating in bladder urine.</span>
+              <strong>1. Renal Filtration</strong>
+              <span>Drug filters rapidly through kidneys, reaching high urinary concentrations.</span>
             </div>
-            <div class="moa-step-card" id="track5-step2">
+            <div class="moa-step" id="track5-step2">
               <div class="step-icon">⚙️</div>
-              <strong>Step 2: Enzymatic Conversion</strong>
-              <span>Bacterial flavoproteins reduce drug into active intermediates / formaldehyde.</span>
+              <strong>2. Local Activation</strong>
+              <span>Bacterial enzymes or acidic urine convert drug into active toxins.</span>
             </div>
-            <div class="moa-step-card" id="track5-step3">
+            <div class="moa-step" id="track5-step3">
               <div class="step-icon">🔨</div>
-              <strong>Step 3: Macromolecule Damage</strong>
-              <span>Damages ribosomal proteins, DNA, or denatures microbial structures.</span>
+              <strong>3. Multi-Target Damage</strong>
+              <span>Damages bacterial DNA, ribosomes, and cell wall synthesis locally.</span>
             </div>
-            <div class="moa-step-card" id="track5-step4">
+            <div class="moa-step" id="track5-step4">
               <div class="step-icon">✨</div>
-              <strong>Step 4: Local Eradication</strong>
-              <span>Safely sterilizes urine and bladder without heavy systemic toxicity.</span>
+              <strong>4. Bladder Sterilization</strong>
+              <span>Clears lower urinary pathogens with minimal systemic blood levels.</span>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "C.Y.S.T.I."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>ystitis acute lower UTIs</span></div>
-            <div class="aligned-item"><span class="letter-badge">Y</span><span><strong>Y</strong>east/bug suppression in catheters (Methenamine)</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>ingle-dose female eradication (Fosfomycin)</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>argeting resistant E. coli</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>nfectious flare prevention</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "C.Y.S.T.I."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ystitis acute uncomplicated bladder infections</span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>early long-term UTI suppression (Methenamine)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ingle-dose female UTI eradication (Fosfomycin)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>argeting ESBL <em>E. coli</em> &amp; VRE in lower urine</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>rritation &amp; dysuria relief (Phenazopyridine)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "P.U.L.M.O."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>ulmonary fibrosis / acute pneumonitis (Nitrofurantoin)</span></div>
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>rine brownish-orange discoloration (harmless staining)</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>iver hepatitis &amp; GI nausea</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>arrow / hemolytic anemia in G6PD deficiency</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ptic neuritis &amp; peripheral neuropathy</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "P.U.L.M.O."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>ulmonary toxicity / fibrosis</span></div>
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>rine brownish-orange discoloration</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>iver hepatitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>egalo/hemolytic anemia in G6PD</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>ptic neuritis</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Nitrofurantoin is contraindicated in renal impairment (CrCl under 30–60 mL/min) and near-term pregnancy (38–42 weeks). Never combine Methenamine with sulfonamides (forms insoluble precipitates).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Nitrofurantoin is contraindicated in significant renal impairment (CrCl &lt; 30-60 mL/min) because it fails to concentrate in urine and accumulates toxically in blood.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Give Nitrofurantoin with food or milk to improve absorption and prevent stomach upset.</li>
+              <li>Acidify urine (Vitamin C / cranberry) for Methenamine; warn patients about harmless orange-brown urine discoloration.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; Quinolones, Folic Acid &amp; Urinary Antiseptics Study Guide</small>
+    </footer>
   </div>
 
-  <!-- MULTI-TRACK ADDITIVE SEQUENTIAL CASCADE ANIMATION SCRIPT -->
+  <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
+  <div class="modal-overlay" id="tableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📊 Master Summary Table: Quinolones, Folic Acid &amp; Urinary Antiseptics</h3>
+        <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Quick comparison of drug classes, expanded agents, mechanisms, primary uses, and nursing alerts.</p>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Drug Class</th>
+                <th>Expanded Drugs</th>
+                <th>Mechanism of Action</th>
+                <th>Primary Uses</th>
+                <th>Key ADRs / Nursing Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Quinolones &amp; Fluoroquinolones</strong></td>
+                <td>Ciprofloxacin, Levofloxacin, Moxifloxacin, Gemifloxacin, Delafloxacin, Ofloxacin, Norfloxacin, Besifloxacin, Nalidixic acid</td>
+                <td>Inhibits DNA Gyrase (Topo II) &amp; Topoisomerase IV</td>
+                <td>UTIs, pneumonia, prostatitis, anthrax, GI infections</td>
+                <td>Tendon rupture, QTc prolongation, avoid in &lt;18 yrs &amp; pregnancy</td>
+              </tr>
+              <tr>
+                <td><strong>Folic Acid Synthesis Inhibitors</strong></td>
+                <td>Sulfamethoxazole, Sulfisoxazole, Sulfadiazine, Silver Sulfadiazine, Mafenide, Sulfasalazine, Sulfacetamide, Sulfadoxine</td>
+                <td>Competitively inhibits Dihydropteroate Synthase (PABA mimic)</td>
+                <td>UTIs, burn wounds, ulcerative colitis, toxoplasmosis</td>
+                <td>SJS/TEN rash, crystalluria (drink fluids), kernicterus in neonates</td>
+              </tr>
+              <tr>
+                <td><strong>Folic Acid Antagonists</strong></td>
+                <td>Trimethoprim, Pyrimethamine, Proguanil, Iclaprim</td>
+                <td>Inhibits Dihydrofolate Reductase (DHFR)</td>
+                <td>Uncomplicated UTIs, prostatitis, malaria, toxoplasmosis</td>
+                <td>Megaloblastic anemia (give leucovorin with pyrimethamine), hyperkalemia</td>
+              </tr>
+              <tr>
+                <td><strong>Synergistic Folate Combinations</strong></td>
+                <td>Co-Trimoxazole (TMP-SMX), Sulfadoxine+Pyrimethamine, Sulfadiazine+Pyrimethamine, Dapsone+Trimethoprim</td>
+                <td>Sequential dual blockade of Dihydropteroate Synthase + DHFR</td>
+                <td>PJP pneumonia, MRSA skin infections, UTIs, cerebral toxoplasmosis</td>
+                <td>SJS rash, hyperkalemia, G6PD hemolysis; hydrate well</td>
+              </tr>
+              <tr>
+                <td><strong>Urinary Tract Antiseptics</strong></td>
+                <td>Nitrofurantoin, Fosfomycin, Methenamine, Phenazopyridine, Methylene Blue</td>
+                <td>Concentrates in urine; damages bacterial DNA/ribosomes/cell wall</td>
+                <td>Acute cystitis, recurrent UTI prevention, dysuria relief</td>
+                <td>Pulmonary fibrosis, orange-brown urine; avoid in CrCl &lt;30 mL/min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CLASSIFICATION TREE MODAL ================= -->
+  <div class="modal-overlay" id="treeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌳 Classification Tree: DNA, Folate &amp; Urinary Agents</h3>
+        <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Visual overview of all 5 drug groups and their representative medications.</p>
+        <div class="tree-list">
+          <div class="tree-node">
+            <div class="tree-title">🧬 1. Quinolones &amp; Fluoroquinolones (DNA Gyrase Inhibitors)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Ciprofloxacin, Levofloxacin, Moxifloxacin</span>
+              <span class="tree-tag">Gemifloxacin, Delafloxacin, Ofloxacin, Norfloxacin</span>
+              <span class="tree-tag">Besifloxacin, Nalidixic Acid</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🧪 2. Folic Acid Synthesis Inhibitors (Sulfonamides)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Oral/Systemic: Sulfamethoxazole, Sulfisoxazole, Sulfadiazine, Sulfadoxine</span>
+              <span class="tree-tag">Topical/GI: Silver Sulfadiazine, Mafenide, Sulfasalazine, Sulfacetamide</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🎯 3. Folic Acid Antagonists (DHFR Inhibitors)</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Trimethoprim, Pyrimethamine, Proguanil, Iclaprim</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🔗 4. Synergistic Folate Pathway Combinations</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Co-Trimoxazole (TMP-SMX / Bactrim)</span>
+              <span class="tree-tag">Sulfadoxine + Pyrimethamine (Fansidar)</span>
+              <span class="tree-tag">Sulfadiazine + Pyrimethamine &bull; Dapsone + Trimethoprim</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">💧 5. Urinary Tract Antiseptics &amp; Analgesics</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Antiseptics: Nitrofurantoin, Fosfomycin, Methenamine</span>
+              <span class="tree-tag">Urinary Soothers/Dyes: Phenazopyridine, Methylene Blue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // State controller for all 5 animation tracks
     const animState = {
       1: { activeStep: 0, isRunning: true, interval: null },
       2: { activeStep: 0, isRunning: true, interval: null },
@@ -822,32 +1295,37 @@
       5: { activeStep: 0, isRunning: true, interval: null }
     };
 
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    }
+
     function runTrackAnimation(trackNum) {
       const state = animState[trackNum];
       state.activeStep++;
 
-      // Reset sequence after Step 4
       if (state.activeStep > 4) {
         for (let i = 1; i <= 4; i++) {
-          const step = document.getElementById(`track${trackNum}-step${i}`);
-          if (step) {
-            step.className = 'moa-step-card'; // Clear highlight
-          }
+          const step = document.getElementById('track' + trackNum + '-step' + i);
+          if (step) step.className = 'moa-step';
         }
         state.activeStep = 1;
       }
 
-      // Addively light up current step while keeping previous ON
-      const currentStep = document.getElementById(`track${trackNum}-step${state.activeStep}`);
+      const currentStep = document.getElementById('track' + trackNum + '-step' + state.activeStep);
       if (currentStep) {
-        currentStep.classList.add('activated-step-' + state.activeStep);
+        currentStep.classList.add('active-' + state.activeStep);
       }
     }
 
     function startTrackAnimation(trackNum) {
       if (!animState[trackNum].interval) {
         runTrackAnimation(trackNum);
-        animState[trackNum].interval = setInterval(() => runTrackAnimation(trackNum), 1500);
+        animState[trackNum].interval = setInterval(function() {
+          runTrackAnimation(trackNum);
+        }, 1500);
       }
     }
 
@@ -872,22 +1350,19 @@
       state.activeStep = 0;
 
       for (let i = 1; i <= 4; i++) {
-        const step = document.getElementById(`track${trackNum}-step${i}`);
-        if (step) {
-          step.className = 'moa-step-card';
-        }
+        const step = document.getElementById('track' + trackNum + '-step' + i);
+        if (step) step.className = 'moa-step';
       }
 
       state.isRunning = true;
-      const widget = document.getElementById(`moaTrack${trackNum}`).parentElement;
+      const widget = document.getElementById('moaTrack' + trackNum).parentElement;
       const pauseBtn = widget.querySelector('.ctrl-btn');
       if (pauseBtn) pauseBtn.innerText = 'Pause';
 
       startTrackAnimation(trackNum);
     }
 
-    // Auto-start all tracks on DOM load
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', function() {
       for (let i = 1; i <= 5; i++) {
         startTrackAnimation(i);
       }
