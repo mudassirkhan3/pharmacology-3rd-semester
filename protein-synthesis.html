@@ -2,28 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Protein Synthesis Inhibitors — Ultimate Student Guide</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #7c3aed;
       --primary-dark: #6d28d9;
       --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-      --accent: #06b6d4;
-      --bg-gradient: linear-gradient(180deg, #f5f3ff 0%, #f8fafc 100%);
       --text-dark: #0f172a;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.98);
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(124, 58, 237, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --mnemonics-bg: #f5f3ff;
-      --mnemonics-border: #ddd6fe;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --mnemonic-bg: #f5f3ff;
+      --mnemonic-border: #ddd6fe;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
-      --radius: 20px;
+      --exam-red: #ef4444;
     }
 
     * {
@@ -34,29 +30,46 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
+      background: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
-      padding: 16px 8px 60px;
-      min-height: 100vh;
+      padding: 16px 10px 48px;
       overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
       max-width: 1050px;
       margin: 0 auto;
       background: var(--card-bg);
-      padding: 32px 20px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 32px 24px 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 0.8s ease-out;
     }
 
-    /* Header Styling */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
     header {
-      margin-bottom: 25px;
+      margin-bottom: 28px;
     }
 
     .header-top {
@@ -66,6 +79,18 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #ede9fe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .header-actions {
@@ -83,9 +108,6 @@
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -95,160 +117,115 @@
       box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
     }
 
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
-    }
-    .back-btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    .badge-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      background: #ede9fe;
-      color: #6d28d9;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 50px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-    }
-
-    /* EXAM HIGH-YIELD BADGE */
-    .exam-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       background: linear-gradient(135deg, #1e293b 0%, #7c3aed 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.25;
     }
 
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 30px;
     }
 
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1e293b;
-      margin: 36px 0 20px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
     h2::before {
       content: '';
-      display: inline-block;
       width: 5px;
-      height: 24px;
+      height: 22px;
       background: var(--primary);
       border-radius: 4px;
       flex-shrink: 0;
     }
 
-    h3 {
-      font-size: 1.2rem;
-      color: #1e293b;
-      margin: 22px 0 12px;
-    }
-
     h4 {
-      font-size: 1.05rem;
-      color: #6d28d9;
-      margin-bottom: 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     p {
-      margin-bottom: 15px;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
 
-    /* Introduction Section */
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .subunit-tag {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    /* 3. Intro & Flow Animation Widget */
     .intro-box {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      margin-bottom: 30px;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
     }
 
-    /* CONTINUOUS ADDITIVE FLOW ANIMATION WIDGET */
-    .moa-animation-widget {
+    .moa-widget {
       background: #0f172a;
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin: 22px 0 10px;
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      color: #ffffff;
     }
 
-    .moa-widget-header {
+    .moa-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .moa-widget-title {
+    .moa-title {
       font-size: 0.85rem;
       font-weight: 800;
       color: #c084fc;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
     }
 
     .moa-controls {
@@ -259,226 +236,234 @@
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      color: white;
-      padding: 6px 12px;
+      color: #ffffff;
+      padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      transition: background 0.2s ease;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    .moa-flow-track {
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .moa-track {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      position: relative;
     }
 
-    .moa-step-card {
+    .moa-step {
       background: rgba(255, 255, 255, 0.08);
       border: 2px dashed rgba(255, 255, 255, 0.25);
       border-radius: 12px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       text-align: center;
-      transition: all 0.5s ease;
+      transition: all 0.4s ease;
     }
 
-    .moa-step-card .step-icon {
-      font-size: 28px;
+    .moa-step .step-icon {
+      font-size: 26px;
       margin-bottom: 6px;
     }
 
-    .moa-step-card strong {
+    .moa-step strong {
       display: block;
       color: #cbd5e1;
       font-size: 0.92rem;
       margin-bottom: 4px;
-      transition: color 0.3s ease;
     }
 
-    .moa-step-card span {
+    .moa-step span {
+      display: block;
       font-size: 0.8rem;
       color: #94a3b8;
       line-height: 1.4;
-      display: block;
-      transition: color 0.3s ease;
     }
 
-    /* SMOOTH ADDITIVE SEQUENTIAL HIGHLIGHTS */
-    .moa-step-card.activated-step-1 {
-      background: rgba(124, 58, 237, 0.35);
-      border: 2px solid #c084fc;
-      box-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
-    }
-    .moa-step-card.activated-step-1 strong { color: #d8b4fe; }
-    .moa-step-card.activated-step-1 span { color: #ffffff; }
+    .moa-step.active-1 { background: rgba(124, 58, 237, 0.35); border: 2px solid #c084fc; }
+    .moa-step.active-1 strong { color: #d8b4fe; }
+    .moa-step.active-1 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-2 {
-      background: rgba(6, 182, 212, 0.35);
-      border: 2px solid #22d3ee;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
-    }
-    .moa-step-card.activated-step-2 strong { color: #67e8f9; }
-    .moa-step-card.activated-step-2 span { color: #ffffff; }
+    .moa-step.active-2 { background: rgba(6, 182, 212, 0.35); border: 2px solid #22d3ee; }
+    .moa-step.active-2 strong { color: #67e8f9; }
+    .moa-step.active-2 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-3 {
-      background: rgba(245, 158, 11, 0.35);
-      border: 2px solid #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
-    }
-    .moa-step-card.activated-step-3 strong { color: #fde047; }
-    .moa-step-card.activated-step-3 span { color: #ffffff; }
+    .moa-step.active-3 { background: rgba(245, 158, 11, 0.35); border: 2px solid #fbbf24; }
+    .moa-step.active-3 strong { color: #fde047; }
+    .moa-step.active-3 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-4 {
-      background: rgba(239, 68, 68, 0.35);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
-    }
-    .moa-step-card.activated-step-4 strong { color: #fca5a5; }
-    .moa-step-card.activated-step-4 span { color: #ffffff; }
+    .moa-step.active-4 { background: rgba(239, 68, 68, 0.35); border: 2px solid #f87171; }
+    .moa-step.active-4 strong { color: #fca5a5; }
+    .moa-step.active-4 span { color: #ffffff; }
 
-    /* Drug Card Framework */
-    .drug-class-card {
+    /* 4. Classification Cards */
+    .class-card {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
       border-radius: 16px;
       padding: 24px 20px;
-      margin-bottom: 30px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
-    .drug-class-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--primary-gradient);
-      border-radius: 16px 16px 0 0;
+    .class-tagline {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: -8px 0 16px;
     }
 
-    /* Sub-sections inside Cards */
-    .sub-block {
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
-      margin: 18px 0;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    /* ALIGNED USES & ADRs LIST LAYOUT */
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .drug-pill strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .drug-pill .drug-route {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 5. Two-Column Layout for Mnemonics & Alerts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
     .mnemonic-box {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px;
-      margin: 16px 0;
+      padding: 16px;
     }
 
-    .mnemonic-box h4 {
-      color: #6d28d9;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .aligned-mnemonic-list {
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .aligned-item {
+    .mnemonic-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid #ddd6fe;
-      font-size: 0.92rem;
+      border: 1px solid var(--mnemonic-border);
+      font-size: 0.9rem;
       color: #4c1d95;
     }
 
-    .letter-badge {
+    .letter {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 26px;
-      height: 26px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* Warning / Contraindication Styling */
     .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 15px 0;
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .warning-box h4 {
       color: #9f1239;
     }
 
-    /* Grid for sub-drugs */
-    .subdrug-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .subdrug-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 12px 14px;
+    .nurse-box h4 {
+      color: #166534;
     }
 
-    .subdrug-item strong {
-      display: block;
-      color: #0f172a;
-      font-size: 0.9rem;
-    }
-
-    .subdrug-item span {
-      font-size: 0.82rem;
+    .clean-list {
+      padding-left: 18px;
       color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    /* MODAL POPUP STYLES */
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6. Modals, Summary Table & Tree */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(6px);
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 9999;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       padding: 12px;
     }
 
@@ -489,21 +474,14 @@
 
     .modal-card {
       background: #ffffff;
-      border-radius: 18px;
-      max-width: 950px;
+      border-radius: 16px;
+      max-width: 980px;
       width: 100%;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      border: 1px solid #e2e8f0;
       overflow: hidden;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
@@ -516,41 +494,34 @@
     }
 
     .modal-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
     }
 
     .close-btn {
       background: rgba(255, 255, 255, 0.2);
       border: none;
-      color: white;
+      color: #ffffff;
       width: 32px;
       height: 32px;
       border-radius: 50%;
       font-size: 1.2rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
     }
 
     .close-btn:hover {
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .modal-body {
       padding: 20px;
       overflow-y: auto;
-      flex: 1;
     }
 
-    /* TABLE STYLING FOR MODAL */
-    .table-container {
+    .table-wrap {
       overflow-x: auto;
       border-radius: 10px;
-      border: 1px solid #ddd6fe;
-      margin-top: 10px;
+      border: 1px solid var(--mnemonic-border);
     }
 
     .summary-table {
@@ -558,50 +529,47 @@
       border-collapse: collapse;
       font-size: 0.85rem;
       text-align: left;
-      min-width: 680px;
+      min-width: 720px;
     }
 
     .summary-table th {
       background: #4c1d95;
       color: #ffffff;
       padding: 12px 14px;
-      font-weight: 700;
       position: sticky;
       top: 0;
     }
 
     .summary-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border);
     }
 
     .summary-table tr:nth-child(even) {
       background: #f5f3ff;
     }
 
-    /* TREE DIAGRAM STYLES */
-    .tree-container {
+    .tree-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding: 10px;
+      gap: 14px;
     }
 
     .tree-node {
       background: #f5f3ff;
-      border: 1px solid #ddd6fe;
+      border: 1px solid var(--mnemonic-border);
       border-radius: 10px;
       padding: 14px;
     }
 
     .tree-title {
       font-weight: 800;
-      color: #6d28d9;
-      font-size: 0.98rem;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
       margin-bottom: 8px;
     }
 
-    .tree-sublist {
+    .tree-tags {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -613,27 +581,27 @@
       border: 1px solid #c4b5fd;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
     }
 
-    /* MOBILE SPECIFIC IMPROVEMENTS */
     @media (max-width: 640px) {
-      body { padding: 8px 4px 50px; }
-      .container { padding: 18px 12px; border-radius: 14px; }
-      h1 { font-size: 1.65rem; }
-      .subtitle { font-size: 0.9rem; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
-      .drug-class-card { padding: 16px 12px; }
-      .moa-flow-track { grid-template-columns: 1fr; }
-      .aligned-item { padding: 8px 10px; font-size: 0.88rem; }
-      .header-top { flex-direction: column; align-items: flex-start; }
-      .modal-card { max-height: 95vh; margin: 4px; }
+      .class-card { padding: 18px 14px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -641,479 +609,628 @@
 
   <div class="container">
     <a href="chapter2.html" class="back-btn">&larr; Back to Chapter 2 Hub</a>
-    
+
     <header>
       <div class="header-top">
-        <div class="badge-container">
-          <span class="badge">Master Study Guide</span>
-        </div>
+        <span class="badge">Master Study Guide</span>
         <div class="header-actions">
           <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
           <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
         </div>
       </div>
-      
       <h1>Protein Synthesis Inhibitors</h1>
-      <p class="subtitle">An ultimate nursing pharmacology breakdown of 30S &amp; 50S ribosomal blockers: Classifications, Mechanisms, Mnemonics, and Clinical Safety Points.</p>
+      <p class="subtitle">Simplified nursing pharmacology guide to 30S &amp; 50S ribosomal blockers: expanded drug lists, mechanisms, memory mnemonics, and clinical safety alerts.</p>
     </header>
 
     <main>
 
-      <!-- ================= 1. GENERAL INTRODUCTION & MECHANISM ================= -->
+      <!-- ================= 1. INTRODUCTION & MECHANISM ================= -->
       <section class="intro-box">
         <h2>1. General Introduction &amp; Ribosomal Target Mechanism</h2>
-        <p>Bacteria rely heavily on protein translation to build functional enzymes, structures, and reproduce. Protein synthesis inhibitors target bacterial ribosomes (which differ from human ribosomes). They generally split into two primary ribosomal subunit targets: the <strong>30S Subunit</strong> and the <strong>50S Subunit</strong>. Most are <em>bacteriostatic</em> (halt growth), while Aminoglycosides are uniquely <em>bactericidal</em> (kill outright).</p>
-        
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Protein Synthesis Inhibition)</span>
+        <p>Bacteria rely on 70S ribosomes (composed of <strong>30S</strong> and <strong>50S</strong> subunits) to build vital enzymes and structural proteins. Because human cells use 80S ribosomes, these antibiotics selectively block bacterial protein translation. Most classes are <em>bacteriostatic</em> (stop bacterial growth), while <strong>Aminoglycosides</strong> are uniquely <em>bactericidal</em> (kill bacteria directly).</p>
+
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" id="playPauseBtn" onclick="toggleFlowAnimation()">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation()">↻ Replay</button>
             </div>
           </div>
 
-          <div id="moaTrack" class="moa-flow-track">
-            <div class="moa-step-card" id="step1">
+          <div class="moa-track">
+            <div class="moa-step" id="step1">
               <div class="step-icon">🔬</div>
-              <strong>Step 1: Entry</strong>
-              <span>Antibiotic penetrates the bacterial cell wall and outer membrane.</span>
+              <strong>1. Bacterial Entry</strong>
+              <span>Drug crosses the bacterial cell wall and enters the cytoplasm.</span>
             </div>
-            <div class="moa-step-card" id="step2">
+            <div class="moa-step" id="step2">
               <div class="step-icon">🎯</div>
-              <strong>Step 2: Subunit Binding</strong>
-              <span>Binds specifically to either the 30S or 50S ribosomal subunits.</span>
+              <strong>2. Subunit Binding</strong>
+              <span>Binds selectively to either the 30S or 50S ribosomal subunit.</span>
             </div>
-            <div class="moa-step-card" id="step3">
+            <div class="moa-step" id="step3">
               <div class="step-icon">🛑</div>
-              <strong>Step 3: Translation Halt</strong>
-              <span>Blocks mRNA reading, amino acid transfer, or peptide bond formation.</span>
+              <strong>3. Translation Block</strong>
+              <span>Halts mRNA reading, tRNA attachment, or peptide bond formation.</span>
             </div>
-            <div class="moa-step-card" id="step4">
+            <div class="moa-step" id="step4">
               <div class="step-icon">🦠</div>
-              <strong>Step 4: Growth Arrest / Death</strong>
-              <span>Microbe fails to create structural proteins and stops growing or dies.</span>
+              <strong>4. Growth Arrest / Death</strong>
+              <span>Essential proteins fail to form, halting growth or killing the microbe.</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================= 2. AMINOGLYCOSIDES ================= -->
-      <section class="drug-class-card">
-        <h2>2. Aminoglycosides (The "-ycin" / "-micin" High-Hitters)</h2>
-        
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+      <section class="class-card">
+        <h2>2. Aminoglycosides ("-micin" / "-mycin") <span class="subunit-tag">30S Subunit &bull; Bactericidal</span></h2>
+        <p class="class-tagline">Potent, concentration-dependent bactericidal agents for serious aerobic Gram-negative infections.</p>
+
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (7 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Gentamicin</strong>
-              <span>Standard IV/IM agent for severe gram-negative rod infections.</span>
+              <span class="drug-route">IV / IM / Ophthalmic</span>
+              <span>First-line workhorse for Gram-negative sepsis and endocarditis synergy.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Amikacin</strong>
-              <span>Broadest spectrum; used for resistant hospital strains.</span>
+              <span class="drug-route">IV / IM</span>
+              <span>Broadest spectrum; resists most aminoglycoside-inactivating enzymes.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Tobramycin</strong>
-              <span>Highly effective against <em>Pseudomonas aeruginosa</em> (inhaled for cystic fibrosis).</span>
+              <span class="drug-route">IV / IM / Inhaled</span>
+              <span>Strongest activity against <em>Pseudomonas aeruginosa</em> (inhaled in cystic fibrosis).</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Streptomycin</strong>
-              <span>Historic agent used for tuberculosis and plague.</span>
+              <span class="drug-route">IM</span>
+              <span>Classic anti-tuberculosis agent; also treats plague and tularemia.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Neomycin</strong>
+              <span class="drug-route">Oral / Topical</span>
+              <span>Non-absorbed orally; used for bowel surgery prep and hepatic encephalopathy.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Kanamycin</strong>
+              <span class="drug-route">IM / IV / Oral</span>
+              <span>Second-line MDR-TB option and preoperative bowel decontamination.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Plazomicin &amp; Paromomycin</strong>
+              <span class="drug-route">IV / Oral</span>
+              <span>Plazomicin treats CRE complicated UTIs; Paromomycin treats intestinal amebiasis.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Irreversibly binds to the <strong>30S ribosomal subunit</strong>, causing misreading of the genetic code and premature termination of protein synthesis. Highly unique as a <strong>bactericidal</strong> protein synthesis inhibitor.</p>
+          <p style="margin-bottom: 0;">Irreversibly binds the <strong>30S ribosomal subunit</strong>, causing mRNA misreading, toxic truncated proteins, and cell membrane disruption (<strong>bactericidal</strong>).</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "A.M.I.N.O."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>erobic gram-negative bacilli sepsis</span></div>
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>ycobacterial infections (Streptomycin)</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>ntensive care synergism with beta-lactams</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>eonatal empirical sepsis</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>cular/UTI topical treatments</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "A.M.I.N.O."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>erobic Gram-negative bacilli sepsis</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>ycobacterial infections (Streptomycin, Amikacin)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ntensive synergy with beta-lactams for endocarditis</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>eonatal empirical sepsis</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>cular, otic, and gut decontamination (Neomycin)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "O.T.O.N.E.P.H.R.O." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>totoxicity (irreversible hearing loss &amp; vertigo)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>eratogenic (fetal 8th cranial nerve deafness)</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>liguria &amp; acute tubular necrosis</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>euromuscular blockade (respiratory paralysis)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>lectrolyte wasting (low Magnesium &amp; Potassium)</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>eak and trough blood monitoring mandatory</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>ypersensitivity skin rash</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>enal dosing adjustment required</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>cular/local injection irritation</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "O.T.O.N.E.P.H.R.O." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>totoxicity (irreversible hearing loss/tinnitus)</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>oxicity to kidneys (acute tubular necrosis)</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>euromuscular blockade (can cause respiratory paralysis)</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>lectrolyte wasting (Magnesium/Potassium)</span></div>
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>eak and trough monitoring required</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Pregnancy, myasthenia gravis (worsens muscle paralysis), pre-existing hearing/renal impairment, and concurrent loop diuretics or vancomycin.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Absolute caution with pre-existing renal impairment, myasthenia gravis (worsens muscle weakness), and co-administration with loop diuretics or vancomycin.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; <strong>Therapeutic Drug Monitoring:</strong> <span class="exam-badge">IMP FOR EXAM</span> Always draw peak and trough blood levels to prevent kidney damage and hearing loss.<br>&bull; Encourage high fluid intake (unless contraindicated) to protect renal tubules.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li><strong>Drug Levels:</strong> <span class="exam-badge">IMP FOR EXAM</span> Draw peak (30 min post-IV) and trough (just before next dose).</li>
+              <li>Encourage hydration and monitor urine output, BUN, creatinine, and tinnitus/hearing changes.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 3. TETRACYCLINES ================= -->
-      <section class="drug-class-card">
-        <h2>3. Tetracyclines (The "-cycline" Family)</h2>
+      <section class="class-card">
+        <h2>3. Tetracyclines ("-cycline") <span class="subunit-tag">30S Subunit &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Broad-spectrum oral and IV agents effective against intracellular, atypical, and tick-borne bacteria.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (7 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Doxycycline</strong>
-              <span>Long-acting, oral/IV. First-line for Lyme disease, acne, and atypical bugs.</span>
+              <span class="drug-route">Oral / IV</span>
+              <span>Long-acting favorite; first-line for Lyme disease, chlamydia, acne, and malaria prophylaxis.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Minocycline</strong>
-              <span>Lipophilic, penetrates skin and CNS well; used for severe acne and RA.</span>
+              <span class="drug-route">Oral / IV</span>
+              <span>Lipophilic; penetrates skin, CNS, and saliva well; treats acne and meningococcal carriers.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Tetracycline</strong>
-              <span>Classic short-acting oral agent (less frequently used today due to resistance).</span>
+              <span class="drug-route">Oral</span>
+              <span>Classic short-acting prototype; used in <em>H. pylori</em> bismuth quadruple therapy.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Demeclocycline</strong>
+              <span class="drug-route">Oral</span>
+              <span>Blocks renal ADH receptors; used off-label for chronic SIADH hyponatremia.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Oxytetracycline</strong>
+              <span class="drug-route">Oral / Topical</span>
+              <span>Traditional broad-spectrum agent for respiratory, skin, and ophthalmic infections.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Omadacycline</strong>
+              <span class="drug-route">Oral / IV</span>
+              <span>Newer aminomethylcycline for community pneumonia and acute skin infections.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Eravacycline</strong>
+              <span class="drug-route">IV</span>
+              <span>Newer fluorocycline active against multi-drug-resistant intra-abdominal pathogens.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Reversibly binds to the <strong>30S ribosomal subunit</strong>, blocking the access of aminoacyl-tRNA to the mRNA-ribosome complex. Functions as a <strong>bacteriostatic</strong> agent.</p>
+          <p style="margin-bottom: 0;">Reversibly binds the <strong>30S ribosomal subunit</strong>, blocking aminoacyl-tRNA from attaching to the mRNA-ribosome acceptor site (<strong>bacteriostatic</strong>).</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "T.E.T.R.A."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>ick-borne infections (Lyme disease, Rocky Mountain spotted fever)</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>pidemic cholera and anthrax prophylaxis</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>rachoma and chlamydia infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>osacea and severe inflammatory acne</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>typical pneumonias</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "T.E.T.R.A."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>ick-borne diseases (Lyme disease, Rocky Mountain spotted fever)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>pidemic cholera, brucellosis, &amp; anthrax</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>rachoma, chlamydia, &amp; syphilis alternative</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>osacea &amp; moderate-to-severe acne</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>typical pneumonia (<em>Mycoplasma</em>) &amp; <em>H. pylori</em></span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "T.E.E.T.H." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>ooth yellow-brown staining &amp; enamel hypoplasia</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>pigastric burning &amp; pill-induced esophageal ulcers</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>rythema from severe photosensitivity sunburns</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>eratogenic bone growth suppression in pregnancy</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>epatotoxicity &amp; vestibular dizziness (Minocycline)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "T.E.E.T.H." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>ooth discoloration and enamel hypoplasia in young children</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>pigastric burning and esophageal ulcerations</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>rythema from severe photosensitivity</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>eratogenic effects in pregnancy</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>epatotoxicity with high doses</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Strictly contraindicated in pregnancy, breastfeeding women, and children under 8 years old due to permanent calcium binding in teeth and bones.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Contraindicated in pregnant women, breastfeeding mothers, and children under 8 years of age due to permanent bone and teeth binding.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; <strong>Chelation Warning:</strong> Do not administer with dairy products, antacids, or iron supplements (calcium and multi-valent cations bind tetracyclines and block absorption).<br>&bull; Instruct patients to take pills with a full glass of water and remain upright for 30 minutes to prevent esophageal ulcers.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li><strong>Chelation Rule:</strong> Separate by 2 hours from milk, antacids, calcium, iron, or zinc supplements.</li>
+              <li>Take with a full glass of water and stay upright for 30 minutes; wear sunscreen outdoors.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 4. MACROLIDES ================= -->
-      <section class="drug-class-card">
-        <h2>4. Macrolides ("The -thromycin Family")</h2>
+      <section class="class-card">
+        <h2>4. Macrolides ("-thromycin" / "-micin") <span class="subunit-tag">50S Subunit &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Safe penicillin alternatives for respiratory, atypical, and sexually transmitted infections.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (6 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Azithromycin</strong>
-              <span>Z-Pak. Long tissue half-life, minimal CYP450 drug interactions.</span>
+              <span class="drug-route">Oral / IV</span>
+              <span>Z-Pak; long tissue half-life, once-daily dosing, minimal CYP450 interactions.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Clarithromycin</strong>
-              <span>Enhanced coverage for H. pylori and respiratory bugs; strong CYP inhibitor.</span>
+              <span class="drug-route">Oral</span>
+              <span>Strong <em>H. pylori</em> and <em>Mycobacterium avium</em> (MAC) coverage; potent CYP3A4 inhibitor.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Erythromycin</strong>
-              <span>Classic older agent; powerful GI motility stimulant, highly prone to interactions.</span>
+              <span class="drug-route">Oral / IV / Ophthalmic</span>
+              <span>Classic prototype; strong GI motilin stimulant and potent CYP450 inhibitor.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Roxithromycin</strong>
+              <span class="drug-route">Oral</span>
+              <span>Semi-synthetic macrolide with high tissue levels for respiratory, ENT, and skin infections.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Fidaxomicin</strong>
+              <span class="drug-route">Oral</span>
+              <span>Non-absorbed macrocyclic antibiotic; targeted first-line therapy for <em>C. difficile</em> colitis.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Telithromycin</strong>
+              <span class="drug-route">Oral</span>
+              <span>Ketolide subclass for resistant community pneumonia (restricted due to liver toxicity).</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Reversibly binds to the <strong>50S ribosomal subunit</strong>, inhibiting translocation and peptide chain elongation. Primarily <strong>bacteriostatic</strong> (can be bactericidal at high concentrations against sensitive organisms).</p>
+          <p style="margin-bottom: 0;">Reversibly binds the <strong>50S ribosomal subunit</strong>, blocking translocation of peptidyl-tRNA and halting peptide chain elongation (<strong>bacteriostatic</strong>).</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "M.A.C.R.O."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>ycoplasma and atypical community-acquired pneumonia</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>typical mycobacterial infections (MAC in HIV)</span></div>
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>hlamydia and pertussis (whooping cough)</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>espiratory tract streptococcal infections in penicillin-allergic patients</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>titis media</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "M.A.C.R.O."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>ycoplasma &amp; Legionella atypical pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>typical mycobacteria (MAC prophylaxis in HIV)</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>hlamydia, Campylobacter, &amp; pertussis</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>espiratory Strep infections in penicillin allergy</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>titis media, <em>H. pylori</em>, &amp; <em>C. diff</em> (Fidaxomicin)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "M.A.C.H.I.N.E."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>otility stimulation (GI cramping with Erythromycin)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>rrhythmias (QTc prolongation &amp; Torsades de Pointes) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>holestatic hepatitis / jaundice</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>earing loss (reversible ototoxicity at high IV doses)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>nhibition of CYP450 enzymes (raises warfarin/statin levels)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea, vomiting, and diarrhea</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>osinophilia and allergic skin rash</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "M.A.C.H.I.N.E."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>otility issues (severe GI upset, cramping, nausea from erythromycin)</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>rrhythmias (QT prolongation and fatal Torsades de Pointes) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>holestatic hepatitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>earing loss / ototoxicity with high IV doses</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>nteraction via CYP450 enzyme inhibition</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>osinophilia / Allergic rash</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Baseline QTc prolongation, ventricular arrhythmias, hypokalemia, or co-administration with simvastatin/lovastatin (for Erythromycin and Clarithromycin).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Use with extreme caution in patients with baseline QT prolongation, cardiac arrhythmias, or severe hepatic impairment.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Monitor ECG for QTc interval prolongation if given IV or combined with other cardiac medications.<br>&bull; Azithromycin is typically dosed as a convenient 3-day or 5-day taper course due to its long tissue retention.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Monitor ECG for QTc interval prolongation during IV therapy or cardiac co-medications.</li>
+              <li>Review medication list for CYP450 drug interactions (warfarin, digoxin, carbamazepine).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 5. LINCOSAMIDES ================= -->
-      <section class="drug-class-card">
-        <h2>5. Lincosamides (Clindamycin)</h2>
+      <section class="class-card">
+        <h2>5. Lincosamides <span class="subunit-tag">50S Subunit &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Deep tissue, bone, dental, and anaerobic coverage "above the diaphragm."</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (2 Clinical Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Clindamycin</strong>
-              <span>Primary lincosamide. Excellent tissue penetration for bone, skin, and anaerobic infections.</span>
+              <span class="drug-route">Oral / IV / IM / Topical</span>
+              <span>Primary clinical lincosamide; high penetration into bone, abscesses, skin, and oral tissues.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Lincomycin</strong>
+              <span class="drug-route">IM / IV / Oral</span>
+              <span>Original prototype isolated from <em>Streptomyces lincolnensis</em>; used for severe Gram-positive infections.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Binds exclusively to the <strong>50S ribosomal subunit</strong>, preventing peptide bond formation and halting protein elongation. Primarily <strong>bacteriostatic</strong>.</p>
+          <p style="margin-bottom: 0;">Binds the <strong>50S ribosomal subunit</strong> (overlapping the macrolide site), preventing peptide bond formation and suppressing bacterial toxin synthesis (<strong>bacteriostatic</strong>).</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "C.L.I.N.D.A."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>ellulitis and deep skin/soft tissue infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>ung abscesses and aspiration pneumonia</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>ntra-abdominal anaerobic coverage</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ecrotizing fasciitis (suppresses toxin production)</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>ental and oral bone infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>lternative for penicillin-allergic staph/strep</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "C.L.I.N.D.A."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ellulitis &amp; MRSA skin/soft tissue infections</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>ung abscesses &amp; aspiration pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ntra-abdominal &amp; pelvic anaerobic infections</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ecrotizing fasciitis (stops exotoxin production)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>ental infections &amp; osteomyelitis (bone)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>lternative in severe penicillin allergy</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "C.D.I.F.F." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>lostridioides difficile pseudomembranous colitis</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>iarrhea &amp; severe abdominal cramping</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>nfusion site thrombophlebitis</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ouling bitter/metallic taste</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>requent maculopapular skin rashes</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "C.D.I.F.F." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>lostridioides difficile overgrowth and severe pseudomembranous colitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>iarrhea and severe abdominal cramping</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>njection site thrombophlebitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">F</span><span><strong>F</strong>ouling metallic taste</span></div>
-            <div class="aligned-item"><span class="letter-badge">F</span><span><strong>F</strong>requent hypersensitivity rashes</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">History of regional enteritis, ulcerative colitis, or previous antibiotic-associated colitis.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Avoid in patients with a history of inflammatory bowel disease (IBD) or antibiotic-associated colitis due to extreme risk of C. diff triggering.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Educate patients to immediately report watery or bloody diarrhea during or weeks after finishing treatment.<br>&bull; Never administer IV push; always infuse diluted over at least 10–60 minutes.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Instruct patients to report watery or bloody stools immediately—even weeks after therapy ends.</li>
+              <li>Never give as an undiluted IV push; infuse slowly over 10–60 minutes.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 6. OXAZOLIDINONES ================= -->
-      <section class="drug-class-card">
-        <h2>6. Oxazolidinones (Linezolid &amp; Tedizolid)</h2>
+      <section class="class-card">
+        <h2>6. Oxazolidinones ("-zolid") <span class="subunit-tag">50S Subunit &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Synthetic reserve agents for vancomycin-resistant and methicillin-resistant Gram-positive superbugs.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (3 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Linezolid</strong>
-              <span>First-line oral/IV heavy-hitter for multi-drug resistant Gram-positive bugs.</span>
+              <span class="drug-route">Oral / IV (100% Bioavailable)</span>
+              <span>First-line reserve drug for VRE, MRSA pneumonia, and VRSA infections.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>Tedizolid</strong>
-              <span>Second-generation oxazolidinone with once-daily dosing for skin infections.</span>
+              <span class="drug-route">Oral / IV</span>
+              <span>Second-generation once-daily agent for acute bacterial skin infections with less platelet drop.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Contezolid</strong>
+              <span class="drug-route">Oral</span>
+              <span>Newer oxazolidinone for complicated skin infections with minimal bone marrow or MAOI effects.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Binds to the 50S ribosomal subunit at a unique site close to the 30S interface, preventing the formation of the initial <strong>70S initiation complex</strong>. Highly effective against resistant strains.</p>
+          <p style="margin-bottom: 0;">Binds the <strong>50S ribosomal subunit</strong> at the 30S interface, blocking assembly of the <strong>70S initiation complex</strong>—preventing cross-resistance with other classes.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "V.R.S.A."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">V</span><span><strong>V</strong>ancomycin-Resistant Staphylococcus Aureus (VRSA)</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>esistant Enterococcus faecium (VRE) infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>evere hospital-acquired pneumonia</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>naerobic and complicated skin structure infections</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "V.R.S.A."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>ancomycin-Resistant <em>Staphylococcus aureus</em> (VRSA)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>esistant <em>Enterococcus faecium</em> (VRE) bacteremia</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>evere MRSA nosocomial pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cute complicated skin &amp; soft tissue infections</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "B.O.N.E."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>one marrow suppression (thrombocytopenia &amp; anemia)</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>ptic neuritis &amp; vision loss (&gt;2 weeks therapy)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>europathy (irreversible peripheral numbness/tingling)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated serotonin (Serotonin Syndrome via weak MAOI action) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "B.O.N.E."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>one marrow suppression (thrombocytopenia and anemia during prolonged use)</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>ptic neuritis with prolonged therapy (&gt;2 weeks)</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>europathy (peripheral nerve damage)</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>nteric serotonin syndrome risk when mixed with SSRI antidepressants (weak MAOI activity) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <p style="margin-bottom: 0;">Concurrent use with MAO inhibitors, SSRIs, SNRIs, or uncontrolled hypertension due to serotonin syndrome and hypertensive crisis risks.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Do not co-administer with MAO inhibitors or SSRI antidepressants without extreme caution due to risk of dangerous serotonin syndrome and severe hypertension.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Monitor weekly complete blood counts (CBC) for platelet drops if treatment exceeds 10–14 days.<br>&bull; Instruct patients to avoid foods exceptionally high in tyramine (aged cheeses, cured meats) while on therapy.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Monitor weekly CBC (especially platelet counts) when therapy lasts beyond 10–14 days.</li>
+              <li>Advise avoiding tyramine-rich foods (aged cheese, cured meats, soy sauce) during Linezolid therapy.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 7. GLYCYLCYCLINES ================= -->
-      <section class="drug-class-card">
-        <h2>7. Glycylcyclines (Tigecycline)</h2>
+      <section class="class-card">
+        <h2>7. Glycylcyclines &amp; Broad-Spectrum Cyclines <span class="subunit-tag">30S Subunit &bull; Bacteriostatic</span></h2>
+        <p class="class-tagline">Minocycline-derived reserve agents engineered to overcome tetracycline efflux pumps.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (2 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Tigecycline</strong>
-              <span>Derivation of minocycline designed to bypass traditional tetracycline efflux pumps.</span>
+              <span class="drug-route">IV Only</span>
+              <span>Primary glycylcycline; broad Gram-positive, Gram-negative, and anaerobic reserve coverage.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Eravacycline</strong>
+              <span class="drug-route">IV Only</span>
+              <span>Related synthetic fluorocycline analog with potent activity against CRE and <em>Acinetobacter</em>.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Binds to the <strong>30S ribosomal subunit</strong> with a binding affinity up to 5 times stronger than standard tetracyclines, overcoming major resistance mechanisms.</p>
+          <p style="margin-bottom: 0;">Binds the <strong>30S ribosomal subunit</strong> with 5-fold higher affinity than standard tetracyclines, bypassing bacterial efflux pumps and ribosomal protection proteins.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "B.R.O.A.D."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>road-spectrum multidrug-resistant intra-abdominal infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>esistant complicated skin and soft tissue infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">O</span><span><strong>O</strong>utpatient/inpatient severe polymicrobial sepsis</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>cinetobacter and CRE coverage</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>rug-resistant superbugs</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "B.R.O.A.D."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>road-spectrum complicated intra-abdominal infections</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>esistant complicated skin &amp; soft tissue infections</span></div>
+              <div class="mnemonic-row"><span class="letter">O</span><span><strong>O</strong>utstanding polymicrobial &amp; MRSA/VRE activity</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>cinetobacter &amp; ESBL/CRE hospital infections</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>oes NOT cover <em>Pseudomonas</em> or <em>Proteus</em></span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "N.A.U.S.E.A."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea &amp; vomiting (most common side effect)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>ll-cause mortality increase (FDA boxed warning) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">U</span><span><strong>U</strong>pset stomach &amp; diarrhea</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>evere acute pancreatitis</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated liver transaminases &amp; bilirubin</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>ltered tooth/bone development in &lt;8 years</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "N.A.U.S.E.A."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>oticeable, severe nausea and projectile vomiting</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>llergic hypersensitivity</span></div>
-            <div class="aligned-item"><span class="letter-badge">U</span><span><strong>U</strong>pset stomach</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>evere acute pancreatitis reports</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>levated liver enzymes</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>zotemia</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Pregnancy, children under 8 years, and monotherapy in severe hospital-acquired pneumonia or bloodstream bacteremia (low serum levels).</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Avoid in pregnant women and pediatric patients under 8 (same tooth/bone binding rules as tetracyclines). Boxed warning for increased all-cause mortality risk in clinical trials.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Administer antiemetics preemptively prior to infusion, as severe nausea is extremely common with tigecycline.<br>&bull; Reconstitute IV vials carefully to a yellow-orange color before further dilution.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Administer prescribed antiemetics before infusion to prevent severe nausea and vomiting.</li>
+              <li>Reconstituted solution should be clear yellow-orange; discard if green or dark brown.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- ================= 8. CHLORAMPHENICOL & OTHERS ================= -->
-      <section class="drug-class-card">
-        <h2>8. Chloramphenicol &amp; Other Protein Synthesis Inhibitors</h2>
+      <!-- ================= 8. AMPHENICOLS & OTHER INHIBITORS ================= -->
+      <section class="class-card">
+        <h2>8. Amphenicols, Streptogramins &amp; Other Inhibitors <span class="subunit-tag">50S / tRNA &bull; Reserve Agents</span></h2>
+        <p class="class-tagline">Specialized systemic and topical protein synthesis inhibitors with distinct toxicity profiles.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Drugs in This Class (6 Agents)</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>Chloramphenicol</strong>
-              <span>Historic broad-spectrum 50S inhibitor reserved for life-threatening emergencies.</span>
+              <span class="drug-route">IV / Oral / Ophthalmic</span>
+              <span>Broad-spectrum 50S amphenicol reserved for life-threatening meningitis or rickettsial disease.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
+              <strong>Thiamphenicol</strong>
+              <span class="drug-route">Oral / IV</span>
+              <span>Chloramphenicol analog used internationally with lower risk of irreversible aplastic anemia.</span>
+            </div>
+            <div class="drug-pill">
               <strong>Quinupristin / Dalfopristin</strong>
-              <span>Streptogramin combination targeting 50S subunit for VRE bacteremia.</span>
+              <span class="drug-route">IV (Central Line)</span>
+              <span>Streptogramin 50S pair for vancomycin-resistant <em>Enterococcus faecium</em> (VRE).</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Lefamulin</strong>
+              <span class="drug-route">Oral / IV</span>
+              <span>Systemic pleuromutilin 50S inhibitor for community-acquired bacterial pneumonia.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Retapamulin</strong>
+              <span class="drug-route">Topical Ointment</span>
+              <span>Topical pleuromutilin 50S inhibitor for impetigo caused by MSSA or <em>Strep pyogenes</em>.</span>
+            </div>
+            <div class="drug-pill">
+              <strong>Mupirocin</strong>
+              <span class="drug-route">Topical / Nasal</span>
+              <span>Blocks isoleucyl-tRNA synthetase; eradicates nasal MRSA carriage and treats impetigo.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Chloramphenicol binds reversibly to the <strong>50S ribosomal subunit</strong>, inhibiting peptide bond formation (peptidyl transferase blockade). Streptogramins bind two distinct sites on the 50S subunit for synergistic bactericidal action.</p>
+          <p style="margin-bottom: 0;"><strong>Chloramphenicol &amp; Pleuromutilins</strong> block peptidyl transferase on the <strong>50S subunit</strong>. <strong>Quinupristin/Dalfopristin</strong> binds two 50S sites synergistically. <strong>Mupirocin</strong> inhibits bacterial isoleucyl-tRNA synthetase.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "B.R.A.I.N."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>rain abscesses and severe bacterial meningitis in penicillin-allergic patients</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ocky Mountain spotted fever in pregnant patients where tetracyclines are forbidden</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>lternative for multi-drug resistant typhoid fever</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>ntraocular severe infections (excellent eye drop penetration)</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>osocomial life-threatening infections</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "B.R.A.I.N."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>rain abscesses &amp; meningitis in beta-lactam allergy</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ocky Mountain spotted fever in pregnancy</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>lternative for MDR typhoid fever (Chloramphenicol)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>mpetigo &amp; nasal MRSA decolonization (Mupirocin)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>osocomial VRE &amp; pneumonia (Streptogramins / Lefamulin)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "G.R.A.Y." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>ray Baby Syndrome in neonates (cyanosis, hypotension, low liver glucuronidation)</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ed bone marrow suppression &amp; fatal aplastic anemia</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>rthralgias/myalgias &amp; severe phlebitis (Quinupristin/Dalfopristin)</span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>east (<em>Candida</em>) superinfections &amp; GI upset</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "G.R.A.Y." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">G</span><span><strong>G</strong>ray Baby Syndrome in neonates (hypotension, cyanosis, abdominal distension due to immature liver glucuronidation)</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ed bone marrow suppression (dose-dependent reversible anemia &amp; irreversible, fatal aplastic anemia)</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>llergic skin reactions</span></div>
-            <div class="aligned-item"><span class="letter-badge">Y</span><span><strong>Y</strong>east (candida) superinfections</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Never use systemic Chloramphenicol for minor infections or prophylaxis. Avoid in preterm/newborn infants unless serum levels are strictly monitored.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Avoid systemic use when safer alternatives exist. Strictly contraindicated for minor infections or routine prophylaxis due to the high risk of fatal aplastic anemia.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Monitor blood levels and perform frequent serial baseline blood cell counts (CBC) during systemic therapy.<br>&bull; In neonates, monitor serum levels closely to prevent toxic drug accumulation and Gray Baby Syndrome.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Check baseline and frequent CBC with reticulocyte counts during systemic Chloramphenicol therapy.</li>
+              <li>Infuse Quinupristin/Dalfopristin via central venous line in D5W (incompatible with normal saline).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; Protein Synthesis Inhibitors Study Guide</small>
+    </footer>
   </div>
 
   <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
@@ -1124,67 +1241,67 @@
         <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">Comprehensive comparative breakdown of ribosomal targets, prototypes, action types, clinical uses, and high-yield warnings.</p>
-        <div class="table-container">
+        <p style="font-size: 0.88rem;">Quick comparison of ribosomal targets, expanded drug lists, mechanisms, and key nursing alerts.</p>
+        <div class="table-wrap">
           <table class="summary-table">
             <thead>
               <tr>
                 <th>Drug Class</th>
-                <th>Target Subunit</th>
-                <th>Action &amp; Prototypes</th>
+                <th>Target</th>
+                <th>Expanded Drugs</th>
                 <th>Mechanism of Action</th>
-                <th>Key ADRs / Nursing Warnings</th>
+                <th>Key ADRs / Nursing Alerts</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Aminoglycosides</strong></td>
-                <td><span class="badge" style="background:#ddd6fe; color:#4c1d95;">30S</span></td>
-                <td>Bactericidal<br>(Gentamicin, Amikacin)</td>
-                <td>Irreversible 30S binding; misreads genetic code</td>
-                <td>Ototoxicity, Nephrotoxicity, Neuromuscular block; Monitor Peak/Trough</td>
+                <td><strong>Aminoglycosides</strong><br><em>(Bactericidal)</em></td>
+                <td><span class="badge">30S</span></td>
+                <td>Gentamicin, Amikacin, Tobramycin, Streptomycin, Neomycin, Kanamycin, Plazomicin, Paromomycin</td>
+                <td>Irreversible 30S binding; misreads mRNA genetic code</td>
+                <td>Ototoxicity, Nephrotoxicity, Neuromuscular block; Monitor Peak &amp; Trough</td>
               </tr>
               <tr>
-                <td><strong>Tetracyclines</strong></td>
-                <td><span class="badge" style="background:#ddd6fe; color:#4c1d95;">30S</span></td>
-                <td>Bacteriostatic<br>(Doxycycline, Minocycline)</td>
-                <td>Blocks aminoacyl-tRNA access to mRNA complex</td>
-                <td>Tooth discoloration in &lt;8 yrs, photosensitivity, esophageal ulcers; Chelation with cations</td>
+                <td><strong>Tetracyclines</strong><br><em>(Bacteriostatic)</em></td>
+                <td><span class="badge">30S</span></td>
+                <td>Doxycycline, Minocycline, Tetracycline, Demeclocycline, Oxytetracycline, Omadacycline, Eravacycline</td>
+                <td>Blocks aminoacyl-tRNA binding to mRNA-ribosome complex</td>
+                <td>Teeth staining (&lt;8 yrs), photosensitivity, esophageal ulcers; Chelation with Ca/Fe/Mg</td>
               </tr>
               <tr>
-                <td><strong>Glycylcyclines</strong></td>
-                <td><span class="badge" style="background:#ddd6fe; color:#4c1d95;">30S</span></td>
-                <td>Bacteriostatic<br>(Tigecycline)</td>
-                <td>High-affinity 30S binding; evades efflux pumps</td>
-                <td>Severe nausea/vomiting, pancreatitis risk; All-cause mortality boxed warning</td>
+                <td><strong>Glycylcyclines</strong><br><em>(Bacteriostatic)</em></td>
+                <td><span class="badge">30S</span></td>
+                <td>Tigecycline, Eravacycline</td>
+                <td>High-affinity 30S binding; bypasses efflux pumps</td>
+                <td>Severe nausea/vomiting, pancreatitis, increased mortality boxed warning</td>
               </tr>
               <tr>
-                <td><strong>Macrolides</strong></td>
+                <td><strong>Macrolides</strong><br><em>(Bacteriostatic)</em></td>
                 <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">50S</span></td>
-                <td>Bacteriostatic<br>(Azithromycin, Erythromycin)</td>
-                <td>Inhibits translocation &amp; peptide elongation</td>
-                <td>QTc Prolongation (Torsades risk), GI motility distress, CYP450 interactions</td>
+                <td>Azithromycin, Clarithromycin, Erythromycin, Roxithromycin, Fidaxomicin, Telithromycin</td>
+                <td>Inhibits translocation &amp; peptide chain elongation</td>
+                <td>QTc prolongation (Torsades), GI cramping, CYP450 drug interactions</td>
               </tr>
               <tr>
-                <td><strong>Lincosamides</strong></td>
+                <td><strong>Lincosamides</strong><br><em>(Bacteriostatic)</em></td>
                 <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">50S</span></td>
-                <td>Bacteriostatic<br>(Clindamycin)</td>
-                <td>Blocks peptide bond formation on 50S</td>
-                <td>Severe <em>C. difficile</em> colitis risk; Metallic taste, rash</td>
+                <td>Clindamycin, Lincomycin</td>
+                <td>Blocks peptide bond formation &amp; toxin synthesis</td>
+                <td>Severe <em>C. difficile</em> colitis, metallic taste, rash</td>
               </tr>
               <tr>
-                <td><strong>Oxazolidinones</strong></td>
+                <td><strong>Oxazolidinones</strong><br><em>(Bacteriostatic)</em></td>
                 <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">50S</span></td>
-                <td>Bacteriostatic<br>(Linezolid, Tedizolid)</td>
+                <td>Linezolid, Tedizolid, Contezolid</td>
                 <td>Prevents formation of 70S initiation complex</td>
-                <td>Bone marrow suppression (thrombocytopenia), Serotonin Syndrome with SSRIs/MAOIs</td>
+                <td>Thrombocytopenia, optic/peripheral neuropathy, Serotonin Syndrome with SSRIs</td>
               </tr>
               <tr>
-                <td><strong>Chloramphenicol</strong></td>
-                <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">50S</span></td>
-                <td>Bacteriostatic<br>(Chloramphenicol)</td>
-                <td>Peptidyl transferase blockade on 50S</td>
-                <td>Gray Baby Syndrome in neonates, fatal aplastic anemia</td>
+                <td><strong>Amphenicols &amp; Others</strong><br><em>(Reserve Agents)</em></td>
+                <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">50S / tRNA</span></td>
+                <td>Chloramphenicol, Thiamphenicol, Quinupristin/Dalfopristin, Lefamulin, Retapamulin, Mupirocin</td>
+                <td>Peptidyl transferase blockade (50S) or tRNA synthetase inhibition</td>
+                <td>Gray Baby Syndrome in neonates, fatal aplastic anemia (Chloramphenicol)</td>
               </tr>
             </tbody>
           </table>
@@ -1201,24 +1318,25 @@
         <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Visual hierarchy based on 30S vs. 50S bacterial ribosomal subunit binding.</p>
-        <div class="tree-container">
+        <p style="font-size: 0.88rem;">Complete hierarchy of 30S and 50S protein synthesis inhibitors.</p>
+        <div class="tree-list">
           <div class="tree-node">
             <div class="tree-title">🎯 1. 30S Ribosomal Subunit Inhibitors</div>
-            <div class="tree-sublist">
-              <span class="tree-tag">Aminoglycosides (Bactericidal): Gentamicin, Amikacin, Tobramycin</span>
-              <span class="tree-tag">Tetracyclines (Bacteriostatic): Doxycycline, Minocycline</span>
-              <span class="tree-tag">Glycylcyclines (Bacteriostatic): Tigecycline</span>
+            <div class="tree-tags">
+              <span class="tree-tag">Aminoglycosides: Gentamicin, Amikacin, Tobramycin, Streptomycin, Neomycin, Kanamycin, Plazomicin, Paromomycin</span>
+              <span class="tree-tag">Tetracyclines: Doxycycline, Minocycline, Tetracycline, Demeclocycline, Oxytetracycline, Omadacycline</span>
+              <span class="tree-tag">Glycylcyclines: Tigecycline, Eravacycline</span>
             </div>
           </div>
           <div class="tree-node">
-            <div class="tree-title">🎯 2. 50S Ribosomal Subunit Inhibitors</div>
-            <div class="tree-sublist">
-              <span class="tree-tag">Macrolides: Azithromycin, Clarithromycin, Erythromycin</span>
-              <span class="tree-tag">Lincosamides: Clindamycin</span>
-              <span class="tree-tag">Oxazolidinones: Linezolid, Tedizolid</span>
-              <span class="tree-tag">Amphenicols: Chloramphenicol</span>
+            <div class="tree-title">🎯 2. 50S Ribosomal Subunit &amp; tRNA Inhibitors</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Macrolides: Azithromycin, Clarithromycin, Erythromycin, Roxithromycin, Fidaxomicin, Telithromycin</span>
+              <span class="tree-tag">Lincosamides: Clindamycin, Lincomycin</span>
+              <span class="tree-tag">Oxazolidinones: Linezolid, Tedizolid, Contezolid</span>
+              <span class="tree-tag">Amphenicols: Chloramphenicol, Thiamphenicol</span>
               <span class="tree-tag">Streptogramins: Quinupristin / Dalfopristin</span>
+              <span class="tree-tag">Pleuromutilins &amp; tRNA Blockers: Lefamulin, Retapamulin, Mupirocin</span>
             </div>
           </div>
         </div>
@@ -1226,78 +1344,71 @@
     </div>
   </div>
 
-  <!-- ADDITIVE SEQUENTIAL CASCADE ANIMATION SCRIPT & MODAL TOGGLE -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    let activeStepCount = 0;
-    let isFlowRunning = true;
-    let flowInterval = null;
+    let currentStep = 0;
+    let isRunning = true;
+    let timer = null;
 
-    function runAdditiveChainAnimation() {
-      activeStepCount++;
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    }
 
-      // Reset sequence smoothly after Step 4
-      if (activeStepCount > 4) {
+    function advanceStep() {
+      currentStep++;
+
+      if (currentStep > 4) {
         for (let i = 1; i <= 4; i++) {
-          const step = document.getElementById('step' + i);
-          if (step) {
-            step.className = 'moa-step-card'; // Clear highlight
-          }
+          const card = document.getElementById('step' + i);
+          if (card) card.className = 'moa-step';
         }
-        activeStepCount = 1; // Restart from Step 1
+        currentStep = 1;
       }
 
-      // Additively light up the current step while keeping previous steps ON
-      const currentStepElement = document.getElementById('step' + activeStepCount);
-      if (currentStepElement) {
-        currentStepElement.classList.add('activated-step-' + activeStepCount);
+      const activeCard = document.getElementById('step' + currentStep);
+      if (activeCard) {
+        activeCard.classList.add('active-' + currentStep);
       }
     }
 
     function startAnimation() {
-      if (!flowInterval) {
-        runAdditiveChainAnimation();
-        flowInterval = setInterval(runAdditiveChainAnimation, 1500); // 1.5s step interval
+      if (!timer) {
+        advanceStep();
+        timer = setInterval(advanceStep, 1500);
       }
     }
 
     function toggleFlowAnimation() {
       const btn = document.getElementById('playPauseBtn');
-      if (isFlowRunning) {
-        clearInterval(flowInterval);
-        flowInterval = null;
-        isFlowRunning = false;
+      if (isRunning) {
+        clearInterval(timer);
+        timer = null;
+        isRunning = false;
         btn.innerText = 'Play';
       } else {
-        isFlowRunning = true;
+        isRunning = true;
         btn.innerText = 'Pause';
         startAnimation();
       }
     }
 
     function restartFlowAnimation() {
-      clearInterval(flowInterval);
-      flowInterval = null;
-      activeStepCount = 0;
+      clearInterval(timer);
+      timer = null;
+      currentStep = 0;
       for (let i = 1; i <= 4; i++) {
-        const step = document.getElementById('step' + i);
-        if (step) {
-          step.className = 'moa-step-card';
-        }
+        const card = document.getElementById('step' + i);
+        if (card) card.className = 'moa-step';
       }
-      isFlowRunning = true;
+      isRunning = true;
       document.getElementById('playPauseBtn').innerText = 'Pause';
       startAnimation();
     }
 
-    function toggleModal(modalId) {
-      const modal = document.getElementById(modalId);
-      modal.classList.toggle('active');
-    }
-
-    // Auto-start animation on load
-    window.addEventListener('DOMContentLoaded', () => {
-      startAnimation();
-    });
+    window.addEventListener('DOMContentLoaded', startAnimation);
   </script>
 </body>
 </html>
