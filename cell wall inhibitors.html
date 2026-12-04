@@ -2,27 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cell Wall Inhibitors — Ultimate Student Guide</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      --accent: #06b6d4;
-      --bg-gradient: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
       --text-dark: #0f172a;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.98);
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --mnemonics-bg: #eff6ff;
-      --mnemonics-border: #bfdbfe;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --mnemonic-bg: #eff6ff;
+      --mnemonic-border: #bfdbfe;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
+      --exam-red: #ef4444;
     }
 
     * {
@@ -33,29 +30,26 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
+      background: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
-      padding: 16px 8px 60px;
-      min-height: 100vh;
+      padding: 16px 10px 48px;
       overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
       max-width: 1050px;
       margin: 0 auto;
       background: var(--card-bg);
-      padding: 32px 20px;
+      padding: 32px 24px 24px;
       border-radius: 20px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 0.8s ease-out;
     }
 
-    /* Header Styling */
     header {
-      margin-bottom: 25px;
+      margin-bottom: 28px;
     }
 
     .header-top {
@@ -65,6 +59,18 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .header-actions {
@@ -82,9 +88,6 @@
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -94,140 +97,103 @@
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
     }
 
-    .badge-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 50px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    /* EXAM HIGH-YIELD BADGE */
-    .exam-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.25;
     }
 
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 30px;
     }
 
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1e293b;
-      margin: 36px 0 20px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
     h2::before {
       content: '';
-      display: inline-block;
       width: 5px;
-      height: 24px;
+      height: 22px;
       background: var(--primary);
       border-radius: 4px;
       flex-shrink: 0;
     }
 
-    h3 {
-      font-size: 1.2rem;
-      color: #1e293b;
-      margin: 22px 0 12px;
-    }
-
     h4 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #1e40af;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     p {
-      margin-bottom: 15px;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
 
-    /* Introduction Section & Flow Animation */
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* 3. Intro & Flow Animation Widget */
     .intro-box {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      margin-bottom: 30px;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
     }
 
-    /* MOA ANIMATED PATHWAY WIDGET */
-    .moa-animation-widget {
+    .moa-widget {
       background: #0f172a;
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin: 22px 0 10px;
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      color: #ffffff;
     }
 
-    .moa-widget-header {
+    .moa-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .moa-widget-title {
+    .moa-title {
       font-size: 0.85rem;
       font-weight: 800;
       color: #38bdf8;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
     }
 
     .moa-controls {
@@ -238,227 +204,234 @@
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      color: white;
-      padding: 6px 12px;
+      color: #ffffff;
+      padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      transition: background 0.2s ease;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    .moa-flow-track {
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .moa-track {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      position: relative;
     }
 
-    .moa-step-card {
+    .moa-step {
       background: rgba(255, 255, 255, 0.08);
       border: 2px dashed rgba(255, 255, 255, 0.25);
       border-radius: 12px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       text-align: center;
-      transition: all 0.5s ease;
+      transition: all 0.4s ease;
     }
 
-    .moa-step-card .step-icon {
-      font-size: 28px;
+    .moa-step .step-icon {
+      font-size: 26px;
       margin-bottom: 6px;
-      transition: transform 0.3s ease;
     }
 
-    .moa-step-card strong {
+    .moa-step strong {
       display: block;
       color: #cbd5e1;
       font-size: 0.92rem;
       margin-bottom: 4px;
-      transition: color 0.3s ease;
     }
 
-    .moa-step-card span {
+    .moa-step span {
+      display: block;
       font-size: 0.8rem;
       color: #94a3b8;
       line-height: 1.4;
-      display: block;
-      transition: color 0.3s ease;
     }
 
-    /* SMOOTH ADDITIVE SEQUENTIAL HIGHLIGHTS */
-    .moa-step-card.activated-step-1 {
-      background: rgba(37, 99, 235, 0.35);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-    }
-    .moa-step-card.activated-step-1 strong { color: #60a5fa; }
-    .moa-step-card.activated-step-1 span { color: #ffffff; }
+    .moa-step.active-1 { background: rgba(37, 99, 235, 0.35); border: 2px solid #38bdf8; }
+    .moa-step.active-1 strong { color: #60a5fa; }
+    .moa-step.active-1 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-2 {
-      background: rgba(245, 158, 11, 0.35);
-      border: 2px solid #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
-    }
-    .moa-step-card.activated-step-2 strong { color: #fde047; }
-    .moa-step-card.activated-step-2 span { color: #ffffff; }
+    .moa-step.active-2 { background: rgba(245, 158, 11, 0.35); border: 2px solid #fbbf24; }
+    .moa-step.active-2 strong { color: #fde047; }
+    .moa-step.active-2 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-3 {
-      background: rgba(6, 182, 212, 0.35);
-      border: 2px solid #22d3ee;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
-    }
-    .moa-step-card.activated-step-3 strong { color: #67e8f9; }
-    .moa-step-card.activated-step-3 span { color: #ffffff; }
+    .moa-step.active-3 { background: rgba(6, 182, 212, 0.35); border: 2px solid #22d3ee; }
+    .moa-step.active-3 strong { color: #67e8f9; }
+    .moa-step.active-3 span { color: #ffffff; }
 
-    .moa-step-card.activated-step-4 {
-      background: rgba(239, 68, 68, 0.35);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
-    }
-    .moa-step-card.activated-step-4 strong { color: #fca5a5; }
-    .moa-step-card.activated-step-4 span { color: #ffffff; }
+    .moa-step.active-4 { background: rgba(239, 68, 68, 0.35); border: 2px solid #f87171; }
+    .moa-step.active-4 strong { color: #fca5a5; }
+    .moa-step.active-4 span { color: #ffffff; }
 
-    /* Drug Card Framework */
-    .drug-class-card {
+    /* 4. Classification Cards */
+    .class-card {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
       border-radius: 16px;
       padding: 24px 20px;
-      margin-bottom: 30px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
-    .drug-class-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--primary-gradient);
-      border-radius: 16px 16px 0 0;
+    .class-tagline {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: -8px 0 16px;
     }
 
-    /* Sub-sections inside Cards */
-    .sub-block {
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
-      margin: 18px 0;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    /* ALIGNED USES & ADRs LIST LAYOUT */
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .drug-pill strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .drug-pill .drug-names {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 5. Two-Column Layout for Mnemonics & Alerts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
     .mnemonic-box {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px;
-      margin: 16px 0;
+      padding: 16px;
     }
 
-    .mnemonic-box h4 {
-      color: #1e40af;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .aligned-mnemonic-list {
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .aligned-item {
+    .mnemonic-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid #dbeafe;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #1e3a8a;
     }
 
-    .letter-badge {
+    .letter {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 26px;
-      height: 26px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* Warning / Contraindication Styling */
     .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 15px 0;
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .warning-box h4 {
       color: #9f1239;
     }
 
-    /* Grid for sub-drugs */
-    .subdrug-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .subdrug-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 12px 14px;
+    .nurse-box h4 {
+      color: #166534;
     }
 
-    .subdrug-item strong {
-      display: block;
-      color: #0f172a;
-      font-size: 0.9rem;
-    }
-
-    .subdrug-item span {
-      font-size: 0.82rem;
+    .clean-list {
+      padding-left: 18px;
       color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    /* MODAL POPUP STYLES */
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6. Modals, Summary Table & Tree */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(6px);
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 9999;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       padding: 12px;
     }
 
@@ -469,21 +442,14 @@
 
     .modal-card {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 16px;
       max-width: 950px;
       width: 100%;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      border: 1px solid #e2e8f0;
       overflow: hidden;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
@@ -496,41 +462,34 @@
     }
 
     .modal-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
     }
 
     .close-btn {
       background: rgba(255, 255, 255, 0.2);
       border: none;
-      color: white;
+      color: #ffffff;
       width: 32px;
       height: 32px;
       border-radius: 50%;
       font-size: 1.2rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
     }
 
     .close-btn:hover {
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .modal-body {
       padding: 20px;
       overflow-y: auto;
-      flex: 1;
     }
 
-    /* TABLE STYLING FOR MODAL */
-    .table-container {
+    .table-wrap {
       overflow-x: auto;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
-      margin-top: 10px;
     }
 
     .summary-table {
@@ -545,26 +504,23 @@
       background: #0f172a;
       color: #ffffff;
       padding: 12px 14px;
-      font-weight: 700;
       position: sticky;
       top: 0;
     }
 
     .summary-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border);
     }
 
     .summary-table tr:nth-child(even) {
       background: #f8fafc;
     }
 
-    /* TREE DIAGRAM STYLES */
-    .tree-container {
+    .tree-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding: 10px;
+      gap: 14px;
     }
 
     .tree-node {
@@ -577,11 +533,11 @@
     .tree-title {
       font-weight: 800;
       color: var(--primary-dark);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 8px;
     }
 
-    .tree-sublist {
+    .tree-tags {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -590,30 +546,30 @@
     .tree-tag {
       background: #dbeafe;
       color: #1e40af;
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--mnemonic-border);
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
     }
 
-    /* MOBILE SPECIFIC IMPROVEMENTS */
     @media (max-width: 640px) {
-      body { padding: 8px 4px 50px; }
-      .container { padding: 18px 12px; border-radius: 14px; }
-      h1 { font-size: 1.65rem; }
-      .subtitle { font-size: 0.9rem; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
-      .drug-class-card { padding: 16px 12px; }
-      .moa-flow-track { grid-template-columns: 1fr; }
-      .aligned-item { padding: 8px 10px; font-size: 0.88rem; }
-      .header-top { flex-direction: column; align-items: flex-start; }
-      .modal-card { max-height: 95vh; margin: 4px; }
+      .class-card { padding: 18px 14px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -622,375 +578,423 @@
   <div class="container">
     <header>
       <div class="header-top">
-        <div class="badge-container">
-          <span class="badge" style="background: #e2e8f0; color: #334155;">Master Study Guide</span>
-        </div>
+        <span class="badge">Master Study Guide</span>
         <div class="header-actions">
           <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
           <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
         </div>
       </div>
       <h1>Cell Wall Inhibitors &amp; Beta-Lactams</h1>
-      <p class="subtitle">An intuitive, high-yield nursing pharmacology masterclass: Introduction, Classifications, Mechanisms with Flow Animation, Mnemonics, and Clinical Points.</p>
+      <p class="subtitle">Simplified nursing pharmacology guide: drug classifications, mechanisms of action, memory mnemonics, and clinical safety alerts.</p>
     </header>
 
     <main>
 
-      <!-- ================= 1. GENERAL INTRODUCTION & MECHANISM ================= -->
+      <!-- ================= 1. INTRODUCTION & MECHANISM ================= -->
       <section class="intro-box">
         <h2>1. General Introduction &amp; Mechanism of Action</h2>
-        <p>Bacterial cells live under immense internal osmotic pressure. To prevent from bursting, they build a rigid structural shield called the <strong>peptidoglycan cell wall</strong>. Cell wall inhibitors target and disrupt this construction network. Because human host cells lack peptidoglycan walls entirely, these agents exhibit selective toxicity and are primarily <strong>bactericidal</strong> (killing active bacteria directly).</p>
+        <p>Bacteria live under high internal pressure and rely on a rigid <strong>peptidoglycan cell wall</strong> to keep from bursting. Cell wall inhibitors block the construction of this wall. Because human cells do not have peptidoglycan walls, these drugs selectively kill bacteria (<strong>bactericidal</strong>) with minimal harm to human tissue.</p>
 
-        <!-- CONTINUOUS ADDITIVE CHAIN ANIMATION -->
-        <div class="moa-animation-widget">
-          <div class="moa-widget-header">
-            <span class="moa-widget-title">⚡ Flow Animation: Mechanism of Action (Cell Wall Synthesis Inhibition)</span>
+        <div class="moa-widget">
+          <div class="moa-header">
+            <span class="moa-title">⚡ Step-by-Step Mechanism of Action</span>
             <div class="moa-controls">
               <button class="ctrl-btn" id="playPauseBtn" onclick="toggleFlowAnimation()">Pause</button>
               <button class="ctrl-btn" onclick="restartFlowAnimation()">↻ Replay</button>
             </div>
           </div>
 
-          <div id="moaTrack" class="moa-flow-track">
-            <div class="moa-step-card" id="step1">
+          <div class="moa-track">
+            <div class="moa-step" id="step1">
               <div class="step-icon">🧱</div>
-              <strong>Step 1: PBP Binding</strong>
-              <span>Antibiotics bind to Penicillin-Binding Proteins (PBPs) embedded in bacterial cell membranes.</span>
+              <strong>1. PBP Binding</strong>
+              <span>Drug binds to Penicillin-Binding Proteins (PBPs) on the bacterial membrane.</span>
             </div>
-            <div class="moa-step-card" id="step2">
+            <div class="moa-step" id="step2">
               <div class="step-icon">⛓️</div>
-              <strong>Step 2: Synthesis Block</strong>
-              <span>Cross-linking of peptidoglycan chains is halted, weakening the wall structure.</span>
+              <strong>2. Wall Weakening</strong>
+              <span>Peptidoglycan cross-linking stops, leaving the cell wall weak and incomplete.</span>
             </div>
-            <div class="moa-step-card" id="step3">
+            <div class="moa-step" id="step3">
               <div class="step-icon">💧</div>
-              <strong>Step 3: Osmotic Influx</strong>
-              <span>Water rushes unchecked into the bacterial cell due to extreme internal pressure gradients.</span>
+              <strong>3. Water Influx</strong>
+              <span>High internal osmotic pressure pulls water rapidly inside the bacterium.</span>
             </div>
-            <div class="moa-step-card" id="step4">
+            <div class="moa-step" id="step4">
               <div class="step-icon">💥</div>
-              <strong>Step 4: Cell Lysis</strong>
-              <span>The bacterial cell wall ruptures and the microbe undergoes osmotic lysis (Bactericidal action).</span>
+              <strong>4. Cell Lysis</strong>
+              <span>The weakened bacterial cell swells and bursts (bactericidal death).</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================= 2. PENICILLINS ================= -->
-      <section class="drug-class-card">
+      <section class="class-card">
         <h2>2. Penicillins ("The -cillins")</h2>
-        
-        <div class="sub-block">
+        <p class="class-tagline">Core Beta-Lactam antibiotics divided into 4 sub-classes by spectrum of activity.</p>
+
+        <div class="info-box">
           <h4>📂 Classification</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <strong>Natural Penicillins</strong>
-              <span>Penicillin G (IV/IM), Penicillin V (Oral). Active against Strep &amp; Treponema.</span>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>1. Natural Penicillins</strong>
+              <span class="drug-names">Penicillin G (IV/IM), Penicillin V (PO)</span>
+              <span>First-line for <em>Strep</em> throat and Syphilis (<em>Treponema</em>).</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Aminopenicillins</strong>
-              <span>Ampicillin, Amoxicillin. Broader coverage including E. coli &amp; H. pylori.</span>
+            <div class="drug-pill">
+              <strong>2. Aminopenicillins</strong>
+              <span class="drug-names">Amoxicillin, Ampicillin</span>
+              <span>Broader coverage including <em>E. coli</em>, <em>H. pylori</em>, and ear/sinus infections.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Antistaphylococcal</strong>
-              <span>Nafcillin, Oxacillin, Dicloxacillin. Resists penicillinase from MSSA.</span>
+            <div class="drug-pill">
+              <strong>3. Antistaphylococcal</strong>
+              <span class="drug-names">Nafcillin, Oxacillin, Dicloxacillin</span>
+              <span>Resists penicillinase enzyme; treats MSSA skin infections.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Antipseudomonal</strong>
-              <span>Piperacillin (+ Tazobactam = Zosyn). Heavy-hitter for hospital-acquired infections.</span>
+            <div class="drug-pill">
+              <strong>4. Antipseudomonal</strong>
+              <span class="drug-names">Piperacillin (+ Tazobactam = Zosyn)</span>
+              <span>Broad hospital coverage including <em>Pseudomonas</em>.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Penicillins bind to bacterial PBPs, inhibiting transpeptidase enzymes that cross-link peptidoglycan units. They activate autolytic enzymes in the bacterial wall, resulting in cell lysis.</p>
+          <p style="margin-bottom: 0;">Binds to bacterial PBPs to block transpeptidase cross-linking of peptidoglycan and activates autolytic enzymes, causing cell wall breakdown and lysis.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "N.A.P.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ecrotizing infections / strep throat</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>nthrax prophylaxis</span></div>
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>neumonia &amp; meningitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>yphilis gold standard treatment (Penicillin G) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "N.A.P.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ecrotizing infections &amp; Strep throat</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>nthrax prophylaxis</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>neumonia &amp; meningitis</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>yphilis gold standard (Penicillin G) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "P.E.N.I.C.I.L.L.I.N."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>ain at injection site</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>lectrolyte overload (Na+/K+)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea &amp; vomiting</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>nterstitial nephritis</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>. diff colitis</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>mmediate anaphylaxis <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>eukopenia</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>iver enzyme elevation</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>tching / skin rash</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>eurotoxicity (seizures at high IV doses)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "P.E.N.I.C.I.L.L.I.N."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>ain at injection site</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>lectrolyte imbalance (Na+/K+ load)</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ausea &amp; vomiting</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>nterstitial nephritis</span></div>
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>. diff colitis</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>mmunologic hypersensitivity (Anaphylaxis) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>eukopenia</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>iver enzyme elevation</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>tching / Rash</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>eurological toxicity (seizures with massive IV doses)</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">History of severe immediate hypersensitivity (anaphylaxis) to any beta-lactam. Reduce dose in severe renal impairment.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Absolute contraindication in patients with a history of severe immediate hypersensitivity (anaphylaxis) to any beta-lactam. Use cautiously with renal impairment.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Always verify allergy histories prior to administering the first dose.<br>&bull; Observe IV patients for at least 30 minutes following administration for signs of acute allergic bronchospasm or hives.<br>&bull; Shake oral suspensions well before measuring doses.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Verify drug allergies before giving the first dose.</li>
+              <li>Observe IV patients for 30 minutes for hives or bronchospasm.</li>
+              <li>Shake oral suspensions well before measuring.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 3. CEPHALOSPORINS ================= -->
-      <section class="drug-class-card">
-        <h2>3. Cephalosporins (The "Cef-" / "Ceph-" Family)</h2>
+      <section class="class-card">
+        <h2>3. Cephalosporins ("Cef-" / "Ceph-")</h2>
+        <p class="class-tagline">Organized into 5 generations: Gram-negative coverage increases as generations go up.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification (Generations)</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
+        <div class="info-box">
+          <h4>📂 Classification by Generation</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
               <strong>1st Generation</strong>
-              <span>Cefazolin, Cephalexin. Excellent for skin/soft tissue (Staph/Strep).</span>
+              <span class="drug-names">Cefazolin, Cephalexin</span>
+              <span>Best for Gram-positive skin/soft tissue infections &amp; surgical prophylaxis.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>2nd Generation</strong>
-              <span>Cefuroxime, Cefaclor. Enhanced gram-negative rods and respiratory coverage.</span>
+              <span class="drug-names">Cefuroxime, Cefaclor</span>
+              <span>Added Gram-negative &amp; respiratory tract coverage.</span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>3rd Generation</strong>
-              <span>Ceftriaxone, Ceftazidime. Crosses Blood-Brain Barrier; top choice for meningitis. <span class="exam-badge">IMP FOR EXAM</span></span>
+              <span class="drug-names">Ceftriaxone, Ceftazidime</span>
+              <span>Crosses Blood-Brain Barrier; top choice for meningitis. <span class="exam-badge">IMP FOR EXAM</span></span>
             </div>
-            <div class="subdrug-item">
+            <div class="drug-pill">
               <strong>4th &amp; 5th Generation</strong>
-              <span>Cefepime (4th, covers Pseudomonas), Ceftaroline (5th, covers MRSA).</span>
+              <span class="drug-names">Cefepime (4th), Ceftaroline (5th)</span>
+              <span>Cefepime covers <em>Pseudomonas</em>; Ceftaroline covers MRSA.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Similar to penicillins, cephalosporins bind to specific PBPs, inhibiting bacterial cell wall peptidoglycan synthesis and triggering cell lysis.</p>
+          <p style="margin-bottom: 0;">Binds to PBPs, halting bacterial peptidoglycan cross-linking and triggering osmotic cell lysis (more resistant to beta-lactamases than penicillins).</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "C.E.F.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>ommunity-acquired pneumonia</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>ndocarditis surgical prophylaxis</span></div>
-            <div class="aligned-item"><span class="letter-badge">F</span><span><strong>F</strong>ebrile neutropenia coverage (Cefepime)</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>urgical site infection prevention</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "C.E.F.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ommunity-acquired pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ndocarditis &amp; surgical prophylaxis</span></div>
+              <div class="mnemonic-row"><span class="letter">F</span><span><strong>F</strong>ebrile neutropenia (Cefepime)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>kin infections &amp; meningitis (3rd Gen)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "B.L.E.E.D."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">B</span><span><strong>B</strong>leeding risk (hypoprothrombinemia)</span></div>
+              <div class="mnemonic-row"><span class="letter">L</span><span><strong>L</strong>iver enzyme spikes</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>lectrolyte shifts</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>nterocolitis (<em>C. diff</em> overgrowth)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>isulfiram-like alcohol reaction (Cefotetan) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "B.L.E.E.D."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">B</span><span><strong>B</strong>leeding risks (hypoprothrombinemia with specific agents)</span></div>
-            <div class="aligned-item"><span class="letter-badge">L</span><span><strong>L</strong>iver enzyme spikes</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>lectrolyte shifts</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>nterocolitis (C. diff overgrowth)</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>isulfiram-like reaction (severe alcohol intolerance with cefotetan) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Use caution in penicillin allergy (5–10% cross-reactivity). Strictly avoid alcohol with cefotetan or cefoperazone.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Use with caution in penicillin-allergic patients (approx. 5-10% cross-reactivity rate). Avoid alcohol entirely when taking cefotetan or cefoperazone.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Ceftriaxone is excreted primarily via the biliary system, meaning no dosage adjustment is required in renal failure.<br>&bull; Monitor PT/INR in malnourished patients on prolonged therapy due to vitamin K depletion risks.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Ceftriaxone is excreted via bile—no dose adjustment needed in renal failure.</li>
+              <li>Monitor PT/INR in malnourished patients on prolonged therapy (Vitamin K depletion).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 4. CARBAPENEMS & MONOBACTAMS ================= -->
-      <section class="drug-class-card">
+      <section class="class-card">
         <h2>4. Carbapenems &amp; Monobactams</h2>
+        <p class="class-tagline">Specialized hospital beta-lactams: ultra-broad reserve agents vs. penicillin-safe Gram-negative therapy.</p>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>📂 Classification</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <strong>Carbapenems</strong>
-              <span>Meropenem, Imipenem/Cilastatin, Ertapenem. Ultra-broad spectrum hospital agents.</span>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>1. Carbapenems</strong>
+              <span class="drug-names">Meropenem, Imipenem/Cilastatin, Ertapenem</span>
+              <span>Ultra-broad-spectrum agents reserved for severe, multi-drug-resistant infections.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Monobactams</strong>
-              <span>Aztreonam. Narrow ring structure targeting aerobic gram-negative rods exclusively.</span>
+            <div class="drug-pill">
+              <strong>2. Monobactams</strong>
+              <span class="drug-names">Aztreonam</span>
+              <span>Narrow-spectrum single-ring beta-lactam targeting aerobic Gram-negative rods only.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>Carbapenems are extremely resistant to most beta-lactamases and bind tightly to PBPs for broad cell wall destruction. Aztreonam binds exclusively to PBP-3 of aerobic gram-negative bacilli.</p>
+          <p style="margin-bottom: 0;">Carbapenems resist almost all beta-lactamases and bind multiple PBPs for broad cell wall destruction. Aztreonam binds selectively to PBP-3 of aerobic Gram-negative bacteria.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "S.E.V.E.R.E."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>epsis of unknown origin</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>nterobacteriaceae drug-resistant strains</span></div>
-            <div class="aligned-item"><span class="letter-badge">V</span><span><strong>V</strong>entilator-associated pneumonia</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>rtapenem for intra-abdominal infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>esistant nosocomial outbreaks</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>xtreme mixed infections</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "S.E.V.E.R.E."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>epsis of unknown origin</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>SBL-producing resistant bacteria</span></div>
+              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>entilator-associated pneumonia</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>rtapenem for intra-abdominal infections</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>esistant hospital outbreaks</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>xtreme mixed polymicrobial infections</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "S.N.A.P."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>eizures (Imipenem in renal impairment) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ausea &amp; vomiting</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>llergic cross-reaction (virtually none with Aztreonam)</span></div>
+              <div class="mnemonic-row"><span class="letter">P</span><span><strong>P</strong>ain / phlebitis at IV infusion site</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "S.N.A.P."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>eizures (Imipenem lowers seizure threshold in renal impairment!) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ausea and vomiting</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>llergic cross-sensitivity (extremely rare with Aztreonam)</span></div>
-            <div class="aligned-item"><span class="letter-badge">P</span><span><strong>P</strong>ain / phlebitis at the IV infusion site</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Avoid Imipenem in patients with CNS or seizure disorders. Do not mix Ertapenem in dextrose solutions.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Imipenem is contraindicated or requires extreme caution in patients with history of CNS disorders or seizure disorders. Ertapenem must not be mixed in dextrose solutions.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; <strong>The Aztreonam Lifesaver:</strong> Aztreonam does not cross-react with penicillin antibodies, making it completely safe to administer to patients with severe penicillin/cephalosporin anaphylaxis history! <span class="exam-badge">IMP FOR EXAM</span><br>&bull; Monitor neurological status for mental status changes or twitching.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li><strong>Aztreonam Lifesaver:</strong> Safe in patients with severe penicillin or cephalosporin anaphylaxis! <span class="exam-badge">IMP FOR EXAM</span></li>
+              <li>Monitor neurological status for confusion, muscle twitching, or seizures.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 5. BETA-LACTAMASE INHIBITORS ================= -->
-      <section class="drug-class-card">
+      <section class="class-card">
         <h2>5. Beta-Lactamase Inhibitors &amp; Combinations</h2>
+        <p class="class-tagline">"Bodyguard" molecules paired with penicillins to block bacterial enzyme destruction.</p>
 
-        <div class="sub-block">
-          <h4>📂 Classification &amp; Key Examples</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <strong>Clavulanic Acid</strong>
-              <span>Combined with Amoxicillin (Augmentin - Oral).</span>
+        <div class="info-box">
+          <h4>📂 Classification &amp; Key Pairings</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>1. Clavulanic Acid</strong>
+              <span class="drug-names">+ Amoxicillin = Augmentin (Oral)</span>
+              <span>Used for sinusitis, otitis media, and animal bite wounds.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Sulbactam</strong>
-              <span>Combined with Ampicillin (Unasyn - IV/IM).</span>
+            <div class="drug-pill">
+              <strong>2. Sulbactam</strong>
+              <span class="drug-names">+ Ampicillin = Unasyn (IV/IM)</span>
+              <span>Used for skin, soft tissue, and intra-abdominal infections.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Tazobactam</strong>
-              <span>Combined with Piperacillin (Zosyn - IV).</span>
+            <div class="drug-pill">
+              <strong>3. Tazobactam</strong>
+              <span class="drug-names">+ Piperacillin = Zosyn (IV)</span>
+              <span>Heavy-duty hospital regimen for sepsis and <em>Pseudomonas</em>.</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p>These compounds possess a beta-lactam ring structure but minimal intrinsic antibacterial activity. Instead, they act as <strong>suicide inhibitors</strong>, binding irreversibly to bacterial beta-lactamase enzymes to protect the accompanying antibiotic from destruction.</p>
+          <p style="margin-bottom: 0;">These drugs have minimal solo antibacterial activity. Instead, they act as <strong>suicide inhibitors</strong> that irreversibly bind bacterial beta-lactamase enzymes, protecting the partner penicillin from breakdown.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "C.A.S.T."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>lavulanate + Amoxicillin (Augmentin for sinus &amp; ear infections)</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>mpicillin + Sulbactam (Unasyn for skin &amp; soft tissues)</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>ulbactam/Piperacillin-Tazobactam (Zosyn for pseudomonal sepsis)</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>argeting resistant beta-lactamase producers</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "C.A.S.T."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>lavulanate + Amoxicillin (Augmentin)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>mpicillin + Sulbactam (Unasyn)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ulbactam / Piperacillin-Tazobactam (Zosyn)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>argeting beta-lactamase-producing bacteria</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "G.I. &amp; R.A.S.H."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">G</span><span><strong>G</strong>astrointestinal distress / diarrhea</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>ncreased liver function tests</span></div>
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ash</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>llergic reactions</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>uperinfections (<em>C. diff</em> / <em>Candida</em>)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>eadache</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "G.I. &amp; R.A.S.H."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">G</span><span><strong>G</strong>astrointestinal distress / Diarrhea</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>ncreased liver function tests</span></div>
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ash</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>llergic reactions</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>uperinfections (C. diff/candida)</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>eadache</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">History of cholestatic jaundice or liver dysfunction linked to Augmentin, or known penicillin allergy.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>History of cholestatic jaundice or hepatic dysfunction associated with previous augmentin use. Penicillin-class allergy applies.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; Augmentin suspension should be kept refrigerated and discarded after 10 days.<br>&bull; Administer oral formulations with food to minimize gastrointestinal upset.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li>Keep Augmentin suspension refrigerated and discard after 10 days.</li>
+              <li>Give oral doses with food to minimize stomach upset and diarrhea.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ================= 6. GLYCOPEPTIDES & LIPOPEPTIDES ================= -->
-      <section class="drug-class-card">
-        <h2>6. Glycopeptides &amp; Lipopeptides (Vancomycin, Daptomycin)</h2>
+      <section class="class-card">
+        <h2>6. Glycopeptides &amp; Lipopeptides</h2>
+        <p class="class-tagline">Non-beta-lactam heavy hitters reserved for resistant Gram-positive infections like MRSA.</p>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>📂 Classification</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <strong>Glycopeptides</strong>
-              <span>Vancomycin (IV/Oral), Teicoplanin. Binds D-alanyl-D-alanine directly.</span>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <strong>1. Glycopeptides</strong>
+              <span class="drug-names">Vancomycin (IV / Oral), Teicoplanin</span>
+              <span>IV treats MRSA; Oral stays in the gut to treat <em>C. diff</em> colitis.</span>
             </div>
-            <div class="subdrug-item">
-              <strong>Lipopeptides</strong>
-              <span>Daptomycin (IV). Inserts into bacterial cell membrane, causing rapid ion leakage.</span>
+            <div class="drug-pill">
+              <strong>2. Lipopeptides</strong>
+              <span class="drug-names">Daptomycin (IV)</span>
+              <span>Treats MRSA bacteremia and skin infections (inactivated by lung surfactant).</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-block">
+        <div class="info-box">
           <h4>⚙️ Mechanism of Action</h4>
-          <p><strong>Vancomycin</strong> binds directly to D-alanyl-D-alanine amino acid building blocks, sterically blocking peptidoglycan elongation independently of PBPs. <strong>Daptomycin</strong> inserts a lipophilic tail into the cell membrane, causing rapid potassium efflux and cell depolarization.</p>
+          <p style="margin-bottom: 0;"><strong>Vancomycin</strong> binds directly to D-alanyl-D-alanine building blocks to stop peptidoglycan elongation without using PBPs. <strong>Daptomycin</strong> inserts into the bacterial cell membrane, causing rapid potassium loss and depolarization.</p>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Uses with Mnemonic: "V.A.N.C.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">V</span><span><strong>V</strong>ancomycin IV for MRSA <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>ntibiotic-associated C. diff colitis (Oral Vancomycin only!) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>osocomial resistant staph infections</span></div>
-            <div class="aligned-item"><span class="letter-badge">C</span><span><strong>C</strong>ardiac endocarditis in penicillin-allergic patients</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>kin and soft tissue infections (Daptomycin)</span></div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Uses Mnemonic: "V.A.N.C.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">V</span><span><strong>V</strong>ancomycin IV for MRSA <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>ntibiotic-associated <em>C. diff</em> (Oral only) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>osocomial resistant <em>Staph</em> infections</span></div>
+              <div class="mnemonic-row"><span class="letter">C</span><span><strong>C</strong>ardiac endocarditis in penicillin allergy</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>kin &amp; soft tissue infections (Daptomycin)</span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Adverse Effects: "R.E.D. M.A.N."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>ed Man Syndrome (fast IV infusion flush) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ar toxicity / ototoxicity (high troughs)</span></div>
+              <div class="mnemonic-row"><span class="letter">D</span><span><strong>D</strong>amage to kidneys / nephrotoxicity <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>uscle pain / myopathy (Daptomycin)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>naphylactoid infusion reactions</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>o IM injection permitted (causes tissue necrosis)</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Adverse Effects with Mnemonic: "R.E.D. M.A.N."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>ed Man Syndrome (histamine flush from rapid IV vancomycin infusion!) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>ar toxicity / Ototoxicity (with high troughs)</span></div>
-            <div class="aligned-item"><span class="letter-badge">D</span><span><strong>D</strong>amage to kidneys / Nephrotoxicity <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>uscle pain / myopathy (with Daptomycin)</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>naphylactoid reactions</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>o IM administration permitted for vancomycin</span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications</h4>
+            <p style="margin-bottom: 0;">Never give Vancomycin via IV push. Avoid combining Daptomycin with statins due to increased muscle toxicity (myopathy) risk.</p>
           </div>
-        </div>
 
-        <div class="warning-box">
-          <h4>🚫 Contraindications</h4>
-          <p>Never administer Vancomycin as an IV push injection. Avoid co-administering Daptomycin with HMG-CoA reductase inhibitors (statins) due to compounded myopathy risks.</p>
-        </div>
-
-        <div class="sub-block">
-          <h4>⭐ Important Points for Nurses</h4>
-          <p>&bull; <strong>Therapeutic Drug Monitoring (TDM):</strong> Draw serum trough levels immediately before the 4th dose to ensure therapeutic range and prevent nephrotoxicity.<br>&bull; If Red Man Syndrome occurs (flushing/hypotension), immediately pause the infusion, administer diphenhydramine, and restart at a slower rate.</p>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points</h4>
+            <ul class="clean-list">
+              <li><strong>Drug Monitoring:</strong> Draw Vancomycin serum trough right before the 4th dose.</li>
+              <li><strong>Red Man Syndrome:</strong> Stop infusion, give diphenhydramine, and restart slowly over 60–90 min.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; Cell Wall Inhibitors Study Guide</small>
+    </footer>
   </div>
 
   <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
@@ -1001,88 +1005,88 @@
         <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">High-yield table matching all categories, drugs, MOAs, primary clinical uses, and key nursing ADR alerts.</p>
-        <div class="table-container">
+        <p style="font-size: 0.88rem;">Quick comparison of all classes, representative drugs, mechanisms, primary uses, and key nursing alerts.</p>
+        <div class="table-wrap">
           <table class="summary-table">
             <thead>
               <tr>
                 <th>Drug Class</th>
-                <th>Representative Drugs</th>
+                <th>Key Drugs</th>
                 <th>Mechanism of Action</th>
-                <th>Primary Clinical Uses</th>
-                <th>Key ADRs / Nursing Alerts</th>
+                <th>Primary Uses</th>
+                <th>Key ADRs / Alerts</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Natural Penicillins</strong></td>
                 <td>Penicillin G, Penicillin V</td>
-                <td>Binds PBPs; blocks peptidoglycan cross-linking</td>
+                <td>Binds PBPs; stops peptidoglycan cross-linking</td>
                 <td>Syphilis, Strep throat, Anthrax</td>
-                <td>Anaphylaxis hypersensitivity, IV site pain</td>
+                <td>Anaphylaxis, IV site pain</td>
               </tr>
               <tr>
                 <td><strong>Aminopenicillins</strong></td>
                 <td>Amoxicillin, Ampicillin</td>
-                <td>Enhanced entry through Gram-neg porins</td>
-                <td>Otitis media, UTIs, H. pylori</td>
-                <td>Rash, diarrhea, C. diff colitis</td>
+                <td>Enters Gram-negative porins to block PBPs</td>
+                <td>Otitis media, UTIs, <em>H. pylori</em></td>
+                <td>Rash, diarrhea, <em>C. diff</em> colitis</td>
               </tr>
               <tr>
                 <td><strong>Antistaphylococcal</strong></td>
                 <td>Nafcillin, Oxacillin, Dicloxacillin</td>
                 <td>Resists Staph beta-lactamase enzymes</td>
-                <td>MSSA staph skin &amp; soft tissue infections</td>
+                <td>MSSA skin &amp; soft tissue infections</td>
                 <td>Interstitial nephritis, phlebitis</td>
               </tr>
               <tr>
                 <td><strong>Antipseudomonal</strong></td>
                 <td>Piperacillin (+ Tazobactam)</td>
-                <td>Extensive Gram-neg &amp; Pseudomonas coverage</td>
+                <td>Broad Gram-negative &amp; <em>Pseudomonas</em> blockade</td>
                 <td>Severe hospital sepsis, pneumonia</td>
-                <td>Bone marrow toxicity, electrolyte shift</td>
+                <td>Leukopenia, electrolyte shifts</td>
               </tr>
               <tr>
                 <td><strong>1st Gen Cephalosporins</strong></td>
                 <td>Cefazolin, Cephalexin</td>
-                <td>Binds PBPs; halts Gram-pos wall growth</td>
-                <td>Surgical prophylaxis, skin abscesses</td>
-                <td>GI upset, cross-allergy with Penicillin</td>
+                <td>Binds PBPs; halts Gram-positive wall synthesis</td>
+                <td>Surgical prophylaxis, skin infections</td>
+                <td>GI upset, penicillin cross-allergy</td>
               </tr>
               <tr>
                 <td><strong>3rd Gen Cephalosporins</strong></td>
                 <td>Ceftriaxone, Ceftazidime</td>
-                <td>Crosses blood-brain barrier to stop PBPs</td>
+                <td>Crosses Blood-Brain Barrier to inhibit PBPs</td>
                 <td>Meningitis, Gonorrhea, Lyme disease</td>
-                <td>Biliary sludging (Ceftriaxone), C. diff</td>
+                <td>Biliary sludging (Ceftriaxone), <em>C. diff</em></td>
               </tr>
               <tr>
                 <td><strong>Carbapenems</strong></td>
                 <td>Meropenem, Imipenem</td>
                 <td>Ultra-broad PBP blockade; resists beta-lactamase</td>
-                <td>Severe multi-drug resistant nosocomial infections</td>
-                <td>Seizures (Imipenem in renal failure!)</td>
+                <td>Multi-drug-resistant hospital infections</td>
+                <td>Seizures (Imipenem in renal failure)</td>
               </tr>
               <tr>
                 <td><strong>Monobactams</strong></td>
                 <td>Aztreonam</td>
                 <td>Binds PBP-3 of aerobic Gram-negative rods</td>
-                <td>Gram-neg infections in penicillin-allergic patients</td>
-                <td>Phlebitis; NO cross-reactivity with Penicillins!</td>
+                <td>Gram-negative infections in penicillin allergy</td>
+                <td>Phlebitis; NO penicillin cross-allergy</td>
               </tr>
               <tr>
                 <td><strong>Beta-Lactamase Inhibitors</strong></td>
                 <td>Clavulanic acid, Tazobactam</td>
                 <td>Suicide inhibitor of beta-lactamase enzymes</td>
-                <td>Combined with penicillins to restore activity</td>
-                <td>Increased incidence of diarrhea / GI upset</td>
+                <td>Paired with penicillins to restore activity</td>
+                <td>Diarrhea, GI upset</td>
               </tr>
               <tr>
                 <td><strong>Glycopeptides</strong></td>
                 <td>Vancomycin</td>
-                <td>Binds D-Ala-D-Ala to block wall synthesis</td>
-                <td>IV for MRSA; Oral for C. diff colitis</td>
-                <td>Red Man Syndrome (infuse slowly!), Nephrotoxicity</td>
+                <td>Binds D-Ala-D-Ala to block wall elongation</td>
+                <td>IV for MRSA; Oral for <em>C. diff</em> colitis</td>
+                <td>Red Man Syndrome, Nephrotoxicity</td>
               </tr>
             </tbody>
           </table>
@@ -1099,20 +1103,20 @@
         <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Visual hierarchy breakdown of all cell wall targeting antibiotic classes.</p>
-        <div class="tree-container">
+        <p style="font-size: 0.88rem;">Visual overview of all 5 major cell wall inhibitor groups.</p>
+        <div class="tree-list">
           <div class="tree-node">
             <div class="tree-title">💊 1. Penicillins (Beta-Lactam Ring)</div>
-            <div class="tree-sublist">
-              <span class="tree-tag">Natural: Penicillin G/V</span>
+            <div class="tree-tags">
+              <span class="tree-tag">Natural: Penicillin G / V</span>
               <span class="tree-tag">Amino: Amoxicillin, Ampicillin</span>
               <span class="tree-tag">Antistaph: Nafcillin, Oxacillin</span>
               <span class="tree-tag">Antipseudomonal: Piperacillin</span>
             </div>
           </div>
           <div class="tree-node">
-            <div class="tree-title">🧬 2. Cephalosporins (1st - 5th Generation)</div>
-            <div class="tree-sublist">
+            <div class="tree-title">🧬 2. Cephalosporins (1st – 5th Generation)</div>
+            <div class="tree-tags">
               <span class="tree-tag">1st Gen: Cefazolin, Cephalexin</span>
               <span class="tree-tag">2nd Gen: Cefuroxime, Cefaclor</span>
               <span class="tree-tag">3rd Gen: Ceftriaxone, Ceftazidime</span>
@@ -1121,22 +1125,22 @@
           </div>
           <div class="tree-node">
             <div class="tree-title">🛡️ 3. Carbapenems &amp; Monobactams</div>
-            <div class="tree-sublist">
+            <div class="tree-tags">
               <span class="tree-tag">Carbapenems: Meropenem, Imipenem, Ertapenem</span>
               <span class="tree-tag">Monobactam: Aztreonam</span>
             </div>
           </div>
           <div class="tree-node">
             <div class="tree-title">💉 4. Beta-Lactamase Inhibitors</div>
-            <div class="tree-sublist">
+            <div class="tree-tags">
               <span class="tree-tag">Augmentin (Amoxicillin + Clavulanate)</span>
               <span class="tree-tag">Unasyn (Ampicillin + Sulbactam)</span>
               <span class="tree-tag">Zosyn (Piperacillin + Tazobactam)</span>
             </div>
           </div>
           <div class="tree-node">
-            <div class="tree-title">🧱 5. Non-Beta-Lactam Glycopeptides</div>
-            <div class="tree-sublist">
+            <div class="tree-title">🧱 5. Glycopeptides &amp; Lipopeptides</div>
+            <div class="tree-tags">
               <span class="tree-tag">Glycopeptide: Vancomycin (IV &amp; Oral)</span>
               <span class="tree-tag">Lipopeptide: Daptomycin</span>
             </div>
@@ -1146,78 +1150,71 @@
     </div>
   </div>
 
-  <!-- ADDITIVE SEQUENTIAL CASCADE ANIMATION SCRIPT -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    let activeStepCount = 0;
-    let isFlowRunning = true;
-    let flowInterval = null;
+    let currentStep = 0;
+    let isRunning = true;
+    let timer = null;
 
     function toggleModal(modalId) {
       const modal = document.getElementById(modalId);
-      modal.classList.toggle('active');
+      if (modal) {
+        modal.classList.toggle('active');
+      }
     }
 
-    function runAdditiveChainAnimation() {
-      activeStepCount++;
+    function advanceStep() {
+      currentStep++;
 
-      // If we exceeded step 4, reset the sequence smoothly
-      if (activeStepCount > 4) {
+      if (currentStep > 4) {
         for (let i = 1; i <= 4; i++) {
-          const step = document.getElementById('step' + i);
-          if (step) {
-            step.className = 'moa-step-card'; // Clear highlight
-          }
+          const card = document.getElementById('step' + i);
+          if (card) card.className = 'moa-step';
         }
-        activeStepCount = 1; // Start chain over from Step 1
+        currentStep = 1;
       }
 
-      // Additively light up the current step while keeping previous steps ON
-      const currentStepElement = document.getElementById('step' + activeStepCount);
-      if (currentStepElement) {
-        currentStepElement.classList.add('activated-step-' + activeStepCount);
+      const activeCard = document.getElementById('step' + currentStep);
+      if (activeCard) {
+        activeCard.classList.add('active-' + currentStep);
       }
     }
 
     function startAnimation() {
-      if (!flowInterval) {
-        runAdditiveChainAnimation();
-        flowInterval = setInterval(runAdditiveChainAnimation, 1500); // 1.5 seconds step-by-step
+      if (!timer) {
+        advanceStep();
+        timer = setInterval(advanceStep, 1500);
       }
     }
 
     function toggleFlowAnimation() {
       const btn = document.getElementById('playPauseBtn');
-      if (isFlowRunning) {
-        clearInterval(flowInterval);
-        flowInterval = null;
-        isFlowRunning = false;
+      if (isRunning) {
+        clearInterval(timer);
+        timer = null;
+        isRunning = false;
         btn.innerText = 'Play';
       } else {
-        isFlowRunning = true;
+        isRunning = true;
         btn.innerText = 'Pause';
         startAnimation();
       }
     }
 
     function restartFlowAnimation() {
-      clearInterval(flowInterval);
-      flowInterval = null;
-      activeStepCount = 0;
+      clearInterval(timer);
+      timer = null;
+      currentStep = 0;
       for (let i = 1; i <= 4; i++) {
-        const step = document.getElementById('step' + i);
-        if (step) {
-          step.className = 'moa-step-card';
-        }
+        const card = document.getElementById('step' + i);
+        if (card) card.className = 'moa-step';
       }
-      isFlowRunning = true;
+      isRunning = true;
       document.getElementById('playPauseBtn').innerText = 'Pause';
       startAnimation();
     }
 
-    // Auto-start animation on load
-    window.addEventListener('DOMContentLoaded', () => {
-      startAnimation();
-    });
+    window.addEventListener('DOMContentLoaded', startAnimation);
   </script>
 </body>
 </html>
