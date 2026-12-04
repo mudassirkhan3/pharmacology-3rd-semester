@@ -48,7 +48,7 @@
       margin: 0 auto;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
-      padding: 32px 20px;
+      padding: 32px 20px 24px;
       border-radius: var(--radius);
       border: 1px solid rgba(255, 255, 255, 0.8);
       box-shadow: var(--shadow-glow);
@@ -203,6 +203,29 @@
       font-size: 0.96rem;
     }
 
+    /* Cycle Diagram Card */
+    .diagram-figure {
+      background: #f0fdf4;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 15px 0 28px;
+      text-align: center;
+    }
+
+    .diagram-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .diagram-caption {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
     /* Section & Grid Styling */
     .drug-class-card {
       background: #ffffff;
@@ -281,6 +304,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .moa-concept-summary {
@@ -478,6 +502,8 @@
     .modal-header h3 {
       font-size: 1.15rem;
       font-weight: 800;
+      color: #ffffff;
+      margin: 0;
     }
 
     .close-btn {
@@ -577,6 +603,20 @@
       font-weight: 700;
     }
 
+    /* FOOTER STYLING */
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #a7f3d0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .site-footer strong {
+      color: var(--primary-dark);
+    }
+
     /* MOBILE SPECIFIC IMPROVEMENTS */
     @media (max-width: 640px) {
       body { padding: 8px 4px 50px; }
@@ -614,9 +654,45 @@
 
   <main>
     <!-- Reference Life Cycle Diagram -->
-    <p style="text-align: center; margin: 15px 0;">
-      <Image src="image_agent_tag_8471190472605891334" alt="Diagram detailing the life cycle of Plasmodium parasite inside mosquito and human host" caption="Plasmodium Parasite Life Cycle &amp; Antimalarial Targets" />
-    </p>
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 820 175" width="780" height="166" role="img" aria-label="Diagram detailing the life cycle of Plasmodium parasite inside mosquito and human host">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+          </marker>
+        </defs>
+        <rect x="10" y="25" width="175" height="115" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <text x="97" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">1. Mosquito Bite</text>
+        <text x="97" y="77" text-anchor="middle" font-size="11" fill="#475569">Anopheles injects</text>
+        <text x="97" y="94" text-anchor="middle" font-size="11" fill="#475569">sporozoites into blood</text>
+        <text x="97" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Prophylaxis Target</text>
+
+        <line x1="188" y1="82" x2="215" y2="82" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)" />
+
+        <rect x="220" y="25" width="180" height="115" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <text x="310" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">2. Liver Stage</text>
+        <text x="310" y="77" text-anchor="middle" font-size="11" fill="#475569">Parasites multiply in</text>
+        <text x="310" y="94" text-anchor="middle" font-size="11" fill="#475569">liver cells (hepatocytes)</text>
+        <text x="310" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Primaquine / Atovaquone</text>
+
+        <line x1="403" y1="82" x2="430" y2="82" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)" />
+
+        <rect x="435" y="25" width="180" height="115" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <text x="525" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">3. RBC Blood Stage</text>
+        <text x="525" y="77" text-anchor="middle" font-size="11" fill="#475569">Burst red blood cells</text>
+        <text x="525" y="94" text-anchor="middle" font-size="11" fill="#475569">cause fever &amp; chills</text>
+        <text x="525" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Chloroquine / ACTs / Quinine</text>
+
+        <line x1="618" y1="82" x2="645" y2="82" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)" />
+
+        <rect x="650" y="25" width="160" height="115" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <text x="730" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">4. Sleeping Stage</text>
+        <text x="730" y="77" text-anchor="middle" font-size="11" fill="#475569">Hypnozoites sleep in</text>
+        <text x="730" y="94" text-anchor="middle" font-size="11" fill="#475569">P. vivax / P. ovale</text>
+        <text x="730" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Primaquine (Radical Cure)</text>
+      </svg>
+      <figcaption class="diagram-caption">Plasmodium Parasite Life Cycle &amp; Antimalarial Targets</figcaption>
+    </figure>
 
     <!-- ================= 1. INTRODUCTION ================= -->
     <section class="drug-class-card">
@@ -626,15 +702,15 @@
       <div class="grid-3">
         <div class="card-box">
           <h3>🌱 1. Liver Stage</h3>
-          <p>Mosquito bites $\rightarrow$ Parasites enter human blood $\rightarrow$ Go directly to the <strong>liver</strong> to grow and multiply.</p>
+          <p>Mosquito bites &rarr; Parasites enter human blood &rarr; Go directly to the <strong>liver</strong> to grow and multiply.</p>
         </div>
         <div class="card-box">
           <h3>🩸 2. Red Blood Cell (RBC) Stage</h3>
-          <p>Parasites leave the liver $\rightarrow$ Invade <strong>red blood cells</strong> $\rightarrow$ Burst RBCs open, causing fever spikes and chills.</p>
+          <p>Parasites leave the liver &rarr; Invade <strong>red blood cells</strong> &rarr; Burst RBCs open, causing fever spikes and chills.</p>
         </div>
         <div class="card-box">
           <h3>💤 3. Sleeping (Hypnozoite) Stage</h3>
-          <p><em>P. vivax</em> and <em>P. ovale</em> strains sleep in liver cells for months $\rightarrow$ Cause <strong>relapses later</strong> if not killed.</p>
+          <p><em>P. vivax</em> and <em>P. ovale</em> strains sleep in liver cells for months &rarr; Cause <strong>relapses later</strong> if not killed.</p>
         </div>
       </div>
     </section>
@@ -877,6 +953,10 @@
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    Prepared by <strong>Mudassir Khan</strong> &bull; Simplified Nursing Pharmacology
+  </footer>
 </div>
 
 <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
@@ -990,7 +1070,9 @@
 <script>
   function toggleModal(modalId) {
     const modal = document.getElementById(modalId);
-    modal.classList.toggle('active');
+    if (modal) {
+      modal.classList.toggle('active');
+    }
   }
 </script>
 
