@@ -2,35 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Antifungal Pharmacology Guide — Lippincott Framework</title>
   <style>
+    /* 1. Theme Variables & Reset */
     :root {
       --primary: #7c3aed;
       --primary-dark: #6d28d9;
       --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-      --accent: #a78bfa;
-      --bg-gradient: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08) 0%, rgba(167, 139, 250, 0.05) 40%, #f8fafc 90%);
       --text-dark: #0f172a;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.98);
-      --card-border: #e2e8f0;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(124, 58, 237, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --mnemonics-bg: #f5f3ff;
-      --mnemonics-border: #ddd6fe;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --mnemonic-bg: #f5f3ff;
+      --mnemonic-border: #ddd6fe;
       --warning-bg: #fff1f2;
       --warning-border: #fecdd3;
-      --exam-badge-bg: #ef4444;
-      --exam-badge-text: #ffffff;
-      --radius: 20px;
+      --exam-red: #ef4444;
 
-      /* DISTINCT CLASS VS DRUG COLOR PALETTE */
+      /* Distinct Class vs. Drug Color Tags */
       --class-color: #4338ca;
       --class-bg: #e0e7ff;
       --class-border: #c7d2fe;
 
-      --drug-color: #0d9488;
+      --drug-color: #0f766e;
       --drug-bg: #ccfbf1;
       --drug-border: #99f6e4;
     }
@@ -43,75 +39,189 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
+      background: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
-      padding: 16px 8px 60px;
-      min-height: 100vh;
+      padding: 16px 10px 48px;
       overflow-x: hidden;
     }
 
+    /* 2. Main Container & Header */
     .container {
       max-width: 1050px;
       margin: 0 auto;
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      padding: 32px 20px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 32px 24px 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
     }
 
-    .badge-container {
+    header {
+      margin-bottom: 28px;
+    }
+
+    .header-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       background: #ede9fe;
-      color: #6d28d9;
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 0.8rem;
       border-radius: 50px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    /* EXAM HIGH-YIELD BADGE */
-    .exam-badge {
-      display: inline-flex;
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Legend Bar for Color Coding */
+    .legend-bar {
+      display: flex;
       align-items: center;
-      gap: 4px;
-      background: var(--exam-badge-bg);
-      color: var(--exam-badge-text);
-      font-size: 0.72rem;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: 2.15rem;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #1e293b 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h2::before {
+      content: '';
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin: 20px 0 12px;
+    }
+
+    h4 {
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background: var(--exam-red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
-      margin-left: 6px;
+      letter-spacing: 0.4px;
+      margin-left: 5px;
       vertical-align: middle;
     }
 
-    /* DISTINCT COLOR TAGS FOR CLASSIFICATIONS AND DRUGS */
+    .target-tag {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    /* Color-Coded Class & Drug Tags */
     .drug-class-tag {
       display: inline-block;
       background: var(--class-bg);
       color: var(--class-color);
       border: 1px solid var(--class-border);
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 6px;
       font-weight: 800;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .drug-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .drug-name-tag {
@@ -121,255 +231,371 @@
       border: 1px solid var(--drug-border);
       padding: 2px 8px;
       border-radius: 6px;
-      font-weight: 500; /* Unbolded as requested */
-      font-size: 0.88rem;
+      font-weight: 600;
+      font-size: 0.84rem;
     }
 
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #1e293b 0%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .subtitle {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-    }
-
-    h2 {
-      font-size: 1.45rem;
-      color: #1e293b;
-      margin: 36px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    h2::before {
-      content: '';
-      display: inline-block;
-      width: 5px;
-      height: 24px;
-      background: var(--primary);
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    h3 {
-      font-size: 1.15rem;
-      color: #6d28d9;
-      margin-bottom: 8px;
-    }
-
-    p {
-      margin-bottom: 15px;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .drug-class-card {
+    /* 3. Classification Cards & Grids */
+    .class-card {
       background: #ffffff;
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--primary);
       border-radius: 16px;
       padding: 24px 20px;
-      margin-bottom: 35px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
-    .drug-class-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--primary-gradient);
-      border-radius: 16px 16px 0 0;
-    }
-
-    .sub-block {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin: 18px 0;
-    }
-
-    /* MOA ENHANCED STEP-BY-STEP BOX */
-    .moa-enhanced-box {
-      background: #f5f3ff;
-      border: 2px solid #ddd6fe;
-      border-radius: 14px;
-      padding: 20px;
-      margin: 18px 0;
-    }
-
-    .moa-enhanced-box h4 {
-      color: #5b21b6;
-      font-weight: 800;
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .moa-concept-summary {
-      font-size: 0.9rem;
-      color: #6d28d9;
-      background: #ede9fe;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+    .class-tagline {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
       font-weight: 600;
+      margin: -6px 0 16px;
     }
 
-    .moa-steps-list {
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .drug-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .drug-pill span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 4. Simplified 2-Column Mechanism of Action Grid */
+    .moa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .moa-card {
+      background: #f5f3ff;
+      border: 1px solid var(--mnemonic-border);
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .moa-step-item {
+    .moa-card h4 {
+      color: #5b21b6;
+      font-weight: 800;
+      margin-bottom: 0;
+    }
+
+    .moa-summary {
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      background: #ede9fe;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .moa-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .moa-step {
       background: #ffffff;
       border: 1px solid #c4b5fd;
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
-    .moa-step-number {
+    .step-num {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.78rem;
-      width: 24px;
-      height: 24px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .moa-step-content strong {
-      display: block;
+    .moa-step strong {
       color: #4c1d95;
-      font-size: 0.9rem;
     }
 
-    .moa-step-content span {
-      font-size: 0.84rem;
-      color: var(--text-muted);
+    /* 5. Two-Column Layout for Mnemonics & Alerts */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    /* ALIGNED MNEMONIC LIST LAYOUT */
+    .two-col:last-child {
+      margin-bottom: 0;
+    }
+
     .mnemonic-box {
-      background: var(--mnemonics-bg);
-      border: 1px solid var(--mnemonics-border);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px;
-      margin: 18px 0;
+      padding: 16px;
     }
 
-    .mnemonic-box h4 {
-      color: #6d28d9;
-      font-weight: 800;
-      font-size: 1.02rem;
-      margin-bottom: 12px;
-    }
-
-    .aligned-mnemonic-list {
+    .mnemonic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
     }
 
-    .aligned-item {
+    .mnemonic-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid #ddd6fe;
-      font-size: 0.92rem;
+      border: 1px solid var(--mnemonic-border);
+      font-size: 0.88rem;
       color: #4c1d95;
     }
 
-    .letter-badge {
+    .letter {
       background: var(--primary);
-      color: white;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 26px;
-      height: 26px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* Warning / Contraindication Styling */
     .warning-box {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 15px 0;
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .warning-box h4 {
       color: #9f1239;
-      font-size: 1rem;
+    }
+
+    .nurse-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .nurse-box h4 {
+      color: #166534;
+    }
+
+    .clean-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .clean-list li {
       margin-bottom: 6px;
     }
 
-    .subdrug-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .clean-list li:last-child {
+      margin-bottom: 0;
     }
 
-    .subdrug-item {
+    /* 6. Modals, Summary Table & Tree */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 12px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 16px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--mnemonic-border);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+      min-width: 720px;
+    }
+
+    .summary-table th {
+      background: #5b21b6;
+      color: #ffffff;
       padding: 12px 14px;
+      position: sticky;
+      top: 0;
     }
 
-    .subdrug-item span {
-      font-size: 0.82rem;
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table tr:nth-child(even) {
+      background: #f5f3ff;
+    }
+
+    .tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tree-node {
+      background: #f5f3ff;
+      border: 1px solid var(--mnemonic-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tree-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .tree-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tree-tag {
+      background: #ede9fe;
+      color: #4c1d95;
+      border: 1px solid #c4b5fd;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 7. Footer & Mobile Responsiveness */
+    .guide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
       color: var(--text-muted);
-      display: block;
-      margin-top: 4px;
+      font-size: 0.78rem;
     }
 
-    /* MOBILE SPECIFIC IMPROVEMENTS */
     @media (max-width: 640px) {
-      body { padding: 8px 4px 50px; }
-      .container { padding: 18px 12px; border-radius: 14px; }
-      h1 { font-size: 1.65rem; }
-      .subtitle { font-size: 0.9rem; }
+      body { padding: 8px 6px 36px; }
+      .container { padding: 18px 14px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
-      .drug-class-card { padding: 16px 12px; }
-      .aligned-item { padding: 8px 10px; font-size: 0.88rem; }
+      .class-card { padding: 18px 14px; }
+      .moa-grid, .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -377,316 +603,423 @@
 
   <div class="container">
     <header>
-      <div class="badge-container">
+      <div class="header-top">
         <span class="badge">Lippincott Framework Guide</span>
+        <div class="header-actions">
+          <button class="btn-header" onclick="toggleModal('tableModal')">📊 Master Summary Table</button>
+          <button class="btn-header" onclick="toggleModal('treeModal')">🌳 Classification Tree</button>
+        </div>
       </div>
       <h1>Antifungal Pharmacology Guide</h1>
-      <p class="subtitle">A simplified student study breakdown based on the Lippincott classification: Drugs for Systemic/Subcutaneous Mycoses vs. Drugs for Cutaneous/Superficial Mycoses.</p>
+      <p class="subtitle">Clear Lippincott classification separating Systemic/Subcutaneous Mycoses from Cutaneous/Superficial Mycoses—with color-coded classes, step-by-step mechanisms, and exam mnemonics.</p>
+      <div class="legend-bar">
+        <strong>Color Key:</strong>
+        <span class="drug-class-tag" style="margin:0;">Drug Class</span>
+        <span class="drug-name-tag">Specific Drug Name</span>
+        <span>&bull; Target: Fungal Ergosterol, Glucan Wall, DNA/RNA, or Mitosis</span>
+      </div>
     </header>
 
     <main>
 
       <!-- ================= 1. SYSTEMIC & SUBCUTANEOUS MYCOSES ================= -->
-      <section class="drug-class-card">
-        <h2>1. Drugs for Systemic &amp; Subcutaneous Mycoses</h2>
-        <p><em>Used for deep-seated, life-threatening internal fungal infections (e.g., Candidiasis, Cryptococcal Meningitis, Aspergillosis) and deep subcutaneous tissue infections.</em></p>
-        
-        <div class="sub-block">
-          <h4>📂 Drug Classifications &amp; Specific Agents</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <div class="drug-class-tag">1. Polyene Antibiotic</div>
-              <div><span class="drug-name-tag">e.g. Amphotericin B</span></div>
-              <span>Heavy-hitter for life-threatening systemic fungal infections.</span>
+      <section class="class-card">
+        <h2>1. Drugs for Systemic &amp; Subcutaneous Mycoses <span class="target-tag">Deep &amp; Internal Infections</span></h2>
+        <p class="class-tagline">Used for life-threatening internal fungal infections (Candidiasis, Cryptococcal Meningitis, Aspergillosis, Endemic Mycoses) and deep subcutaneous tissues.</p>
+
+        <div class="info-box">
+          <h4>📂 4 Drug Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. Polyene Macrolide</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Amphotericin B</span>
+                <span class="drug-name-tag">Liposomal Amphotericin B</span>
+              </div>
+              <span>Broadest-spectrum IV heavy hitter for severe systemic fungal infections.</span>
             </div>
-            <div class="subdrug-item">
+
+            <div class="drug-pill">
               <div class="drug-class-tag">2. Pyrimidine Antimetabolite</div>
-              <div><span class="drug-name-tag">e.g. Flucytosine (5-FC)</span></div>
-              <span>Synergistic partner given with Amphotericin B for fungal meningitis.</span>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Flucytosine (5-FC)</span>
+              </div>
+              <span>Oral antimetabolite paired with Amphotericin B for cryptococcal meningitis.</span>
             </div>
-            <div class="subdrug-item">
-              <div class="drug-class-tag">3. Systemic Azoles</div>
-              <div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. Systemic Azoles (Triazoles)</div>
+              <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Fluconazole</span>
                 <span class="drug-name-tag">Itraconazole</span>
                 <span class="drug-name-tag">Voriconazole</span>
                 <span class="drug-name-tag">Posaconazole</span>
+                <span class="drug-name-tag">Isavuconazole</span>
               </div>
-              <span>Broad-spectrum oral/IV agents.</span>
+              <span>Oral/IV agents; Fluconazole enters CSF well, Voriconazole leads for Aspergillosis.</span>
             </div>
-            <div class="subdrug-item">
-              <div class="drug-class-tag">4. Echinocandins</div>
-              <div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. Echinocandins ("-fungin")</div>
+              <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Caspofungin</span>
                 <span class="drug-name-tag">Micafungin</span>
                 <span class="drug-name-tag">Anidulafungin</span>
               </div>
-              <span>First-line IV agents for invasive Candida &amp; Aspergillus.</span>
+              <span>IV cell-wall blockers; first-line for invasive Candidemia and salvage Aspergillosis.</span>
             </div>
           </div>
         </div>
 
-        <!-- MOA DISRUPTIONS FOR SYSTEMIC MYCOSES -->
-        <h3>Simplified Mechanisms of Action (MOA)</h3>
+        <h3>⚙️ How Each Systemic Class Works (Step-by-Step MOA)</h3>
+        <div class="moa-grid">
+          <!-- Polyene MOA -->
+          <div class="moa-card">
+            <h4>1. Polyene (<span class="drug-name-tag">Amphotericin B</span>): Membrane Hole-Puncher <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="moa-summary">Binds fungal ergosterol directly and punches pores in the membrane so potassium leaks out.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Ergosterol Binding:</strong> Attaches directly to ergosterol in fungal cell membranes.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Pore Formation:</strong> Forms artificial membrane channels (holes) across the lipid bilayer.</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>Ion Leakage:</strong> Potassium (K+) and Magnesium (Mg2+) rush out, killing the fungus (fungicidal).</span></div>
+            </div>
+          </div>
 
-        <!-- Amphotericin B MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Polyene (Amphotericin B): "Poking Pores in the Membrane" <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="moa-concept-summary">💡 Concept: Binds directly to fungal ergosterol (the fungal version of cholesterol) and tears open holes in the cell membrane so vital potassium leaks out.</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Target Binding:</strong>
-                <span><span class="drug-name-tag">Amphotericin B</span> binds tightly to ergosterol in the fungal lipid membrane.</span>
-              </div>
+          <!-- Systemic Azoles MOA -->
+          <div class="moa-card">
+            <h4>2. Systemic Azoles: Blocking Ergosterol Synthesis</h4>
+            <div class="moa-summary">Inhibits the fungal CYP450 enzyme needed to build ergosterol, weakening the membrane.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Enzyme Block:</strong> Inhibits fungal 14-alpha-demethylase (CYP450 enzyme).</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Sterol Depletion:</strong> Stops lanosterol conversion into ergosterol.</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>Growth Arrest:</strong> Leaky membrane halts fungal replication (fungistatic).</span></div>
             </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>Pore Formation:</strong>
-                <span>Multiple molecules form transmembrane pores (holes) in the cell wall barrier.</span>
-              </div>
+          </div>
+
+          <!-- Echinocandins MOA -->
+          <div class="moa-card">
+            <h4>3. Echinocandins: Breaking the Cell Wall Glue</h4>
+            <div class="moa-summary">Blocks &beta;-(1,3)-D-glucan synthesis—the structural "glue" of the fungal cell wall.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Synthase Block:</strong> Inhibits &beta;-(1,3)-D-glucan synthase enzyme.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Wall Weakening:</strong> Fungal cell wall loses rigidity and structural strength.</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>Osmotic Rupture:</strong> Fungal cell swells and bursts (human cells lack cell walls).</span></div>
             </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">3</div>
-              <div class="moa-step-content">
-                <strong>Ion Leakage &amp; Death:</strong>
-                <span>Essential ions (K+ and Mg2+) gush out, causing rapid osmotic lysis and fungal death.</span>
-              </div>
+          </div>
+
+          <!-- Flucytosine MOA -->
+          <div class="moa-card">
+            <h4>4. Antimetabolite (<span class="drug-name-tag">Flucytosine</span>): DNA Fake-Out <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="moa-summary">Enters fungal cells and converts into toxic 5-fluorouracil (5-FU) to stop DNA/RNA synthesis.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Fungal Uptake:</strong> Enters fungus via cytosine permease transporter.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>5-FU Conversion:</strong> Cytosine deaminase converts it into active 5-fluorouracil (5-FU).</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>DNA/RNA Halt:</strong> Inhibits thymidylate synthase, stopping DNA and protein synthesis.</span></div>
             </div>
           </div>
         </div>
 
-        <!-- Systemic Azoles MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Systemic Azoles: "Blocking Ergosterol Construction"</h4>
-          <div class="moa-concept-summary">💡 Concept: Blocks the fungal CYP450 enzyme that builds ergosterol, leaving the fungal membrane weak, leaky, and unable to grow.</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Enzyme Blockade:</strong>
-                <span>Inhibits 14-alpha-demethylase (a fungal CYP450 enzyme).</span>
-              </div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Systemic Uses Mnemonic: "S.Y.S.T.E.M."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ystemic bloodstream Candidiasis (<span class="drug-name-tag">Caspofungin</span> / <span class="drug-name-tag">Fluconazole</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">Y</span><span><strong>Y</strong>east Cryptococcal meningitis (<span class="drug-name-tag">Amphotericin B</span> + <span class="drug-name-tag">Flucytosine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>ubcutaneous Sporotrichosis (<span class="drug-name-tag">Itraconazole</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">T</span><span><strong>T</strong>ough invasive Aspergillosis (<span class="drug-name-tag">Voriconazole</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>ndemic Histoplasmosis, Blastomycosis, &amp; Coccidioidomycosis</span></div>
+              <div class="mnemonic-row"><span class="letter">M</span><span><strong>M</strong>ucormycosis severe fungal emergencies (<span class="drug-name-tag">Amphotericin B</span> / <span class="drug-name-tag">Posaconazole</span>)</span></div>
             </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>Membrane Weakening:</strong>
-                <span>Halts ergosterol production, causing toxic sterol accumulation and membrane leakage (bacteriostatic/fungistatic).</span>
-              </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Systemic Side Effects Mnemonic: "S.H.A.K.E." <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>haking chills, fever, &amp; rigors during IV infusion ("Shake &amp; Bake")</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>epatotoxicity &amp; strong CYP450 drug interactions (Azoles)</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>nemia, leukopenia, &amp; thrombocytopenia (<span class="drug-name-tag">Flucytosine</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">K</span><span><strong>K</strong>idney damage / dose-limiting nephrotoxicity (<span class="drug-name-tag">Amphotericin B</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>lectrolyte wasting (severe hypokalemia &amp; hypomagnesemia)</span></div>
             </div>
           </div>
         </div>
 
-        <!-- Echinocandins MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Echinocandins: "Destroying the Cell Wall Glue"</h4>
-          <div class="moa-concept-summary">💡 Concept: Human cells have membranes, but fungal cells also have a hard cell wall. Echinocandins block the glue ($\beta$-1,3-D-glucan) that holds the cell wall together!</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Glucan Synthase Inhibition:</strong>
-                <span>Blocks $\beta$-(1,3)-D-glucan synthase enzyme in the cell wall.</span>
-              </div>
-            </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>Cell Wall Collapse:</strong>
-                <span>Without glucan glue, the cell wall loses structural strength and ruptures under osmotic pressure.</span>
-              </div>
-            </div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts</h4>
+            <p style="margin-bottom: 0;">Avoid systemic azoles in pregnancy (teratogenic) and severe liver failure. Monitor Voriconazole for temporary visual disturbances (blurry/color vision changes).</p>
           </div>
-        </div>
 
-        <!-- Flucytosine MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Pyrimidine Antimetabolite (Flucytosine): "DNA Fake-Out" <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="moa-concept-summary">💡 Concept: Enters the fungus and converts into 5-FU (a chemotherapy toxin) to block fungal DNA and RNA synthesis.</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Conversion to 5-FU:</strong>
-                <span>Converted inside fungal cells by cytosine deaminase into 5-fluorouracil (5-FU).</span>
-              </div>
-            </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>DNA/Protein Shut Off:</strong>
-                <span>Inhibits thymidylate synthase, shutting down fungal DNA and protein production.</span>
-              </div>
-            </div>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <ul class="clean-list">
+              <li><strong>Amphotericin B Prep:</strong> Give 1 L IV Normal Saline bolus before infusion to protect kidneys, and pre-medicate with acetaminophen + diphenhydramine for infusion chills.</li>
+              <li>Monitor serum creatinine, potassium, magnesium, and liver function tests (LFTs) regularly.</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Systemic Uses Mnemonic: "S.Y.S.T.E.M."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>ystemic bloodstream Candidiasis</span></div>
-            <div class="aligned-item"><span class="letter-badge">Y</span><span><strong>Y</strong>east Cryptococcal meningitis (<span class="drug-name-tag">Amphotericin B</span> + <span class="drug-name-tag">Flucytosine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>ubcutaneous Sporotrichosis</span></div>
-            <div class="aligned-item"><span class="letter-badge">T</span><span><strong>T</strong>ough invasive Aspergillosis (<span class="drug-name-tag">Voriconazole</span> / <span class="drug-name-tag">Caspofungin</span>)</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>ndemic Histoplasmosis &amp; Blastomycosis</span></div>
-            <div class="aligned-item"><span class="letter-badge">M</span><span><strong>M</strong>ucormycosis fungal emergencies</span></div>
-          </div>
-        </div>
-
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Systemic Side Effects Mnemonic: "S.H.A.K.E." <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>haking chills, fever, &amp; rigors during IV infusion ("Shake &amp; Bake" reaction)</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>epatotoxicity &amp; liver enzyme spikes across azoles</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>nemia &amp; bone marrow suppression (<span class="drug-name-tag">Flucytosine</span> toxicity)</span></div>
-            <div class="aligned-item"><span class="letter-badge">K</span><span><strong>K</strong>idney damage / Nephrotoxicity (<span class="drug-name-tag">Amphotericin B</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>lectrolyte wasting (severe hypokalemia &amp; hypomagnesemia)</span></div>
-          </div>
-        </div>
-
-        <div class="warning-box">
-          <h4>🚫 Clinical Safety Rules (Amphotericin B) <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <p>Pre-medicate patients with Acetaminophen, Diphenhydramine, and administer 1 Liter of IV Normal Saline bolus before infusion to protect the kidneys and reduce "shake and bake" reactions!</p>
         </div>
       </section>
 
       <!-- ================= 2. CUTANEOUS & SUPERFICIAL MYCOSES ================= -->
-      <section class="drug-class-card">
-        <h2>2. Drugs for Cutaneous &amp; Superficial Mycoses</h2>
-        <p><em>Target superficial fungal infections localized to keratinized tissues (skin, hair, nails) such as Ringworm, Athlete's Foot, Jock Itch, and Mucosal Yeast infections.</em></p>
+      <section class="class-card">
+        <h2>2. Drugs for Cutaneous &amp; Superficial Mycoses <span class="target-tag">Skin, Hair, Nails &amp; Mucosa</span></h2>
+        <p class="class-tagline">Target superficial fungal infections of keratinized tissues (Ringworm, Athlete's Foot, Jock Itch, Nail Fungus) and mucosal Candida thrush.</p>
 
-        <div class="sub-block">
-          <h4>📂 Drug Classifications &amp; Specific Agents</h4>
-          <div class="subdrug-grid">
-            <div class="subdrug-item">
-              <div class="drug-class-tag">1. Squalene Epoxidase Inhibitor</div>
-              <div><span class="drug-name-tag">Terbinafine (Lamisil)</span></div>
-              <span>First-line oral/topical choice for nail fungus (Onychomycosis).</span>
+        <div class="info-box">
+          <h4>📂 4 Drug Classes &amp; Specific Agents</h4>
+          <div class="drug-grid">
+            <div class="drug-pill">
+              <div class="drug-class-tag">1. Allylamines (Squalene Epoxidase Blockers)</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Terbinafine</span>
+                <span class="drug-name-tag">Naftifine</span>
+                <span class="drug-name-tag">Butenafine</span>
+              </div>
+              <span>Oral/topical agents; Terbinafine is first-line for nail fungus (onychomycosis).</span>
             </div>
-            <div class="subdrug-item">
+
+            <div class="drug-pill">
               <div class="drug-class-tag">2. Mitotic Spindle Disrupter</div>
-              <div><span class="drug-name-tag">Griseofulvin</span></div>
-              <span>Oral drug that deposits in keratin for scalp ringworm (Tinea capitis).</span>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Griseofulvin</span>
+              </div>
+              <span>Oral fungistatic drug that binds keratin; used for scalp ringworm (tinea capitis).</span>
             </div>
-            <div class="subdrug-item">
-              <div class="drug-class-tag">3. Topical Polyene Antibiotic</div>
-              <div><span class="drug-name-tag">Nystatin</span></div>
-              <span>Used strictly topically/orally for Candida thrush ("Swish and Swallow").</span>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">3. Topical Polyene</div>
+              <div class="drug-tags-wrap">
+                <span class="drug-name-tag">Nystatin</span>
+              </div>
+              <span>Non-absorbed topical/oral agent for oral thrush ("swish &amp; swallow") and diaper rash.</span>
             </div>
-            <div class="subdrug-item">
-              <div class="drug-class-tag">4. Topical Azoles</div>
-              <div>
+
+            <div class="drug-pill">
+              <div class="drug-class-tag">4. Topical Azoles &amp; Others</div>
+              <div class="drug-tags-wrap">
                 <span class="drug-name-tag">Clotrimazole</span>
                 <span class="drug-name-tag">Miconazole</span>
                 <span class="drug-name-tag">Ketoconazole</span>
+                <span class="drug-name-tag">Ciclopirox</span>
+                <span class="drug-name-tag">Tolnaftate</span>
               </div>
-              <span>Creams for athlete's foot and vaginal yeast.</span>
+              <span>Creams, shampoos, and nail lacquers for athlete's foot, ringworm, and vaginal yeast.</span>
             </div>
           </div>
         </div>
 
-        <!-- MOA DISRUPTIONS FOR CUTANEOUS MYCOSES -->
-        <h3>Simplified Mechanisms of Action (MOA)</h3>
-
-        <!-- Terbinafine MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Squalene Epoxidase Inhibitor (Terbinafine): "Trapping Toxic Squalene" <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="moa-concept-summary">💡 Concept: Blocks squalene epoxidase early in the ergosterol pathway. Toxic squalene builds up inside the fungus, causing rapid cell death.</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Early Pathway Block:</strong>
-                <span>Inhibits squalene epoxidase enzyme early in sterol building.</span>
-              </div>
-            </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>Toxic Squalene Poisoning:</strong>
-                <span>Squalene accumulates toxically inside fungal cells, causing membrane rupture (fungicidal).</span>
-              </div>
+        <h3>⚙️ How Each Cutaneous Class Works (Step-by-Step MOA)</h3>
+        <div class="moa-grid">
+          <!-- Terbinafine MOA -->
+          <div class="moa-card">
+            <h4>1. Allylamines (<span class="drug-name-tag">Terbinafine</span>): Toxic Squalene Trap <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="moa-summary">Blocks squalene epoxidase early in ergosterol synthesis, causing toxic squalene buildup.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Enzyme Block:</strong> Inhibits fungal squalene epoxidase early in sterol synthesis.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Toxic Accumulation:</strong> Squalene builds up to toxic levels inside fungal cells.</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>Membrane Rupture:</strong> Fungicidal cell death occurs; concentrates in nail beds.</span></div>
             </div>
           </div>
-        </div>
 
-        <!-- Griseofulvin MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Mitotic Disrupter (Griseofulvin): "Freezing Fungal Cell Division"</h4>
-          <div class="moa-concept-summary">💡 Concept: Binds fungal microtubules and stops mitosis (cell division). It deposits into human keratin so new growing hair/nails are completely resistant to fungus!</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Microtubule Binding:</strong>
-                <span>Binds fungal polymerized microtubules, arresting mitosis in metaphase.</span>
-              </div>
+          <!-- Griseofulvin MOA -->
+          <div class="moa-card">
+            <h4>2. Mitotic Disrupter (<span class="drug-name-tag">Griseofulvin</span>): Freezing Division</h4>
+            <div class="moa-summary">Stops fungal mitosis and binds human keratin so new hair and skin resist infection.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Microtubule Block:</strong> Binds fungal microtubules to arrest mitosis (cell division).</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Keratin Binding:</strong> Deposits into newly forming human keratin cells.</span></div>
+              <div class="moa-step"><span class="step-num">3</span><span><strong>Tissue Replacement:</strong> Infected hair/skin sheds and is replaced by fungus-resistant keratin.</span></div>
             </div>
-            <div class="moa-step-item">
-              <div class="moa-step-number">2</div>
-              <div class="moa-step-content">
-                <strong>Keratin Binding:</strong>
-                <span>Binds tightly to human keratin in hair and skin, shielding new tissue growth from infection.</span>
-              </div>
+          </div>
+
+          <!-- Nystatin MOA -->
+          <div class="moa-card">
+            <h4>3. Topical Polyene (<span class="drug-name-tag">Nystatin</span>): Surface Pore-Former <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <div class="moa-summary">Punches holes in Candida membranes on skin/mucosa without entering the bloodstream.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Local Contact:</strong> Binds ergosterol on superficial <em>Candida</em> yeast membranes.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Zero Absorption:</strong> Not absorbed from skin or GI tract, preventing systemic kidney toxicity.</span></div>
+            </div>
+          </div>
+
+          <!-- Topical Azoles MOA -->
+          <div class="moa-card">
+            <h4>4. Topical Azoles (<span class="drug-name-tag">Clotrimazole</span>): Local Sterol Block</h4>
+            <div class="moa-summary">Inhibits 14-alpha-demethylase locally on skin and mucosal membranes to stop yeast growth.</div>
+            <div class="moa-steps">
+              <div class="moa-step"><span class="step-num">1</span><span><strong>Ergosterol Halt:</strong> Blocks local fungal CYP450 14-alpha-demethylase enzyme.</span></div>
+              <div class="moa-step"><span class="step-num">2</span><span><strong>Surface Clearance:</strong> Clears superficial dermatophytes and vaginal/oral <em>Candida</em>.</span></div>
             </div>
           </div>
         </div>
 
-        <!-- Nystatin MOA -->
-        <div class="moa-enhanced-box">
-          <h4>⚙️ Topical Polyene (Nystatin): "Topical Membrane Hole-Puncher" <span class="exam-badge">IMP FOR EXAM</span></h4>
-          <div class="moa-concept-summary">💡 Concept: Same mechanism as Amphotericin B (binds ergosterol to poke membrane holes), but too toxic for IV use—strictly used topically or swallowed for local gut thrush.</div>
-          <div class="moa-steps-list">
-            <div class="moa-step-item">
-              <div class="moa-step-number">1</div>
-              <div class="moa-step-content">
-                <strong>Local Surface Action:</strong>
-                <span>Binds surface ergosterol on Candida yeasts without systemic oral absorption.</span>
-              </div>
+        <div class="two-col">
+          <div class="mnemonic-box">
+            <h4>💡 Cutaneous Uses Mnemonic: "S.K.I.N.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>uperficial body &amp; groin ringworm (Tinea corporis / Tinea cruris)</span></div>
+              <div class="mnemonic-row"><span class="letter">K</span><span><strong>K</strong>eratin scalp ringworm (Tinea capitis — <span class="drug-name-tag">Griseofulvin</span> / <span class="drug-name-tag">Terbinafine</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">I</span><span><strong>I</strong>nterdigital Athlete's Foot (Tinea pedis) &amp; dandruff (<span class="drug-name-tag">Ketoconazole</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">N</span><span><strong>N</strong>ail fungal infections / Onychomycosis (Oral <span class="drug-name-tag">Terbinafine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>wish-and-swallow oral <em>Candida</em> thrush (<span class="drug-name-tag">Nystatin</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+            </div>
+          </div>
+
+          <div class="mnemonic-box">
+            <h4>💡 Cutaneous Side Effects Mnemonic: "R.A.S.H.E.S."</h4>
+            <div class="mnemonic-list">
+              <div class="mnemonic-row"><span class="letter">R</span><span><strong>R</strong>edness, burning, &amp; local skin irritation</span></div>
+              <div class="mnemonic-row"><span class="letter">A</span><span><strong>A</strong>bdominal upset &amp; loss/alteration of taste (<span class="drug-name-tag">Terbinafine</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>unlight photosensitivity &amp; alcohol intolerance (<span class="drug-name-tag">Griseofulvin</span>)</span></div>
+              <div class="mnemonic-row"><span class="letter">H</span><span><strong>H</strong>eadaches &amp; mild GI nausea</span></div>
+              <div class="mnemonic-row"><span class="letter">E</span><span><strong>E</strong>levated liver enzymes (check LFTs for oral <span class="drug-name-tag">Terbinafine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+              <div class="mnemonic-row"><span class="letter">S</span><span><strong>S</strong>kin hypersensitivity rash or urticaria</span></div>
             </div>
           </div>
         </div>
 
-        <!-- ALIGNED USES MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Cutaneous Uses Mnemonic: "S.K.I.N.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>uperficial ringworm (Tinea corporis / Tinea cruris)</span></div>
-            <div class="aligned-item"><span class="letter-badge">K</span><span><strong>K</strong>eratin-rich scalp infection (Tinea capitis treated with <span class="drug-name-tag">Griseofulvin</span>)</span></div>
-            <div class="aligned-item"><span class="letter-badge">I</span><span><strong>I</strong>nterdigital Athlete's Foot (Tinea pedis)</span></div>
-            <div class="aligned-item"><span class="letter-badge">N</span><span><strong>N</strong>ail fungal infections / Onychomycosis (<span class="drug-name-tag">Terbinafine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>wish-and-swallow oral Candida thrush (<span class="drug-name-tag">Nystatin</span> suspension) <span class="exam-badge">IMP FOR EXAM</span></span></div>
+        <div class="two-col">
+          <div class="warning-box">
+            <h4>🚫 Contraindications &amp; Alerts</h4>
+            <p style="margin-bottom: 0;">Oral <span class="drug-name-tag">Terbinafine</span> is contraindicated in chronic or active liver disease. <span class="drug-name-tag">Griseofulvin</span> is contraindicated in pregnancy and porphyria, and reduces oral contraceptive efficacy.</p>
           </div>
-        </div>
 
-        <!-- ALIGNED ADRs MNEMONIC -->
-        <div class="mnemonic-box">
-          <h4>💡 Cutaneous Side Effects Mnemonic: "R.A.S.H.E.S."</h4>
-          <div class="aligned-mnemonic-list">
-            <div class="aligned-item"><span class="letter-badge">R</span><span><strong>R</strong>edness, burning, and local contact irritation</span></div>
-            <div class="aligned-item"><span class="letter-badge">A</span><span><strong>A</strong>bdominal distress &amp; metallic taste disturbance (<span class="drug-name-tag">Terbinafine</span>)</span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>unlight photosensitivity &amp; Disulfiram-like alcohol reaction (<span class="drug-name-tag">Griseofulvin</span>)</span></div>
-            <div class="aligned-item"><span class="letter-badge">H</span><span><strong>H</strong>eadaches</span></div>
-            <div class="aligned-item"><span class="letter-badge">E</span><span><strong>E</strong>levated liver enzymes (check baseline LFTs with oral <span class="drug-name-tag">Terbinafine</span>) <span class="exam-badge">IMP FOR EXAM</span></span></div>
-            <div class="aligned-item"><span class="letter-badge">S</span><span><strong>S</strong>kin rash &amp; hives</span></div>
+          <div class="nurse-box">
+            <h4>⭐ Important Nursing Points <span class="exam-badge">IMP FOR EXAM</span></h4>
+            <ul class="clean-list">
+              <li><strong>Griseofulvin:</strong> Take with a <strong>high-fat meal</strong> (milk, ice cream) to boost absorption; avoid alcohol.</li>
+              <li><strong>Nystatin Thrush:</strong> Swish suspension in the mouth for several minutes, then <strong>swallow</strong> (do not spit).</li>
+              <li><strong>Terbinafine:</strong> Check baseline LFTs before starting oral therapy for nail fungus.</li>
+            </ul>
           </div>
-        </div>
-
-        <div class="warning-box">
-          <h4>🚫 Nursing Clinical Practice Rules</h4>
-          <p>&bull; <strong>Terbinafine:</strong> Monitor baseline LFTs (liver function tests) before starting oral therapy for nail fungus.<br>
-          &bull; <strong>Griseofulvin:</strong> Instruct patients to take with <strong>fatty foods</strong> (like ice cream or milk) to increase absorption! <span class="exam-badge">IMP FOR EXAM</span><br>
-          &bull; <strong>Nystatin Thrush:</strong> Instruct patient to swish suspension thoroughly in mouth for several minutes and SWALLOW (do not spit!).</p>
         </div>
       </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="guide-footer">
+      <small>Prepared by <strong>Mudassir Khan</strong> &bull; Antifungal Pharmacology Study Guide</small>
+    </footer>
   </div>
 
+  <!-- ================= MASTER SUMMARY TABLE MODAL ================= -->
+  <div class="modal-overlay" id="tableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📊 Master Summary Table: Antifungal Drugs (Lippincott Framework)</h3>
+        <button class="close-btn" onclick="toggleModal('tableModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Quick comparison of Systemic vs. Cutaneous antifungal classes, drugs, mechanisms, and nursing alerts.</p>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Category &amp; Class</th>
+                <th>Key Drugs</th>
+                <th>Mechanism of Action</th>
+                <th>Primary Uses</th>
+                <th>Key ADRs / Nursing Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Systemic: Polyenes</strong></td>
+                <td>Amphotericin B, Liposomal Amphotericin B</td>
+                <td>Binds ergosterol directly; punches pores causing K+/Mg2+ leakage</td>
+                <td>Severe systemic mycoses, Cryptococcal meningitis, Mucormycosis</td>
+                <td>Nephrotoxicity (hydrate with NS!), "Shake &amp; Bake" infusion chills, hypokalemia</td>
+              </tr>
+              <tr>
+                <td><strong>Systemic: Antimetabolite</strong></td>
+                <td>Flucytosine (5-FC)</td>
+                <td>Converts to 5-FU inside fungus; blocks thymidylate synthase (DNA/RNA)</td>
+                <td>Combined with Amphotericin B for Cryptococcal meningitis</td>
+                <td>Bone marrow suppression (anemia, neutropenia, thrombocytopenia)</td>
+              </tr>
+              <tr>
+                <td><strong>Systemic: Azoles</strong></td>
+                <td>Fluconazole, Itraconazole, Voriconazole, Posaconazole, Isavuconazole</td>
+                <td>Inhibits fungal CYP450 14-alpha-demethylase (blocks ergosterol synthesis)</td>
+                <td>Candidiasis, Cryptococcus (Fluconazole), Aspergillosis (Voriconazole)</td>
+                <td>Hepatotoxicity, CYP450 drug interactions, visual changes (Voriconazole)</td>
+              </tr>
+              <tr>
+                <td><strong>Systemic: Echinocandins</strong></td>
+                <td>Caspofungin, Micafungin, Anidulafungin</td>
+                <td>Inhibits &beta;-(1,3)-D-glucan synthase (destroys fungal cell wall)</td>
+                <td>Invasive Candidemia, refractory Aspergillosis</td>
+                <td>Histamine infusion flushing, mild GI upset, elevated LFTs</td>
+              </tr>
+              <tr>
+                <td><strong>Cutaneous: Allylamines</strong></td>
+                <td>Terbinafine, Naftifine, Butenafine</td>
+                <td>Inhibits squalene epoxidase; causes toxic squalene buildup</td>
+                <td>Onychomycosis (nail fungus), Tinea pedis/corporis</td>
+                <td>Hepatotoxicity (check LFTs before oral Terbinafine), taste disturbance</td>
+              </tr>
+              <tr>
+                <td><strong>Cutaneous: Mitotic Disrupter</strong></td>
+                <td>Griseofulvin</td>
+                <td>Disrupts fungal mitotic spindle; deposits in new human keratin</td>
+                <td>Tinea capitis (scalp ringworm), refractory dermatophytes</td>
+                <td>Take with fatty meal; photosensitivity, disulfiram alcohol reaction, teratogenic</td>
+              </tr>
+              <tr>
+                <td><strong>Cutaneous: Topical Polyene &amp; Azoles</strong></td>
+                <td>Nystatin, Clotrimazole, Miconazole, Ketoconazole, Ciclopirox</td>
+                <td>Surface membrane pores (Nystatin) or local ergosterol block (Azoles)</td>
+                <td>Oral/vaginal <em>Candida</em> thrush, athlete's foot, ringworm</td>
+                <td>Local burning/irritation; Nystatin thrush must be swished and swallowed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CLASSIFICATION TREE MODAL ================= -->
+  <div class="modal-overlay" id="treeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌳 Classification Tree: Lippincott Antifungal Framework</h3>
+        <button class="close-btn" onclick="toggleModal('treeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem;">Visual hierarchy separating Systemic/Subcutaneous agents from Cutaneous/Superficial agents.</p>
+        <div class="tree-list">
+          <div class="tree-node">
+            <div class="tree-title">🧬 Part I: Drugs for Systemic &amp; Subcutaneous Mycoses</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Polyenes: Amphotericin B, Liposomal Amphotericin B</span>
+              <span class="tree-tag">Pyrimidine Antimetabolite: Flucytosine (5-FC)</span>
+              <span class="tree-tag">Systemic Azoles: Fluconazole, Itraconazole, Voriconazole, Posaconazole, Isavuconazole</span>
+              <span class="tree-tag">Echinocandins: Caspofungin, Micafungin, Anidulafungin</span>
+            </div>
+          </div>
+          <div class="tree-node">
+            <div class="tree-title">🌿 Part II: Drugs for Cutaneous &amp; Superficial Mycoses</div>
+            <div class="tree-tags">
+              <span class="tree-tag">Allylamines: Terbinafine, Naftifine, Butenafine</span>
+              <span class="tree-tag">Mitotic Spindle Disrupter: Griseofulvin</span>
+              <span class="tree-tag">Topical Polyene: Nystatin</span>
+              <span class="tree-tag">Topical Azoles &amp; Others: Clotrimazole, Miconazole, Ketoconazole, Ciclopirox, Tolnaftate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    }
+  </script>
 </body>
 </html>
